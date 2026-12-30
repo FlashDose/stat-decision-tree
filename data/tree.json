@@ -6,79 +6,79 @@
   },
   "start": {
    "question": {
-    "zh": "你想做什么？",
-    "en": "What do you want to do?"
+    "zh": "研究目的是什么？",
+    "en": "What is the study objective?"
    },
    "options": [
     {
      "label": {
-      "zh": "比较各组的结果",
+      "zh": "比较组间结局",
       "en": "Compare outcomes between groups"
      },
      "hint": {
-      "zh": "治疗组与对照组、暴露与未暴露",
-      "en": "Treated and control, exposed and unexposed"
+      "zh": "治疗组与对照组、暴露组与非暴露组",
+      "en": "Treatment and control, exposed and unexposed"
      },
      "go": {
       "question": {
-       "zh": "结果变量是什么类型？",
-       "en": "What type is the outcome?"
+       "zh": "结局变量属于哪种类型？",
+       "en": "What type of variable is the outcome?"
       },
       "options": [
        {
         "label": {
-         "zh": "连续数值",
+         "zh": "连续型",
          "en": "Continuous"
         },
         "hint": {
-         "zh": "血压、指标浓度",
-         "en": "Blood pressure, biomarker level"
+         "zh": "血压、生物标志物浓度",
+         "en": "Blood pressure, biomarker concentration"
         },
         "go": {
          "question": {
-          "zh": "研究设计是哪一种？",
+          "zh": "采用哪种研究设计？",
           "en": "What is the study design?"
          },
          "options": [
           {
            "label": {
-            "zh": "两组独立个体，不需调整",
-            "en": "Two independent groups, no adjustment"
+            "zh": "两个独立组，不调整协变量",
+            "en": "Two independent groups, no covariate adjustment"
            },
            "go": "welch"
           },
           {
            "label": {
-            "zh": "观察性研究，要调整混杂因素",
-            "en": "Observational, adjusting for confounders"
+            "zh": "观察性研究，需调整混杂因素",
+            "en": "Observational study with adjustment for confounders"
            },
            "go": "linreg"
           },
           {
            "label": {
-            "zh": "随机试验，有基线值",
-            "en": "Randomized trial with a baseline"
+            "zh": "随机对照试验，已测量基线值",
+            "en": "Randomized controlled trial with a baseline measurement"
            },
            "go": "ancova"
           },
           {
            "label": {
-            "zh": "同一个体两次测量",
-            "en": "Two measurements per person"
+            "zh": "配对设计或同一受试者两次测量",
+            "en": "Paired design or two measurements per participant"
            },
            "go": "paired"
           },
           {
            "label": {
-            "zh": "三组及以上",
-            "en": "Three or more groups"
+            "zh": "三个及以上独立组",
+            "en": "Three or more independent groups"
            },
            "go": "multi"
           },
           {
            "label": {
-            "zh": "多个时间点重复测量",
-            "en": "Repeated over several time points"
+            "zh": "同一受试者在多个时间点重复测量",
+            "en": "Repeated measures over several time points"
            },
            "go": "mixed"
           }
@@ -87,44 +87,44 @@
        },
        {
         "label": {
-         "zh": "是/否",
-         "en": "Yes/no"
+         "zh": "二分类",
+         "en": "Binary"
         },
         "hint": {
-         "zh": "缓解、死亡（不看时间）",
-         "en": "Remission, death (ignoring time)"
+         "zh": "缓解与否；固定时点的死亡状态",
+         "en": "Remission; mortality at a fixed time point"
         },
         "go": {
          "question": {
-          "zh": "数据是哪种情况？",
-          "en": "Which describes your data?"
+          "zh": "数据符合哪种情形？",
+          "en": "Which situation applies to the data?"
          },
          "options": [
           {
            "label": {
-            "zh": "独立分组，不调整",
-            "en": "Independent groups, no adjustment"
+            "zh": "独立组，不调整协变量",
+            "en": "Independent groups, no covariate adjustment"
            },
            "go": "chisq"
           },
           {
            "label": {
-            "zh": "需要调整混杂因素",
-            "en": "Need to adjust for confounders"
+            "zh": "需调整混杂因素",
+            "en": "Adjustment for confounders"
            },
            "go": "logit"
           },
           {
            "label": {
-            "zh": "同一个体的两个结果",
-            "en": "Two results per person"
+            "zh": "同一受试者的配对结局",
+            "en": "Paired outcomes in the same participants"
            },
            "go": "mcnemar"
           },
           {
            "label": {
-            "zh": "同一个体多次测量",
-            "en": "Many measurements per person"
+            "zh": "同一受试者重复测量",
+            "en": "Repeated measurements in the same participants"
            },
            "go": "glmm"
           }
@@ -133,23 +133,23 @@
        },
        {
         "label": {
-         "zh": "事件发生时间",
+         "zh": "生存时间",
          "en": "Time to event"
         },
         "hint": {
-         "zh": "总生存期、复发时间",
+         "zh": "总生存期、至复发时间",
          "en": "Overall survival, time to relapse"
         },
         "go": {
          "question": {
-          "zh": "要做什么？",
-          "en": "What do you need?"
+          "zh": "分析目标是什么？",
+          "en": "What is the aim of the analysis?"
          },
          "options": [
           {
            "label": {
-            "zh": "只比较组间曲线",
-            "en": "Compare curves between groups"
+            "zh": "比较组间生存曲线",
+            "en": "Compare survival curves between groups"
            },
            "go": "km"
           },
@@ -162,12 +162,12 @@
           },
           {
            "label": {
-            "zh": "有其他事件会抢先发生",
-            "en": "Another event can happen first"
+            "zh": "存在竞争风险",
+            "en": "Account for competing risks"
            },
            "hint": {
-            "zh": "竞争风险",
-            "en": "Competing risks"
+            "zh": "其他事件的发生使目标事件无法出现",
+            "en": "Another event precludes the event of interest"
            },
            "go": "comp"
           }
@@ -176,19 +176,23 @@
        },
        {
         "label": {
-         "zh": "次数",
-         "en": "Counts"
+         "zh": "计数型",
+         "en": "Count"
         },
         "hint": {
          "zh": "发作次数、住院次数",
-         "en": "Attacks, hospital admissions"
+         "en": "Number of attacks, number of hospital admissions"
         },
         "go": "count"
        },
        {
         "label": {
-         "zh": "有序评分或分级",
-         "en": "Ordered scores or grades"
+         "zh": "有序分类",
+         "en": "Ordinal"
+        },
+        "hint": {
+         "zh": "疼痛分级、改良 Rankin 量表",
+         "en": "Pain grade, modified Rankin Scale"
         },
         "go": "ordinal"
        }
@@ -197,48 +201,48 @@
     },
     {
      "label": {
-      "zh": "看两个变量的关系",
-      "en": "Relate two variables"
+      "zh": "分析两个变量的关联",
+      "en": "Assess the association between two variables"
      },
      "go": "corr"
     },
     {
      "label": {
-      "zh": "评价诊断或测量方法",
-      "en": "Evaluate a test or measurement"
+      "zh": "评价诊断指标或测量方法",
+      "en": "Evaluate a diagnostic marker or measurement method"
      },
      "go": {
       "question": {
-       "zh": "要评价什么？",
-       "en": "What are you evaluating?"
+       "zh": "评价哪一项性能？",
+       "en": "Which property is being evaluated?"
       },
       "options": [
        {
         "label": {
-         "zh": "区分患病与否的能力",
-         "en": "Ability to separate diseased from healthy"
+         "zh": "区分患病与非患病的能力",
+         "en": "Discrimination between disease and non-disease"
         },
         "go": "roc"
        },
        {
         "label": {
-         "zh": "两种仪器或方法是否一致",
-         "en": "Agreement of two instruments or methods"
+         "zh": "两种测量方法的一致性",
+         "en": "Agreement between two measurement methods"
         },
         "hint": {
-         "zh": "连续数值",
-         "en": "Continuous values"
+         "zh": "结果为连续变量",
+         "en": "Continuous measurements"
         },
         "go": "ba"
        },
        {
         "label": {
-         "zh": "两名医生判读是否一致",
-         "en": "Agreement of two readers"
+         "zh": "两名评估者的一致性",
+         "en": "Agreement between two raters"
         },
         "hint": {
-         "zh": "分类结果",
-         "en": "Categories"
+         "zh": "结果为分类变量",
+         "en": "Categorical ratings"
         },
         "go": "kappa"
        }
@@ -255,68 +259,68 @@
   },
   "start": {
    "question": {
-    "zh": "你想回答什么？",
-    "en": "What is your question?"
+    "zh": "分析目标是什么？",
+    "en": "What is the aim of the analysis?"
    },
    "options": [
     {
      "label": {
-      "zh": "找差异表达基因",
-      "en": "Find differentially expressed genes"
+      "zh": "鉴定差异表达基因",
+      "en": "Identify differentially expressed genes"
      },
      "go": {
       "question": {
-       "zh": "样本设计是哪一种？",
-       "en": "What is the sample design?"
+       "zh": "采用哪种实验设计？",
+       "en": "What is the experimental design?"
       },
       "options": [
        {
         "label": {
-         "zh": "有一组只有 1 个样本",
-         "en": "A group has only 1 sample"
+         "zh": "至少一组仅有 1 个生物学重复",
+         "en": "At least one group has a single biological replicate"
         },
         "go": "norep"
        },
        {
         "label": {
-         "zh": "独立样本，每组 2 到约 50 个",
-         "en": "Independent samples, 2 to about 50 per group"
+         "zh": "两个独立组，每组 2 至约 50 个生物学重复",
+         "en": "Two independent groups, 2 to about 50 biological replicates per group"
         },
         "go": "de"
        },
        {
         "label": {
-         "zh": "大型人群队列，每组约 50 个以上",
-         "en": "Large cohort, about 50 or more per group"
+         "zh": "大型人群队列，每组约 50 人以上",
+         "en": "Large human cohort, about 50 or more participants per group"
         },
         "hint": {
-         "zh": "界限是大致的",
+         "zh": "该界限为近似值",
          "en": "The boundary is approximate"
         },
         "go": "large"
        },
        {
         "label": {
-         "zh": "配对样本",
-         "en": "Paired samples"
+         "zh": "配对设计",
+         "en": "Paired design"
         },
         "hint": {
-         "zh": "肿瘤与癌旁、治疗前后",
-         "en": "Tumour and adjacent, before and after"
+         "zh": "同一患者的肿瘤与癌旁组织、治疗前后",
+         "en": "Tumour and adjacent tissue, or before and after treatment, from the same patient"
         },
         "go": "depair"
        },
        {
         "label": {
-         "zh": "多个时间点或部位，不平衡",
-         "en": "Several times or sites, unbalanced"
+         "zh": "同一受试者多个时间点或部位，设计不平衡",
+         "en": "Several time points or sites per participant, unbalanced design"
         },
         "go": "derep"
        },
        {
         "label": {
-         "zh": "多组、时间趋势或交互作用",
-         "en": "Several groups, trends or interactions"
+         "zh": "多组比较、时间趋势或交互作用",
+         "en": "Several groups, time trends or interactions"
         },
         "go": "lrt"
        }
@@ -325,15 +329,15 @@
     },
     {
      "label": {
-      "zh": "检查样本质量和批次",
-      "en": "Check sample quality and batches"
+      "zh": "评估样本质量和批次效应",
+      "en": "Assess sample quality and batch effects"
      },
      "go": "pca"
     },
     {
      "label": {
-      "zh": "表达量与生存的关系",
-      "en": "Relate expression to survival"
+      "zh": "分析基因表达与生存时间的关联",
+      "en": "Relate gene expression to survival"
      },
      "go": "exsurv"
     }
@@ -342,52 +346,52 @@
  },
  "singlecell": {
   "name": {
-   "zh": "单细胞",
-   "en": "Single-cell"
+   "zh": "单细胞 RNA-seq",
+   "en": "Single-cell RNA-seq"
   },
   "start": {
    "question": {
-    "zh": "你想回答什么？",
-    "en": "What is your question?"
+    "zh": "分析目标是什么？",
+    "en": "What is the aim of the analysis?"
    },
    "options": [
     {
      "label": {
-      "zh": "给聚类找标记基因",
-      "en": "Find marker genes for clusters"
+      "zh": "鉴定聚类的标记基因",
+      "en": "Identify marker genes for clusters"
      },
      "hint": {
-      "zh": "判断是什么细胞",
-      "en": "Work out the cell type"
+      "zh": "用于细胞类型注释",
+      "en": "For cell-type annotation"
      },
      "go": "marker"
     },
     {
      "label": {
-      "zh": "条件间的差异表达",
-      "en": "Differential expression between conditions"
+      "zh": "比较不同条件间的基因表达",
+      "en": "Compare gene expression between conditions"
      },
      "hint": {
-      "zh": "同一细胞类型内比较",
-      "en": "Within one cell type"
+      "zh": "在同一细胞类型内比较",
+      "en": "Within the same cell type"
      },
      "go": {
       "question": {
-       "zh": "每组有几个独立个体？",
-       "en": "How many independent individuals per group?"
+       "zh": "每组有多少名供者或多少只动物？",
+       "en": "How many donors or animals are there per group?"
       },
       "options": [
        {
         "label": {
-         "zh": "2 个以上（3 个以上更稳）",
-         "en": "2 or more (3 or more is safer)"
+         "zh": "每组至少 2 个（建议至少 3 个）",
+         "en": "At least 2 per group (3 or more recommended)"
         },
         "go": "pseudo"
        },
        {
         "label": {
-         "zh": "有一组只有 1 个",
-         "en": "A group has only 1"
+         "zh": "至少一组仅有 1 个",
+         "en": "Only 1 in at least one group"
         },
         "go": "scnorep"
        }
@@ -396,15 +400,15 @@
     },
     {
      "label": {
-      "zh": "细胞类型比例变化",
-      "en": "Changes in cell-type proportions"
+      "zh": "比较细胞类型比例",
+      "en": "Compare cell-type proportions"
      },
      "go": "compo"
     },
     {
      "label": {
-      "zh": "通路或模块分数比较",
-      "en": "Compare pathway or module scores"
+      "zh": "比较通路或基因模块评分",
+      "en": "Compare pathway or gene module scores"
      },
      "go": "score"
     }
@@ -413,37 +417,37 @@
  },
  "genetics": {
   "name": {
-   "zh": "遗传变异与富集",
-   "en": "Genetics and enrichment"
+   "zh": "遗传变异与富集分析",
+   "en": "Genetic variation and enrichment analysis"
   },
   "start": {
    "question": {
-    "zh": "你的分析是哪一类？",
-    "en": "What kind of analysis?"
+    "zh": "进行哪类分析？",
+    "en": "Which type of analysis is planned?"
    },
    "options": [
     {
      "label": {
-      "zh": "通路或基因集富集",
-      "en": "Pathway or gene set enrichment"
+      "zh": "通路或基因集富集分析",
+      "en": "Pathway or gene set enrichment analysis"
      },
      "go": {
       "question": {
-       "zh": "手里是什么？",
-       "en": "What do you have?"
+       "zh": "现有哪种输入数据？",
+       "en": "Which input data are available?"
       },
       "options": [
        {
         "label": {
-         "zh": "筛好的基因名单",
-         "en": "A selected gene list"
+         "zh": "已筛选的基因列表",
+         "en": "A selected list of genes"
         },
         "go": "ora"
        },
        {
         "label": {
-         "zh": "全部基因的表达数据或排序",
-         "en": "Expression data or a ranking of all genes"
+         "zh": "全部基因的表达数据或排序列表",
+         "en": "Expression data or a ranked list for all genes"
         },
         "go": "gsea"
        }
@@ -453,16 +457,16 @@
     {
      "label": {
       "zh": "遗传关联分析",
-      "en": "Genetic association"
+      "en": "Genetic association analysis"
      },
      "hint": {
-      "zh": "胚系变异",
+      "zh": "胚系变异 (germline variant)",
       "en": "Germline variants"
      },
      "go": {
       "question": {
-       "zh": "变异频率如何？",
-       "en": "How frequent are the variants?"
+       "zh": "变异属于哪一频率范围？",
+       "en": "What is the allele frequency range of the variants?"
       },
       "options": [
        {
@@ -471,8 +475,8 @@
          "en": "Common variants"
         },
         "hint": {
-         "zh": "全基因组关联",
-         "en": "Genome-wide association"
+         "zh": "通常指次要等位基因频率 (MAF) ≥ 1%",
+         "en": "Usually minor allele frequency (MAF) of 1% or more"
         },
         "go": "gwas"
        },
@@ -481,6 +485,10 @@
          "zh": "罕见变异",
          "en": "Rare variants"
         },
+        "hint": {
+         "zh": "通常指 MAF < 1%",
+         "en": "Usually MAF below 1%"
+        },
         "go": "rare"
        }
       ]
@@ -488,12 +496,12 @@
     },
     {
      "label": {
-      "zh": "体细胞突变频率比较",
-      "en": "Compare somatic mutation frequency"
+      "zh": "比较体细胞突变频率",
+      "en": "Compare somatic mutation frequencies"
      },
      "hint": {
-      "zh": "肿瘤测序",
-      "en": "Tumour sequencing"
+      "zh": "肿瘤测序数据",
+      "en": "Tumour sequencing data"
      },
      "go": "somatic"
     }

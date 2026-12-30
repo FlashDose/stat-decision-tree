@@ -94,6 +94,7 @@ function unitHelp() {
   return [el('div', { className: 'panel' }, el('h2', { textContent: t(u.helpTitle) }), el('ol', {}, ...u.helpSteps.map(x => el('li', { textContent: t(x) }))),
     el('h3', { textContent: t(u.helpExamplesTitle) }),
     ...u.helpExamples.map(([a, n, k]) => el('div', { className: 'ex' }, el('div', {}, el('b', { textContent: t(a) }), el('span', { textContent: t(n) })), btn(t(u.helpPick), () => setUnit(k)))),
+    el('p', {}, link('https://arriveguidelines.org/arrive-guidelines/study-design/1b/explanation', t(u.helpRef))),
     el('div', { className: 'btns' }, btn(t(u.helpBack), () => go({ screen: '' })), btn(t(UI.exit.option), () => go({ screen: 'exit' }))))];
 }
 function singleStop() {
@@ -114,7 +115,7 @@ function crumbs(labels) {
   const out = [];
   const add = (text, change) => { if (out.length) out.push(el('span', { textContent: '›' })); out.push(el('button', { textContent: text, title: t(UI.backHere), onclick: () => go({ screen: '', ...change }) })); };
   if (st.unit || st.area || st.screen) out.push(btn(t(UI.restart), () => go({ ...FRESH }), ''));
-  if (st.unit) add(t(UI.unit.tag) + t(UI.unit.options[st.unit].short), { unit: null, area: null, path: [] });
+  if (st.unit) add(t(UI.unit.crumb) + t(UI.unit.options[st.unit].short), { unit: null, area: null, path: [] });
   if (st.area) add(t(TREE[st.area].name), { area: null, path: [] });
   labels.forEach((l, i) => add(l, { path: st.path.slice(0, i) }));
   return out;

@@ -1,21 +1,21 @@
-# 统计方法决策树 · Statistical test decision tree
+# 统计方法决策树 · Statistical Method Decision Tree
 
-> ⚠ **制作中的 Demo，目前仅用于个人学习。** 方法和示例论文尚未经独立核对，请勿作为正式研究的唯一依据。
+> ⚠ **制作中的 Demo，目前仅用于个人学习。** 统计方法和示例论文尚未经独立核查，不应作为正式研究的唯一依据。
 >
-> ⚠ **Demo in progress, currently for personal study only.** Methods and example papers have not been independently checked. Do not rely on this alone for real research.
+> ⚠ **Demo in progress, currently for personal study only.** The methods and example papers have not been independently verified and should not be the sole basis for formal research.
 
-先确认样本量 n 数的是什么，再按研究情景选择统计方法。中英文双语，覆盖临床研究、bulk RNA-seq、单细胞、遗传变异与富集分析。
+面向具备学术背景的研究人员。先确定样本量 (sample size, n) 的计数单位，再依据研究设计选择统计方法。中英文双语，涵盖临床研究、bulk RNA-seq、单细胞 RNA-seq、遗传变异与富集分析。
 
-It settles what the sample size n counts, then leads to a method for the study situation. In Chinese and English, for clinical research, bulk RNA-seq, single-cell and genetic studies.
+For readers with an academic background. It first establishes the unit in which the sample size (n) is counted, then selects a method from the study design. In Chinese and English, for clinical research, bulk and single-cell RNA-seq, genetic variation and enrichment analysis.
 
 ## What is here
 
 | Path | Content |
 |---|---|
-| `data/methods.json` | One entry per method: situation, what n counts, R code, key points, mistakes, example paper |
+| `data/methods.json` | One entry per method: design and data, unit of sample size, R code, key points, common errors, example paper |
 | `data/tree.json` | Questions and answers of the decision tree |
 | `data/refs.json` | References |
-| `data/ui.json` | Interface text, the question about n, warnings, the "none of these" page |
+| `data/ui.json` | Interface text, the question on data structure, warnings, the page for designs not covered |
 | `src/` | Page structure, style and behaviour |
 | `docs/index.html` | Built page, self-contained; GitHub Pages serves this folder |
 
@@ -38,9 +38,22 @@ On 2026-12-29, 35 of the 36 R examples ran without error (R 4.5). `enrichGO` did
 
 ## Fields in `methods.json`
 
-- `unit` and `fits`: which answers to the question about n suit the method. Other answers show a warning.
+- `unit` and `fits`: which data structures suit the method. Other choices show a warning.
 - `code`: `{{中文||English}}` marks a comment in two languages.
 - `paper.highlights`: words in the PMC full text that a button jumps to and highlights. `kind` is `design`, `method` or `result`.
 - `paper.status: "replace"` shows the label 待替换 / To be replaced.
 
 Example papers are linked, not copied. Built with the help of Claude.
+
+## Terminology
+
+| 中文 | English | Use |
+|---|---|---|
+| 实验单位 | experimental unit | Smallest entity that can receive a treatment independently (ARRIVE guidelines) |
+| 样本量 (n) | sample size (n) | Number of experimental units |
+| 观测值 | observation | One recorded value |
+| 受试者、患者 | participant, patient | Experimental unit in studies of people |
+| 供者、动物 | donor, animal | Experimental unit in single-cell studies |
+| 生物学重复 | biological replicate | Independent unit in RNA-seq designs |
+| 样本 | sample | Physical specimen or library, never a synonym for a person |
+| 技术重复 | technical replicate | Repeated measurement of one specimen; does not add to n |

@@ -6,12 +6,12 @@
    "independent"
   ],
   "n": {
-   "zh": "个体数，每人一个数值",
-   "en": "subjects, one value each"
+   "zh": "受试者或实验单位，每个仅一个结局值",
+   "en": "participants or experimental units, one outcome value each"
   },
   "situation": {
-   "zh": "两组独立个体，连续结果，不需调整其他变量",
-   "en": "Two independent groups, continuous outcome, no adjustment needed"
+   "zh": "两个独立组，连续型结局 (continuous outcome)，不调整协变量",
+   "en": "Two independent groups, continuous outcome, no covariate adjustment"
   },
   "method": {
    "zh": "Welch t 检验 (Welch's t-test)",
@@ -19,26 +19,26 @@
   },
   "code": [
    "t.test(y ~ group, data = d)",
-   "# {{有明显离群值或偏态||Clear outliers or skew}}",
+   "# {{存在明显离群值或偏态分布时||With marked outliers or skewness}}",
    "wilcox.test(y ~ group, data = d)"
   ],
   "tips": [
    {
-    "zh": "报告均值差和 95% 置信区间 (confidence interval)",
-    "en": "Report the mean difference with its 95% confidence interval"
+    "zh": "报告均值差 (mean difference) 及其 95% 置信区间 (confidence interval, CI)",
+    "en": "Report the mean difference with its 95% confidence interval (CI)"
    },
    {
-    "zh": "Mann-Whitney U 检验比较的是\"哪组数值普遍更大\"，不是均值差",
-    "en": "Mann-Whitney U asks which group tends to have larger values; it does not compare means"
+    "zh": "Mann-Whitney U 检验评估一组的取值是否倾向于大于另一组，并不检验均值差",
+    "en": "The Mann-Whitney U test assesses whether values in one group tend to exceed those in the other; it does not test a difference in means"
    },
    {
-    "zh": "每组只有 3 个时，双侧 Mann-Whitney 的 p 值最小也只有 0.1",
-    "en": "With 3 per group, the smallest possible two-sided Mann-Whitney p-value is 0.1"
+    "zh": "每组 n = 3 时，双侧精确 Mann-Whitney U 检验可达到的最小 p 值为 0.1",
+    "en": "With n = 3 per group, the smallest attainable p-value of a two-sided exact Mann-Whitney U test is 0.1"
    }
   ],
   "avoid": {
-   "zh": "先做正态性或方差齐性检验，再按结果挑用哪种检验。",
-   "en": "Running a normality or equal-variance test first and letting it choose the test."
+   "zh": "先做正态性或方差齐性检验，再根据其结果选择主要检验方法。",
+   "en": "Selecting the primary test on the basis of a preliminary test for normality or equal variances."
   },
   "refs": [],
   "paper": {
@@ -47,8 +47,8 @@
    "title": "Elevated hippocampal copper in cases of type 2 diabetes",
    "doi": "10.1016/j.ebiom.2022.104317",
    "note": {
-    "zh": "比较 2 型糖尿病患者与对照者海马的铜含量，并说明了为什么选 Welch 检验。",
-    "en": "Compares hippocampal copper in people with type 2 diabetes and controls, and explains why Welch was chosen."
+    "zh": "比较 2 型糖尿病患者与对照者的海马铜含量，并说明了选择 Welch 检验的理由。",
+    "en": "Compares hippocampal copper content between patients with type 2 diabetes and controls, and justifies the choice of the Welch test."
    },
    "highlights": [
     {
@@ -75,39 +75,39 @@
    "independent"
   ],
   "n": {
-   "zh": "个体数，每人一行数据",
-   "en": "subjects, one row each"
+   "zh": "受试者，每人一行数据",
+   "en": "participants, one row of data each"
   },
   "situation": {
-   "zh": "观察性研究，连续结果，需要调整混杂因素",
-   "en": "Observational study, continuous outcome, confounders to adjust for"
+   "zh": "观察性研究 (observational study)，连续型结局，需调整混杂因素",
+   "en": "Observational study, continuous outcome, adjustment for confounders"
   },
   "method": {
-   "zh": "多元线性回归 (multiple linear regression)",
-   "en": "Multiple linear regression"
+   "zh": "多变量线性回归 (multivariable linear regression)",
+   "en": "Multivariable linear regression"
   },
   "code": [
    "m <- lm(y ~ group + age + sex, data = d)",
    "summary(m); confint(m)",
-   "plot(m)  # {{检查残差||Check the residuals}}"
+   "plot(m)  # {{检查残差图||Inspect residual plots}}"
   ],
   "tips": [
    {
-    "zh": "混杂因素 (confounder) 按临床知识和因果关系事先选定",
-    "en": "Choose confounders in advance from clinical and causal knowledge"
+    "zh": "依据临床知识和因果结构预先选定混杂因素 (confounder)",
+    "en": "Prespecify confounders on the basis of clinical knowledge and causal structure"
    },
    {
-    "zh": "残差散开不均时用稳健标准误 (robust standard errors)",
-    "en": "Use robust standard errors if residual spread is uneven"
+    "zh": "残差 (residual) 方差不齐时，使用稳健标准误 (robust standard error)",
+    "en": "Use robust standard errors when residual variance is not constant"
    },
    {
-    "zh": "只能调整测量到的因素",
-    "en": "Only measured factors can be adjusted for"
+    "zh": "只能调整已测量的混杂因素；残余混杂 (residual confounding) 仍可能存在",
+    "en": "Only measured confounders can be adjusted for; residual confounding may remain"
    }
   ],
   "avoid": {
-   "zh": "把治疗之后才发生的变量（中介变量，mediator）也放进去调整。",
-   "en": "Adjusting for variables that arise after treatment (mediators)."
+   "zh": "将暴露或治疗之后产生的变量（如中介变量，mediator）作为混杂因素纳入调整。",
+   "en": "Adjusting for variables that arise after the exposure or treatment (such as mediators) as if they were confounders."
   },
   "refs": [],
   "paper": {
@@ -116,8 +116,8 @@
    "title": "Association of relationship satisfaction with blood pressure: a cross-sectional study of older adults in rural Burkina Faso",
    "doi": "10.1136/bmjopen-2024-089374",
    "note": {
-    "zh": "横断面研究，分析伴侣关系满意度与血压的关系，调整了年龄和性别。",
-    "en": "Cross-sectional study of relationship satisfaction and blood pressure, adjusted for age and gender."
+    "zh": "横断面研究，分析伴侣关系满意度与血压的关联，调整了年龄和性别。",
+    "en": "Cross-sectional study of the association between relationship satisfaction and blood pressure, adjusted for age and gender."
    },
    "highlights": [
     {
@@ -145,15 +145,15 @@
    "repeated"
   ],
   "n": {
-   "zh": "患者数。基线值和随访值放在同一行，每人仍是一行",
-   "en": "patients. Baseline and follow-up go in the same row, so there is still one row per patient"
+   "zh": "随机分组的患者；基线值与随访值列于同一行",
+   "en": "randomized patients; baseline and follow-up values are held in the same row"
   },
   "situation": {
-   "zh": "随机试验，连续结果，有基线值",
-   "en": "Randomized trial, continuous outcome, baseline measured"
+   "zh": "随机对照试验 (randomized controlled trial)，连续型结局，已测量基线值",
+   "en": "Randomized controlled trial, continuous outcome with a baseline measurement"
   },
   "method": {
-   "zh": "协方差分析 (ANCOVA)",
+   "zh": "协方差分析 (analysis of covariance, ANCOVA)",
    "en": "Analysis of covariance (ANCOVA)"
   },
   "code": [
@@ -162,21 +162,21 @@
   ],
   "tips": [
    {
-    "zh": "结果用随访值，基线值作为协变量 (covariate)",
-    "en": "Use the follow-up value as outcome and the baseline as a covariate"
+    "zh": "以随访值为结局，以基线值为协变量 (covariate)",
+    "en": "Use the follow-up value as the outcome and the baseline value as a covariate"
    },
    {
-    "zh": "分层随机时，把分层因素也放进模型",
-    "en": "If randomization was stratified, include the stratification factors"
+    "zh": "采用分层随机化 (stratified randomization) 时，模型应纳入分层因素",
+    "en": "If randomization was stratified, include the stratification factors in the model"
    },
    {
-    "zh": "非随机研究里调整基线可能引入偏倚，需另行考虑",
-    "en": "In non-randomized studies, adjusting for baseline can introduce bias and needs separate thought"
+    "zh": "在非随机研究中，调整基线值可能引入偏倚，应结合因果结构判断",
+    "en": "In non-randomized studies, baseline adjustment can introduce bias and should be judged against the causal structure"
    }
   ],
   "avoid": {
-   "zh": "用 p 值检验两组基线是否\"均衡\"，或各组分别做前后检验再比较谁显著。",
-   "en": "Testing baseline \"balance\" with p-values, or testing before versus after within each arm and comparing which is significant."
+   "zh": "对基线特征做组间显著性检验；或在各组内分别做前后比较，再对比两组的显著性。",
+   "en": "Significance testing of baseline characteristics; or testing change within each arm and then comparing which arm reached significance."
   },
   "refs": [
    "vick",
@@ -188,8 +188,8 @@
    "title": "Effect of curcumin on fatigue and musculoskeletal health in postmenopausal women: a double-blind randomised controlled trial",
    "doi": "10.1136/bmjopen-2024-096399",
    "note": {
-    "zh": "随机试验，干预后评分为结果，基线评分为协变量。",
-    "en": "Randomized trial with the post-treatment score as outcome and the baseline score as covariate."
+    "zh": "随机试验，以干预后评分为结局，以基线评分为协变量。",
+    "en": "Randomized trial with the post-intervention score as the outcome and the baseline score as a covariate."
    },
    "highlights": [
     {
@@ -216,12 +216,12 @@
    "repeated"
   ],
   "n": {
-   "zh": "对数，不是测量次数",
-   "en": "pairs, not measurements"
+   "zh": "对子数，而非测量次数",
+   "en": "pairs, not individual measurements"
   },
   "situation": {
-   "zh": "同一个体两次测量（前后、左右、配对设计），连续结果",
-   "en": "Two measurements per person (before/after, left/right, matched pairs), continuous outcome"
+   "zh": "配对设计 (paired design)，连续型结局：同一受试者的前后或左右测量，或匹配的对子",
+   "en": "Paired design, continuous outcome: before-after or left-right measurements in the same participant, or matched pairs"
   },
   "method": {
    "zh": "配对 t 检验 (paired t-test)",
@@ -229,27 +229,27 @@
   },
   "code": [
    "t.test(d$after, d$before, paired = TRUE)",
-   "# {{数值为正且右偏：先取对数||Positive, right-skewed values: take logs first}}",
+   "# {{正值且右偏：先做对数转换||Positive, right-skewed values: log-transform first}}",
    "t.test(log(d$after), log(d$before), paired = TRUE)",
-   "# {{差值大致对称但有离群值||Differences roughly symmetric, with outliers}}",
+   "# {{差值近似对称但存在离群值||Differences approximately symmetric, with outliers}}",
    "wilcox.test(d$after, d$before, paired = TRUE)",
-   "# {{差值明显偏态：符号检验||Clearly skewed differences: sign test}}",
+   "# {{差值明显偏态：符号检验||Markedly skewed differences: sign test}}",
    "dif <- d$after - d$before",
    "binom.test(sum(dif > 0), sum(dif != 0))"
   ],
   "tips": [
    {
-    "zh": "看差值的分布，不是原始值",
-    "en": "Look at the distribution of the differences, not the raw values"
+    "zh": "分布假设针对配对差值 (paired difference)，而非原始测量值",
+    "en": "Distributional assumptions apply to the paired differences, not to the raw measurements"
    },
    {
-    "zh": "要解释为中位数差时，Wilcoxon 符号秩检验 (signed-rank test) 要求差值分布对称；明显偏态时用符号检验 (sign test)",
-    "en": "To read it as a median difference, the Wilcoxon signed-rank test needs symmetric differences; use the sign test when they are clearly skewed"
+    "zh": "若将 Wilcoxon 符号秩检验 (signed-rank test) 解释为对中位数差值的检验，须假设差值分布对称；差值明显偏态时可用符号检验 (sign test)",
+    "en": "Interpreting the Wilcoxon signed-rank test as a test of the median difference requires symmetrically distributed differences; the sign test is an alternative when they are markedly skewed"
    }
   ],
   "avoid": {
-   "zh": "把配对数据当两组独立数据分析；没有对照组时把前后变化都归功于治疗。",
-   "en": "Analysing pairs as two independent groups, or crediting treatment for all change when there is no control group."
+   "zh": "将配对数据按两个独立组分析；或在缺乏对照组时，把前后变化全部归因于治疗。",
+   "en": "Analysing paired data as two independent groups; or attributing the entire before-after change to treatment without a control group."
   },
   "refs": [
    "sign"
@@ -260,8 +260,8 @@
    "title": "Longitudinal Changes in Temporospatial Gait Characteristics during the First Year Post-Stroke",
    "doi": "10.3390/brainsci11121648",
    "note": {
-    "zh": "同一批卒中患者两个时间点的步态比较。作者提到部分变量偏态，读时留意这一点。",
-    "en": "Gait of the same stroke patients at two time points. The authors note that some variables were skewed, so read with that in mind."
+    "zh": "比较同一批卒中患者在两个时间点的步态参数。作者指出部分变量呈偏态分布，解读时应予注意。",
+    "en": "Compares gait parameters at two time points in the same stroke patients. The authors note that some variables were skewed, which should be considered when interpreting the results."
    },
    "highlights": [
     {
@@ -288,41 +288,41 @@
    "independent"
   ],
   "n": {
-   "zh": "个体数，每人只属于一个组",
-   "en": "subjects, each in one group only"
+   "zh": "受试者或实验单位，每个仅属于一个组",
+   "en": "participants or experimental units, each belonging to one group only"
   },
   "situation": {
-   "zh": "三组及以上独立个体，连续结果",
+   "zh": "三个及以上独立组，连续型结局",
    "en": "Three or more independent groups, continuous outcome"
   },
   "method": {
-   "zh": "Welch 方差分析 (Welch's ANOVA) 加事后比较 (post hoc test)",
+   "zh": "Welch 方差分析 (Welch's ANOVA) 及事后多重比较 (post hoc comparison)",
    "en": "Welch's ANOVA with post hoc comparisons"
   },
   "code": [
    "oneway.test(y ~ group, data = d)",
    "rstatix::games_howell_test(d, y ~ group)",
-   "# {{有明显离群值或偏态||Clear outliers or skew}}",
+   "# {{存在明显离群值或偏态分布时||With marked outliers or skewness}}",
    "kruskal.test(y ~ group, data = d)",
    "rstatix::dunn_test(d, y ~ group, p.adjust.method = \"holm\")"
   ],
   "tips": [
    {
-    "zh": "只和对照组比时用 Dunnett 法",
-    "en": "Use Dunnett when every comparison is against one control"
+    "zh": "仅与同一对照组比较时，可用 Dunnett 检验",
+    "en": "When all comparisons are against a single control, use the Dunnett test"
    },
    {
-    "zh": "Tukey 和常规 Dunnett 假定方差齐；Games-Howell 不要求",
-    "en": "Tukey and standard Dunnett assume equal variances; Games-Howell does not"
+    "zh": "Tukey 检验和标准 Dunnett 检验假设方差齐；Games-Howell 检验不要求方差齐",
+    "en": "The Tukey and standard Dunnett tests assume equal variances; the Games-Howell test does not"
    },
    {
-    "zh": "组别有顺序（如剂量）时，趋势检验更有效",
-    "en": "For ordered groups such as doses, a trend test has more power"
+    "zh": "组别存在自然顺序（如剂量）时，趋势检验 (trend test) 的效能通常更高",
+    "en": "For naturally ordered groups (such as doses), a trend test usually has greater power"
    }
   ],
   "avoid": {
-   "zh": "两两做多次 t 检验而不校正。",
-   "en": "Running many pairwise t-tests without correction."
+   "zh": "对所有组别两两进行 t 检验而不校正多重比较。",
+   "en": "Performing all pairwise t-tests without correction for multiple comparisons."
   },
   "refs": [],
   "paper": {
@@ -332,7 +332,7 @@
    "doi": "10.1371/journal.pone.0246862",
    "note": {
     "zh": "比较多囊卵巢综合征各表型与对照组的激素和代谢指标。",
-    "en": "Compares hormonal and metabolic measures across polycystic ovary syndrome phenotypes and controls."
+    "en": "Compares hormonal and metabolic measures between polycystic ovary syndrome phenotypes and controls."
    },
    "highlights": [
     {
@@ -359,44 +359,44 @@
    "repeated"
   ],
   "n": {
-   "zh": "个体数。每人有多行，但行数不是 n",
-   "en": "subjects. Each has several rows, but the rows are not n"
+   "zh": "受试者；每人有多行数据，但行数不是样本量",
+   "en": "participants; each contributes several rows, but the number of rows is not the sample size"
   },
   "situation": {
-   "zh": "同一批个体多个时间点重复测量，连续结果",
-   "en": "Repeated measurements over several time points, continuous outcome"
+   "zh": "同一受试者在多个时间点重复测量 (repeated measures)，连续型结局",
+   "en": "Repeated measures in the same participants over several time points, continuous outcome"
   },
   "method": {
-   "zh": "混合模型 (mixed model)；随访时间固定的试验常用 MMRM",
-   "en": "Mixed model; MMRM for trials with fixed visits"
+   "zh": "线性混合模型 (linear mixed model)；随访时点固定的试验常用重复测量混合模型 (mixed model for repeated measures, MMRM)",
+   "en": "Linear mixed model; for trials with fixed visits, the mixed model for repeated measures (MMRM)"
   },
   "code": [
    "library(mmrm)",
    "d$id <- factor(d$id); d$time <- factor(d$time)",
-   "# {{y 只含随访值，基线放在 baseline 列||y holds follow-up values only; baseline is its own column}}",
+   "# {{y 仅含随访值；基线值单列于 baseline||y contains follow-up values only; baseline is a separate column}}",
    "m <- mmrm(y ~ group * time + baseline + us(time | id), data = d)",
    "summary(m)",
-   "# {{随访时间不固定：随机截距加随机斜率||Irregular visit times: random intercept and slope}}",
+   "# {{随访时间不固定：随机截距和随机斜率||Irregular visit times: random intercept and slope}}",
    "d$t_num <- as.numeric(d$time)",
    "lmerTest::lmer(y ~ group * t_num + (1 + t_num | id), data = d)"
   ],
   "tips": [
    {
-    "zh": "MMRM 即重复测量混合模型 (mixed model for repeated measures)",
-    "en": "MMRM stands for mixed model for repeated measures"
+    "zh": "MMRM 通常采用非结构化协方差矩阵 (unstructured covariance matrix) 描述各时点之间的相关性",
+    "en": "MMRM usually specifies an unstructured covariance matrix for the correlation between visits"
    },
    {
-    "zh": "交互项 group:time 回答\"变化趋势是否不同\"；试验通常再报告主要时间点的组间差",
-    "en": "The group:time interaction asks whether trends differ; trials usually also report the group difference at the primary visit"
+    "zh": "交互项 group:time 检验各组随时间的变化是否不同；临床试验通常还报告主要时点的组间差值",
+    "en": "The group:time interaction tests whether change over time differs between groups; trials usually also report the between-group difference at the primary time point"
    },
    {
-    "zh": "允许部分时间点缺失，前提是缺失可由已观测数据解释 (missing at random)",
-    "en": "Handles missing visits if missingness can be explained by observed data (missing at random)"
+    "zh": "允许部分随访缺失，前提是满足随机缺失 (missing at random) 假设，即缺失可由已观测数据解释",
+    "en": "Accommodates missing visits under the missing-at-random assumption, that is, when missingness can be explained by observed data"
    }
   ],
   "avoid": {
-   "zh": "每个时间点单独检验；或只放随机截距，时间相关性强时会明显增加假阳性。",
-   "en": "Testing each time point separately; or using a random intercept alone, which inflates false positives when neighbouring visits are strongly correlated."
+   "zh": "在每个时间点分别检验；或在相邻时点相关性较强时仅设随机截距 (random intercept)，导致 I 类错误 (type I error) 增加。",
+   "en": "Testing each time point separately; or fitting only a random intercept when adjacent visits are strongly correlated, which inflates the type I error rate."
   },
   "refs": [],
   "paper": {
@@ -405,8 +405,8 @@
    "title": "Effects of eptinezumab on self-reported work productivity in adults with migraine and prior preventive treatment failure in the randomized, double-blind, placebo-controlled DELIVER study",
    "doi": "10.1186/s10194-022-01521-w",
    "note": {
-    "zh": "偏头痛药物试验，用 MMRM 分析各次随访相对基线的变化。",
-    "en": "Migraine drug trial using MMRM for change from baseline at each visit."
+    "zh": "偏头痛药物试验，用 MMRM 分析各次随访相对于基线的变化。",
+    "en": "Migraine drug trial that uses MMRM to analyse change from baseline at each visit."
    },
    "highlights": [
     {
@@ -433,36 +433,36 @@
    "independent"
   ],
   "n": {
-   "zh": "个体数，每人只计一次",
-   "en": "subjects, each counted once"
+   "zh": "受试者，每人仅计数一次",
+   "en": "participants, each counted once"
   },
   "situation": {
-   "zh": "独立分组，是/否结果，不调整其他变量",
-   "en": "Independent groups, yes/no outcome, no adjustment"
+   "zh": "独立组，二分类结局 (binary outcome)，不调整协变量",
+   "en": "Independent groups, binary outcome, no covariate adjustment"
   },
   "method": {
-   "zh": "卡方检验 (chi-square test)；期望频数太小时用 Fisher 精确检验",
+   "zh": "卡方检验 (chi-square test)；期望频数过小时用 Fisher 精确检验 (Fisher exact test)",
    "en": "Chi-square test; Fisher exact test when expected counts are small"
   },
   "code": [
    "tb <- table(d$group, d$event)",
-   "chisq.test(tb)$expected  # {{先看期望频数||Check expected counts first}}",
+   "chisq.test(tb)$expected  # {{首先检查期望频数||Check expected counts first}}",
    "chisq.test(tb, correct = FALSE)",
    "fisher.test(tb)"
   ],
   "tips": [
    {
-    "zh": "看的是期望频数 (expected count) 不是实际频数：四格表有小于 5 的就用 Fisher",
-    "en": "What matters is the expected count, not the observed one: in a 2×2 table, use Fisher if any is below 5"
+    "zh": "判断依据是期望频数 (expected count)，而非观测频数：2×2 表中任一期望频数小于 5 时，用 Fisher 精确检验",
+    "en": "The criterion is the expected, not the observed, count: in a 2×2 table, use the Fisher exact test if any expected count is below 5"
    },
    {
-    "zh": "同时报告率差、相对危险度 (relative risk) 或优势比 (odds ratio) 及置信区间",
-    "en": "Also report the risk difference, relative risk or odds ratio with a confidence interval"
+    "zh": "报告率差 (risk difference)、相对危险度 (relative risk) 或优势比 (odds ratio)，并给出置信区间",
+    "en": "Report the risk difference, relative risk or odds ratio with its confidence interval"
    }
   ],
   "avoid": {
-   "zh": "只报 p 值，不报效应量。",
-   "en": "Reporting a p-value with no effect size."
+   "zh": "只报告 p 值，不报告效应量 (effect size)。",
+   "en": "Reporting a p-value without an effect size."
   },
   "refs": [],
   "paper": {
@@ -471,8 +471,8 @@
    "title": "New Therapeutic Maneuver for Horizontal Semicircular Canal Cupulolithiasis: A Prospective Randomized Trial",
    "doi": "10.3390/jcm11144136",
    "note": {
-    "zh": "小型随机试验，比较两种复位手法的有效率，卡方与 Fisher 都用到。",
-    "en": "Small randomized trial comparing success rates of two manoeuvres, using both chi-square and Fisher."
+    "zh": "小样本随机试验，用卡方检验和 Fisher 精确检验比较两种复位手法的成功率。",
+    "en": "Small randomized trial comparing the success rates of two repositioning manoeuvres with chi-square and Fisher exact tests."
    },
    "highlights": [
     {
@@ -499,15 +499,15 @@
    "independent"
   ],
   "n": {
-   "zh": "个体数。能放几个变量，主要看人数较少的那类结果",
-   "en": "subjects. How many variables fit depends mainly on the rarer outcome"
+   "zh": "受试者；可纳入的变量数主要受较少见结局类别的人数限制",
+   "en": "participants; the number of variables that can be included is limited mainly by the size of the less frequent outcome category"
   },
   "situation": {
-   "zh": "是/否结果，需要调整混杂因素",
-   "en": "Yes/no outcome, confounders to adjust for"
+   "zh": "二分类结局，需调整混杂因素",
+   "en": "Binary outcome, adjustment for confounders"
   },
   "method": {
-   "zh": "逻辑回归 (logistic regression)",
+   "zh": "Logistic 回归 (logistic regression)",
    "en": "Logistic regression"
   },
   "code": [
@@ -517,21 +517,21 @@
   ],
   "tips": [
    {
-    "zh": "变量按临床知识预先选定",
-    "en": "Choose variables in advance from clinical knowledge"
+    "zh": "依据临床知识预先选定变量",
+    "en": "Prespecify variables on the basis of clinical knowledge"
    },
    {
-    "zh": "事件少或某组全是/全否时，用 Firth 校正（logistf 包）",
-    "en": "With few events, or a group that is all yes or all no, use Firth correction (logistf package)"
+    "zh": "事件数少，或出现完全分离 (separation，即某组结局全部相同) 时，使用 Firth 校正（logistf 包）",
+    "en": "With few events or separation (all outcomes identical within a group), use Firth correction (logistf package)"
    },
    {
-    "zh": "配对的病例对照研究用条件逻辑回归 (conditional logistic regression)",
-    "en": "For matched case-control studies use conditional logistic regression"
+    "zh": "匹配病例对照研究使用条件 logistic 回归 (conditional logistic regression)",
+    "en": "For matched case-control studies, use conditional logistic regression"
    }
   ],
   "avoid": {
-   "zh": "用单因素 p 值筛变量再放进多因素模型；结局常见时把优势比当成相对危险度。",
-   "en": "Screening variables by univariable p-values; reading odds ratios as relative risks when the outcome is common."
+   "zh": "依据单变量分析的 p 值筛选变量；或在结局常见时将优势比解释为相对危险度。",
+   "en": "Selecting variables by univariable p-values; or interpreting the odds ratio as a relative risk when the outcome is common."
   },
   "refs": [],
   "paper": {
@@ -540,8 +540,8 @@
    "title": "Association of Environmental tobacco smoke exposure with depression among non-smoking adults",
    "doi": "10.1186/s12889-021-11780-y",
    "note": {
-    "zh": "分析二手烟暴露与抑郁的关系，报告调整后的优势比。",
-    "en": "Second-hand smoke and depression, reported as adjusted odds ratios."
+    "zh": "分析二手烟暴露与抑郁的关联，报告调整后的优势比。",
+    "en": "Analyses the association between second-hand smoke exposure and depression, reporting adjusted odds ratios."
    },
    "highlights": [
     {
@@ -568,12 +568,12 @@
    "repeated"
   ],
   "n": {
-   "zh": "对数。信息主要来自两次结果不一致的对",
-   "en": "pairs. Most of the information comes from pairs whose two results differ"
+   "zh": "对子数；检验所用的信息来自结果不一致的对子 (discordant pair)",
+   "en": "pairs; the information used by the test comes from discordant pairs"
   },
   "situation": {
-   "zh": "同一个体的两个是/否结果（治疗前后、两种检查的阳性率）",
-   "en": "Two yes/no results per person (before/after, positivity of two tests)"
+   "zh": "配对的二分类结局：同一受试者治疗前后的状态，或两种检测的结果",
+   "en": "Paired binary outcomes: status before and after treatment, or results of two tests, in the same participants"
   },
   "method": {
    "zh": "McNemar 检验 (McNemar's test)",
@@ -582,26 +582,22 @@
   "code": [
    "tb <- table(d$test_a, d$test_b)",
    "mcnemar.test(tb)",
-   "# {{不一致的人数少于 25：精确检验||Fewer than 25 discordant people: exact version}}",
+   "# {{不一致对子少于 25 对时用精确检验||Fewer than 25 discordant pairs: use the exact test}}",
    "binom.test(tb[1, 2], tb[1, 2] + tb[2, 1])"
   ],
   "tips": [
    {
-    "zh": "信息来自两次结果不一致 (discordant) 的个体",
-    "en": "The information comes from people whose two results disagree"
+    "zh": "比较两种检测的灵敏度时，仅纳入经参考标准 (reference standard) 确诊的患者",
+    "en": "To compare the sensitivity of two tests, include only patients with disease confirmed by the reference standard"
    },
    {
-    "zh": "比较两种检查的灵敏度时，只用确诊患者的数据",
-    "en": "To compare the sensitivity of two tests, use confirmed patients only"
-   },
-   {
-    "zh": "它比较阳性率是否不同；一致程度请用 kappa",
-    "en": "It compares positivity rates; use kappa for agreement"
+    "zh": "McNemar 检验比较两个阳性率；评价一致性 (agreement) 应使用 kappa 系数",
+    "en": "McNemar's test compares two proportions of positive results; use the kappa coefficient to assess agreement"
    }
   ],
   "avoid": {
-   "zh": "用普通卡方检验。",
-   "en": "Using an ordinary chi-square test."
+   "zh": "使用适用于独立组的普通卡方检验。",
+   "en": "Using the ordinary chi-square test, which assumes independent groups."
   },
   "refs": [],
   "paper": {
@@ -610,8 +606,8 @@
    "title": "Superiority of a Novel Mp1p Antigen Detection Enzyme Immunoassay Compared to Standard BACTEC Blood Culture in the Diagnosis of Talaromycosis",
    "doi": "10.1093/cid/ciaa826",
    "note": {
-    "zh": "同一批患者做抗原检测和血培养，比较两者的灵敏度。",
-    "en": "Antigen test and blood culture in the same patients, comparing sensitivity."
+    "zh": "在同一批患者中比较抗原检测与血培养的灵敏度。",
+    "en": "Compares the sensitivity of antigen testing and blood culture in the same patients."
    },
    "highlights": [
     {
@@ -638,43 +634,43 @@
    "repeated"
   ],
   "n": {
-   "zh": "个体数，不是测量次数",
-   "en": "subjects, not measurements"
+   "zh": "受试者，而非测量次数",
+   "en": "participants, not measurements"
   },
   "situation": {
-   "zh": "同一个体多次测量，是/否结果",
-   "en": "Repeated yes/no outcomes in the same people"
+   "zh": "同一受试者的二分类结局重复测量",
+   "en": "Repeated binary outcomes in the same participants"
   },
   "method": {
-   "zh": "广义估计方程 (GEE) 或广义线性混合模型 (GLMM)",
-   "en": "GEE or generalized linear mixed model (GLMM)"
+   "zh": "广义估计方程 (generalized estimating equations, GEE) 或广义线性混合模型 (generalized linear mixed model, GLMM)",
+   "en": "Generalized estimating equations (GEE) or generalized linear mixed model (GLMM)"
   },
   "code": [
    "d <- d[order(d$id, d$time), ]",
-   "# {{人群平均效应||Population-average effect}}",
+   "# {{总体平均效应||Population-average effect}}",
    "geepack::geeglm(event ~ group * time, id = id, data = d,",
    "                family = binomial, corstr = \"exchangeable\")",
-   "# {{个体水平效应||Subject-specific effect}}",
+   "# {{个体特异效应||Subject-specific effect}}",
    "lme4::glmer(event ~ group * time + (1 | id), data = d,",
    "            family = binomial)"
   ],
   "tips": [
    {
-    "zh": "GEE 即 generalized estimating equations；个体少于约 40 个时标准误偏小，需小样本校正",
-    "en": "GEE stands for generalized estimating equations; below about 40 people its standard errors run small and need a correction"
+    "zh": "受试者少于约 40 人时，GEE 的稳健标准误偏小，需做小样本校正",
+    "en": "With fewer than about 40 participants, GEE robust standard errors are biased downwards and require a small-sample correction"
    },
    {
-    "zh": "两种模型的优势比含义不同，数值也不同，不要混着比较",
-    "en": "Odds ratios from the two models mean different things and differ in size; do not compare them directly"
+    "zh": "GEE 估计总体平均 (population-average) 效应，GLMM 估计个体特异 (subject-specific) 效应；两者的优势比含义和数值不同，不宜直接比较",
+    "en": "GEE estimates population-average effects and GLMM subject-specific effects; the two odds ratios differ in meaning and magnitude and should not be compared directly"
    },
    {
-    "zh": "重复的次数结果把 binomial 换成 poisson 或负二项",
-    "en": "For repeated counts, replace binomial with poisson or negative binomial"
+    "zh": "重复测量的计数型结局可改用泊松分布 (Poisson) 或负二项分布 (negative binomial)",
+    "en": "For repeated count outcomes, use a Poisson or negative binomial distribution instead"
    }
   ],
   "avoid": {
-   "zh": "把每次测量当独立个体做普通逻辑回归。",
-   "en": "Treating each measurement as a separate person in ordinary logistic regression."
+   "zh": "将每次测量视为独立受试者，进行普通 logistic 回归。",
+   "en": "Fitting ordinary logistic regression with each measurement treated as an independent participant."
   },
   "refs": [],
   "paper": {
@@ -683,8 +679,8 @@
    "title": "SmokefreeTXT for Homeless Smokers: Pilot Randomized Controlled Trial",
    "doi": "10.2196/13162",
    "note": {
-    "zh": "戒烟试验，每人测 14 次是否戒断，用 GEE 处理重复。",
-    "en": "Smoking cessation trial with 14 yes/no abstinence checks per person, handled by GEE."
+    "zh": "戒烟试验，每名受试者接受 14 次戒断状态评估，用 GEE 处理重复测量。",
+    "en": "Smoking cessation trial with 14 assessments of abstinence per participant, analysed with GEE."
    },
    "highlights": [
     {
@@ -711,15 +707,15 @@
    "independent"
   ],
   "n": {
-   "zh": "患者数。信息量主要由事件数决定",
-   "en": "patients. The number of events mainly determines the information"
+   "zh": "患者；检验效能 (statistical power) 主要取决于事件数",
+   "en": "patients; statistical power depends mainly on the number of events"
   },
   "situation": {
-   "zh": "生存时间（有删失），比较组间曲线",
-   "en": "Time to event with censoring, comparing groups"
+   "zh": "生存时间 (time-to-event) 数据，存在删失 (censoring)，比较组间生存曲线",
+   "en": "Time-to-event data with censoring, comparison of survival curves between groups"
   },
   "method": {
-   "zh": "Kaplan-Meier 曲线加 log-rank 检验",
+   "zh": "Kaplan-Meier 曲线与 log-rank 检验",
    "en": "Kaplan-Meier curves with the log-rank test"
   },
   "code": [
@@ -729,21 +725,21 @@
   ],
   "tips": [
    {
-    "zh": "删失 (censoring)：随访结束时事件还没发生",
-    "en": "Censoring: the event had not happened when follow-up ended"
+    "zh": "删失指观察结束时尚未观察到目标事件",
+    "en": "Censoring means that the event had not been observed by the end of observation"
    },
    {
-    "zh": "假定删失与预后无关",
-    "en": "Assumes censoring is unrelated to prognosis"
+    "zh": "假设删失与预后无关，即非信息性删失 (non-informative censoring)",
+    "en": "Assumes non-informative censoring, that is, censoring unrelated to prognosis"
    },
    {
-    "zh": "曲线交叉时 log-rank 检验效能低",
-    "en": "The log-rank test has low power when curves cross"
+    "zh": "生存曲线交叉时，log-rank 检验的效能较低",
+    "en": "The log-rank test has low power when survival curves cross"
    }
   ],
   "avoid": {
-   "zh": "丢掉删失者，或只比较平均生存时间。",
-   "en": "Dropping censored people, or simply comparing average survival times."
+   "zh": "剔除删失的患者；或直接比较平均生存时间。",
+   "en": "Excluding censored patients; or directly comparing mean survival times."
   },
   "refs": [],
   "paper": {
@@ -753,7 +749,7 @@
    "doi": "10.1186/1758-2652-13-18",
    "note": {
     "zh": "随机试验，比较两组儿童的生存曲线。",
-    "en": "Randomized trial comparing survival curves of children in two arms."
+    "en": "Randomized trial comparing survival curves between two groups of children."
    },
    "highlights": [
     {
@@ -780,36 +776,36 @@
    "independent"
   ],
   "n": {
-   "zh": "患者数。信息量主要由事件数决定",
-   "en": "patients. The number of events mainly determines the information"
+   "zh": "患者；检验效能 (statistical power) 主要取决于事件数",
+   "en": "patients; statistical power depends mainly on the number of events"
   },
   "situation": {
-   "zh": "生存时间，需要调整协变量",
-   "en": "Time to event, covariates to adjust for"
+   "zh": "生存时间数据，需调整协变量",
+   "en": "Time-to-event data, adjustment for covariates"
   },
   "method": {
-   "zh": "Cox 比例风险回归 (Cox proportional hazards)",
+   "zh": "Cox 比例风险回归 (Cox proportional hazards regression)",
    "en": "Cox proportional hazards regression"
   },
   "code": [
    "library(survival)",
    "m <- coxph(Surv(time, status) ~ group + age, data = d)",
    "summary(m)",
-   "cox.zph(m)  # {{检查比例风险假定||Check proportional hazards}}"
+   "cox.zph(m)  # {{检查比例风险假设||Assess the proportional hazards assumption}}"
   ],
   "tips": [
    {
-    "zh": "结果报风险比 (hazard ratio) 和置信区间",
+    "zh": "报告风险比 (hazard ratio) 及其置信区间",
     "en": "Report the hazard ratio with its confidence interval"
    },
    {
-    "zh": "比例风险不成立时，考虑限制性平均生存时间 (restricted mean survival time, RMST) 或时变系数",
-    "en": "If hazards are not proportional, consider restricted mean survival time (RMST) or time-varying coefficients"
+    "zh": "比例风险假设不成立时，可考虑限制性平均生存时间 (restricted mean survival time, RMST) 或时变系数 (time-varying coefficient)",
+    "en": "If the proportional hazards assumption does not hold, consider restricted mean survival time (RMST) or time-varying coefficients"
    }
   ],
   "avoid": {
-   "zh": "不检查比例风险假定；按治疗开始后才知道的信息分组（永恒时间偏倚，immortal time bias）。",
-   "en": "Skipping the proportional hazards check; grouping people by information known only after follow-up began (immortal time bias)."
+   "zh": "未检查比例风险假设；或依据随访开始后才获得的信息分组，造成永恒时间偏倚 (immortal time bias)。",
+   "en": "Not assessing the proportional hazards assumption; or defining groups by information that became available only after follow-up began, which causes immortal time bias."
   },
   "refs": [],
   "paper": {
@@ -818,8 +814,8 @@
    "title": "Association between delirium superimposed on dementia and mortality in hospitalized older adults: A prospective cohort study",
    "doi": "10.1371/journal.pmed.1002264",
    "note": {
-    "zh": "前瞻性队列，协变量事先选定，分析谵妄叠加痴呆与死亡。",
-    "en": "Prospective cohort with covariates chosen in advance, on delirium with dementia and mortality."
+    "zh": "前瞻性队列研究，预先选定协变量，分析痴呆叠加谵妄与死亡的关联。",
+    "en": "Prospective cohort study with prespecified covariates on the association between delirium superimposed on dementia and mortality."
    },
    "highlights": [
     {
@@ -846,39 +842,39 @@
    "independent"
   ],
   "n": {
-   "zh": "患者数。每类事件分别计数",
-   "en": "patients. Count each type of event separately"
+   "zh": "患者；各类事件分别计数",
+   "en": "patients; each event type is counted separately"
   },
   "situation": {
-   "zh": "生存时间，有竞争风险 (competing risks)",
-   "en": "Time to event with competing risks"
+   "zh": "生存时间数据，存在竞争风险 (competing risks)",
+   "en": "Time-to-event data with competing risks"
   },
   "method": {
-   "zh": "累积发生率 (cumulative incidence) 加 Gray 检验；回归按目的选",
-   "en": "Cumulative incidence with Gray test; regression depends on the question"
+   "zh": "累积发生率函数 (cumulative incidence function) 与 Gray 检验；回归模型依研究目的选择",
+   "en": "Cumulative incidence function with Gray's test; regression model chosen according to the research question"
   },
   "code": [
    "library(cmprsk); library(survival)",
-   "# status: {{0 删失，1 目标事件，2 竞争事件||0 censored, 1 event of interest, 2 competing event}}",
+   "# status: {{0 = 删失，1 = 目标事件，2 = 竞争事件||0 = censored, 1 = event of interest, 2 = competing event}}",
    "cuminc(d$time, d$status, d$group)",
-   "# {{问病因或治疗机制：特定原因风险||Etiology or treatment effect: cause-specific hazard}}",
+   "# {{病因学或治疗效应问题：特定原因风险模型||Etiological or treatment-effect question: cause-specific hazard model}}",
    "coxph(Surv(time, status == 1) ~ group + age, data = d)",
-   "# {{问绝对风险或预后：Fine-Gray||Absolute risk or prognosis: Fine-Gray}}",
+   "# {{绝对风险或预后预测：Fine-Gray 模型||Absolute risk or prognosis: Fine-Gray model}}",
    "crr(d$time, d$status, model.matrix(~ group + age, d)[, -1])"
   ],
   "tips": [
    {
-    "zh": "例：研究复发时，患者先因其他原因死亡",
-    "en": "Example: patients die of other causes before the relapse being studied"
+    "zh": "示例：研究肿瘤复发时，患者在复发前死于其他原因",
+    "en": "Example: in a study of cancer relapse, patients die of other causes before relapse"
    },
    {
-    "zh": "病因问题用特定原因风险 (cause-specific hazard)，个体预后用 Fine-Gray；最好两者都报告",
-    "en": "Use the cause-specific hazard for etiology and Fine-Gray for prognosis; ideally report both"
+    "zh": "病因学问题用特定原因风险模型 (cause-specific hazard model)，预测绝对风险用 Fine-Gray 模型；建议同时报告两者",
+    "en": "Use a cause-specific hazard model for etiological questions and the Fine-Gray model to predict absolute risk; reporting both is advisable"
    }
   ],
   "avoid": {
-   "zh": "把竞争事件当删失后用 1 − Kaplan-Meier 算发生率，会高估。",
-   "en": "Censoring competing events and reporting 1 − Kaplan-Meier as incidence, which overestimates it."
+   "zh": "将竞争事件视为删失，并以 1 − Kaplan-Meier 估计发生率，从而高估发生率。",
+   "en": "Treating competing events as censored and estimating incidence as 1 − Kaplan-Meier, which overestimates incidence."
   },
   "refs": [
    "austin"
@@ -889,8 +885,8 @@
    "title": "Suicide risk among female breast cancer survivors: A population-based study",
    "doi": "10.3389/fonc.2022.986822",
    "note": {
-    "zh": "乳腺癌幸存者的自杀风险，其他原因死亡是竞争事件。",
-    "en": "Suicide risk in breast cancer survivors, where death from other causes competes."
+    "zh": "分析乳腺癌幸存者的自杀风险，以其他原因死亡为竞争事件。",
+    "en": "Analyses suicide risk in breast cancer survivors, with death from other causes as the competing event."
    },
    "highlights": [
     {
@@ -917,12 +913,12 @@
    "independent"
   ],
   "n": {
-   "zh": "个体数，每人一个次数和一段观察时间",
-   "en": "subjects, each with one count and one observation time"
+   "zh": "受试者，每人一个计数值和相应的随访时间",
+   "en": "participants, each with one count and the corresponding follow-up time"
   },
   "situation": {
-   "zh": "次数结果（发作次数、感染次数）",
-   "en": "Count outcome (number of attacks or infections)"
+   "zh": "计数型结局 (count outcome)，如发作次数或感染次数",
+   "en": "Count outcome, such as the number of attacks or infections"
   },
   "method": {
    "zh": "负二项回归 (negative binomial regression)",
@@ -934,21 +930,21 @@
   ],
   "tips": [
    {
-    "zh": "offset 用来校正随访时间长短不同",
-    "en": "The offset accounts for different follow-up lengths"
+    "zh": "用偏移量 (offset) 校正随访时间的差异",
+    "en": "Use an offset to account for differences in follow-up time"
    },
    {
-    "zh": "结果是发生率之比 (rate ratio)",
-    "en": "The result is a rate ratio"
+    "zh": "回归结果以发生率比 (incidence rate ratio) 表示",
+    "en": "Results are expressed as an incidence rate ratio"
    },
    {
-    "zh": "方差约等于均值时可用泊松回归 (Poisson regression)",
-    "en": "Poisson regression is fine when variance is close to the mean"
+    "zh": "条件方差近似等于条件均值时，可用泊松回归 (Poisson regression)",
+    "en": "Poisson regression is adequate when the conditional variance approximately equals the conditional mean"
    }
   ],
   "avoid": {
-   "zh": "对含大量 0 的次数做 t 检验。",
-   "en": "Running a t-test on counts with many zeros."
+   "zh": "对含大量零值的计数数据直接进行 t 检验。",
+   "en": "Applying a t-test directly to count data with many zeros."
   },
   "refs": [],
   "paper": {
@@ -957,8 +953,8 @@
    "title": "Lifestyle-integrated functional exercise to prevent falls and promote physical activity: Results from the LiFE-is-LiFE randomized non-inferiority trial",
    "doi": "10.1186/s12966-021-01190-z",
    "note": {
-    "zh": "比较两种锻炼方案的跌倒次数，报告发生率之比。",
-    "en": "Compares number of falls under two exercise programmes, reported as an incidence rate ratio."
+    "zh": "比较两种运动方案的跌倒次数，报告发生率比。",
+    "en": "Compares the number of falls under two exercise programmes and reports an incidence rate ratio."
    },
    "highlights": [
     {
@@ -985,36 +981,36 @@
    "independent"
   ],
   "n": {
-   "zh": "个体数，每人一个等级",
-   "en": "subjects, one grade each"
+   "zh": "受试者，每人一个等级值",
+   "en": "participants, one ordinal value each"
   },
   "situation": {
-   "zh": "有序评分或分级（疼痛分级、mRS）",
-   "en": "Ordered scores or grades (pain grade, modified Rankin Scale)"
+   "zh": "有序分类结局 (ordinal outcome)，如疼痛分级或改良 Rankin 量表 (modified Rankin Scale, mRS)",
+   "en": "Ordinal outcome, such as pain grade or modified Rankin Scale (mRS)"
   },
   "method": {
-   "zh": "Mann-Whitney U 检验；要调整协变量用有序逻辑回归 (ordinal logistic regression)",
-   "en": "Mann-Whitney U test; ordinal logistic regression to adjust for covariates"
+   "zh": "Mann-Whitney U 检验；需调整协变量时用有序 logistic 回归 (ordinal logistic regression)",
+   "en": "Mann-Whitney U test; ordinal logistic regression when adjusting for covariates"
   },
   "code": [
-   "wilcox.test(score ~ group, data = d)  # {{score 为数值||score must be numeric}}",
+   "wilcox.test(score ~ group, data = d)  # {{score 须为数值型变量||score must be numeric}}",
    "m <- MASS::polr(factor(score, ordered = TRUE) ~ group + age,",
    "                data = d, Hess = TRUE)",
    "exp(cbind(OR = coef(m), confint(m)))"
   ],
   "tips": [
    {
-    "zh": "三组以上用 Kruskal-Wallis 检验",
-    "en": "Use Kruskal-Wallis for three or more groups"
+    "zh": "三个及以上独立组使用 Kruskal-Wallis 检验",
+    "en": "For three or more independent groups, use the Kruskal-Wallis test"
    },
    {
-    "zh": "有序逻辑回归假定各切点的优势比相同 (proportional odds)",
-    "en": "Ordinal logistic regression assumes the same odds ratio at every cut-point (proportional odds)"
+    "zh": "有序 logistic 回归通常假设比例优势 (proportional odds)，即各切点的优势比相同",
+    "en": "Ordinal logistic regression usually assumes proportional odds, that is, the same odds ratio at every cut-point"
    }
   ],
   "avoid": {
-   "zh": "看过数据后随意切成\"好/差\"二分类。",
-   "en": "Splitting into good/poor after seeing the data."
+   "zh": "查看数据后再决定如何将量表二分为“良好”与“不良”。",
+   "en": "Choosing how to dichotomize the scale into good and poor outcomes after inspecting the data."
   },
   "refs": [],
   "paper": {
@@ -1023,8 +1019,8 @@
    "title": "Tranexamic acid for hyperacute primary IntraCerebral Haemorrhage (TICH-2): an international randomised, placebo-controlled, phase 3 superiority trial",
    "doi": "10.1016/S0140-6736(18)31033-X",
    "note": {
-    "zh": "脑出血试验 TICH-2，比较 mRS 的整体分布，并检验了比例优势假定。",
-    "en": "The TICH-2 stroke trial compares the whole mRS distribution and tests the proportional odds assumption."
+    "zh": "脑出血试验 TICH-2，比较 mRS 的整体分布，并检验了比例优势假设。",
+    "en": "The TICH-2 trial in intracerebral haemorrhage compares the full mRS distribution and tests the proportional odds assumption."
    },
    "highlights": [
     {
@@ -1051,16 +1047,16 @@
    "independent"
   ],
   "n": {
-   "zh": "个体数，每人一对数值",
-   "en": "subjects, one pair of values each"
+   "zh": "受试者，每人一对观测值",
+   "en": "participants, one pair of observations each"
   },
   "situation": {
-   "zh": "两个变量的关系",
-   "en": "Relationship between two variables"
+   "zh": "两个连续型或有序变量之间的关联",
+   "en": "Association between two continuous or ordinal variables"
   },
   "method": {
-   "zh": "Pearson 或 Spearman 相关 (correlation)；要预测或调整用回归",
-   "en": "Pearson or Spearman correlation; regression to predict or adjust"
+   "zh": "Pearson 或 Spearman 相关分析 (correlation)；用于预测或需调整协变量时用回归",
+   "en": "Pearson or Spearman correlation; regression for prediction or covariate adjustment"
   },
   "code": [
    "plot(d$x, d$y)",
@@ -1069,21 +1065,21 @@
   ],
   "tips": [
    {
-    "zh": "先画散点图",
-    "en": "Plot the points first"
+    "zh": "首先绘制散点图",
+    "en": "Inspect a scatter plot first"
    },
    {
-    "zh": "Pearson 看直线关系，Spearman 看单调关系",
-    "en": "Pearson measures a straight-line relationship, Spearman a monotonic one"
+    "zh": "Pearson 相关系数衡量线性关系，Spearman 相关系数衡量单调关系",
+    "en": "The Pearson coefficient measures linear association and the Spearman coefficient monotonic association"
    },
    {
-    "zh": "每个个体只能贡献一个点；同一人多次测量要用混合模型",
-    "en": "Each person may contribute one point only; use a mixed model for repeated measurements"
+    "zh": "每名受试者只应贡献一个数据点；存在重复测量时，使用混合模型",
+    "en": "Each participant should contribute a single data point; use a mixed model for repeated measurements"
    }
   ],
   "avoid": {
-   "zh": "用相关系数证明两种测量方法一致，或把相关当因果。",
-   "en": "Using correlation to prove that two methods agree, or reading it as causation."
+   "zh": "以相关系数证明两种测量方法一致；或将相关解释为因果关系。",
+   "en": "Using a correlation coefficient as evidence that two measurement methods agree; or interpreting correlation as causation."
   },
   "refs": [],
   "paper": {
@@ -1092,8 +1088,8 @@
    "title": "Correlation between Serum Biomarkers and Lung Ultrasound in COVID-19: An Observational Study",
    "doi": "10.3390/diagnostics14040421",
    "note": {
-    "zh": "血清标志物与肺部超声评分的相关，按分布选 Pearson 或 Spearman。",
-    "en": "Serum biomarkers and lung ultrasound score, with Pearson or Spearman chosen by distribution."
+    "zh": "分析血清标志物与肺部超声评分的相关性，依据数据分布选择 Pearson 或 Spearman 相关。",
+    "en": "Analyses the correlation between serum biomarkers and lung ultrasound score, choosing Pearson or Spearman according to the data distribution."
    },
    "highlights": [
     {
@@ -1120,41 +1116,41 @@
    "independent"
   ],
   "n": {
-   "zh": "受检者数。患病和未患病的人数要分别看",
-   "en": "people tested. Look at the diseased and non-diseased numbers separately"
+   "zh": "受检者；患病组与非患病组的样本量应分别报告",
+   "en": "individuals tested; report the numbers with and without disease separately"
   },
   "situation": {
-   "zh": "评价指标区分患者与非患者的能力",
-   "en": "How well a marker separates diseased from non-diseased"
+   "zh": "评价某项指标区分患病者与非患病者的能力 (discrimination)",
+   "en": "Ability of a marker to discriminate between people with and without disease"
   },
   "method": {
-   "zh": "ROC 曲线与曲线下面积 (area under the curve, AUC)",
-   "en": "ROC curve and area under the curve (AUC)"
+   "zh": "受试者工作特征曲线 (receiver operating characteristic, ROC) 与曲线下面积 (area under the curve, AUC)",
+   "en": "Receiver operating characteristic (ROC) curve and area under the curve (AUC)"
   },
   "code": [
    "library(pROC)",
-   "# {{事先指定方向：这里假定患者数值更高||Fix the direction in advance: patients assumed higher}}",
+   "# {{预先指定比较方向：此处假设患病者的指标值较高||Prespecify the direction: here, higher marker values are assumed in people with disease}}",
    "r1 <- roc(d$disease, d$marker1, levels = c(0, 1), direction = \"<\")",
    "r2 <- roc(d$disease, d$marker2, levels = c(0, 1), direction = \"<\")",
    "ci.auc(r1); roc.test(r1, r2)"
   ],
   "tips": [
    {
-    "zh": "另报灵敏度 (sensitivity)、特异度 (specificity)",
-    "en": "Also report sensitivity and specificity"
+    "zh": "同时报告灵敏度 (sensitivity) 和特异度 (specificity) 及其置信区间",
+    "en": "Also report sensitivity and specificity with confidence intervals"
    },
    {
-    "zh": "pROC 默认自动选方向，会让无用指标的 AUC 也高于 0.5",
-    "en": "By default pROC picks the direction itself, which pushes even a useless marker above 0.5"
+    "zh": "pROC 默认自动选择比较方向，使无区分能力的指标也可能得到高于 0.5 的 AUC",
+    "en": "By default, pROC selects the direction of comparison automatically, so an uninformative marker can yield an AUC above 0.5"
    },
    {
-    "zh": "阈值要在独立数据上验证",
-    "en": "Validate the threshold in independent data"
+    "zh": "截断值应在独立数据集中验证",
+    "en": "Validate the cut-off in an independent dataset"
    }
   ],
   "avoid": {
-   "zh": "在同一批数据上挑最佳阈值又报告其准确度。",
-   "en": "Choosing the best threshold and reporting its accuracy on the same data."
+   "zh": "在同一数据集中选择最佳截断值 (cut-off) 并报告其准确度。",
+   "en": "Selecting the optimal cut-off and reporting its accuracy in the same dataset."
   },
   "refs": [],
   "paper": {
@@ -1163,8 +1159,8 @@
    "title": "The accuracy of heparin-binding protein and interleukin-6 in predicting prognosis of severe pneumonia with sepsis patients",
    "doi": "10.3389/fcimb.2025.1554214",
    "note": {
-    "zh": "比较几种标志物预测脓毒症患者预后的 AUC。这是预后而非诊断，方法相同。",
-    "en": "Compares the AUC of several markers for outcome in sepsis. It is prognosis rather than diagnosis, but the method is the same."
+    "zh": "比较多种标志物预测脓毒症患者结局的 AUC。该研究属预后研究而非诊断研究，但分析方法相同。",
+    "en": "Compares the AUC of several markers for predicting outcome in sepsis. This is a prognostic rather than a diagnostic study, but the analysis is the same."
    },
    "highlights": [
     {
@@ -1193,16 +1189,16 @@
    "nested"
   ],
   "n": {
-   "zh": "受检者数，每人用两种方法各测一次",
-   "en": "people measured, once with each method"
+   "zh": "受检者，每人以两种方法各测量一次",
+   "en": "individuals measured, once with each method"
   },
   "situation": {
-   "zh": "两种连续测量方法是否一致",
-   "en": "Do two continuous measurement methods agree"
+   "zh": "两种连续型测量方法的一致性 (agreement)",
+   "en": "Agreement between two continuous measurement methods"
   },
   "method": {
-   "zh": "Bland-Altman 分析，加组内相关系数 (intraclass correlation coefficient, ICC)",
-   "en": "Bland-Altman analysis, plus the intraclass correlation coefficient (ICC)"
+   "zh": "Bland-Altman 分析，并报告组内相关系数 (intraclass correlation coefficient, ICC)",
+   "en": "Bland-Altman analysis, with the intraclass correlation coefficient (ICC)"
   },
   "code": [
    "dif <- d$a - d$b",
@@ -1213,17 +1209,17 @@
   ],
   "tips": [
    {
-    "zh": "事先定好临床上可接受的差距",
-    "en": "Decide the clinically acceptable difference in advance"
+    "zh": "预先确定临床上可接受的差异界限",
+    "en": "Prespecify the clinically acceptable limits of difference"
    },
    {
-    "zh": "看图中差值是否随数值大小变化；若是，改用比值或对数",
-    "en": "Check whether differences grow with the measurement; if so, use ratios or logs"
+    "zh": "检查差值是否随测量值大小而变化；若存在比例偏倚 (proportional bias) 或离散度增大，可改用比值或对数转换",
+    "en": "Check whether the differences vary with the magnitude of measurement; if there is proportional bias or increasing spread, consider ratios or a log transformation"
    }
   ],
   "avoid": {
-   "zh": "用相关系数高，或配对 t 检验不显著，来说明一致。",
-   "en": "Claiming agreement from a high correlation or a non-significant paired t-test."
+   "zh": "以相关系数较高，或配对 t 检验无统计学显著性，作为两种方法一致的证据。",
+   "en": "Taking a high correlation coefficient or a non-significant paired t-test as evidence of agreement."
   },
   "refs": [],
   "paper": {
@@ -1232,8 +1228,8 @@
    "title": "A comparison of liver fat fraction measurement on MRI at 3T and 1.5T",
    "doi": "10.1371/journal.pone.0252928",
    "note": {
-    "zh": "同一批人在 3T 和 1.5T 磁共振上测肝脂肪，看两者是否一致，也报告了 ICC。",
-    "en": "Liver fat measured in the same people on 3T and 1.5T MRI, also reporting the ICC."
+    "zh": "在同一批受检者中评价 3T 与 1.5T 磁共振测量肝脂肪含量的一致性，并报告 ICC。",
+    "en": "Assesses agreement between 3T and 1.5T MRI for liver fat quantification in the same individuals and reports the ICC."
    },
    "highlights": [
     {
@@ -1262,36 +1258,36 @@
    "nested"
   ],
   "n": {
-   "zh": "被判读的病例数，不是医生数",
-   "en": "cases rated, not raters"
+   "zh": "被评估的病例或标本，而非评估者人数",
+   "en": "cases or specimens rated, not the number of raters"
   },
   "situation": {
-   "zh": "两名评估者的分类是否一致",
-   "en": "Do two raters agree on categories"
+   "zh": "两名评估者 (rater) 分类结果的一致性",
+   "en": "Agreement between two raters on a categorical assessment"
   },
   "method": {
-   "zh": "Cohen kappa；有序分级用加权 kappa (weighted kappa)",
-   "en": "Cohen's kappa; weighted kappa for ordered grades"
+   "zh": "Cohen's kappa；有序分类用加权 kappa (weighted kappa)",
+   "en": "Cohen's kappa; weighted kappa for ordinal categories"
   },
   "code": [
-   "# {{有序分级先转成 1, 2, 3...；文字标签会按字母排序，结果出错||Code ordered grades as 1, 2, 3...; text labels sort alphabetically and give wrong results}}",
+   "# {{有序分类应先编码为 1, 2, 3…；文字标签按字母顺序排列，会导致结果错误||Code ordinal categories as 1, 2, 3…; text labels are sorted alphabetically and give incorrect results}}",
    "r <- cbind(as.numeric(d$rater1), as.numeric(d$rater2))",
    "irr::kappa2(r, weight = \"squared\")",
-   "# {{无序类别||Unordered categories}}",
+   "# {{无序分类||Nominal categories}}",
    "irr::kappa2(r, weight = \"unweighted\")"
   ],
   "tips": [
    {
-    "zh": "同时给出一致率和各类别构成；某类很少见时 kappa 会偏低",
-    "en": "Also report raw agreement and category frequencies; kappa drops when a category is rare"
+    "zh": "同时报告一致百分比和各类别的频数；某一类别罕见时，kappa 值可能偏低",
+    "en": "Also report percent agreement and the frequency of each category; kappa may be low when a category is rare"
    },
    {
-    "zh": "三名及以上评估者用 Fleiss kappa 或 ICC",
-    "en": "Use Fleiss' kappa or ICC for three or more raters"
+    "zh": "三名及以上评估者使用 Fleiss' kappa 或 ICC",
+    "en": "For three or more raters, use Fleiss' kappa or the ICC"
    }
   ],
   "avoid": {
-   "zh": "只报一致率。",
+   "zh": "仅报告一致百分比 (percent agreement)。",
    "en": "Reporting percent agreement alone."
   },
   "refs": [],
@@ -1301,8 +1297,8 @@
    "title": "Multinational, Multicenter Evaluation of Prostate Cancer Tissue in Sub-Saharan Africa: Challenges and Opportunities",
    "doi": "10.1200/GO.23.00403",
    "note": {
-    "zh": "多国病理医生对前列腺癌分级的一致性，用二次加权 kappa。",
-    "en": "Agreement of pathologists from several countries on prostate cancer grading, using quadratic weighted kappa."
+    "zh": "评价多国病理医师对前列腺癌分级的一致性，使用二次加权 kappa。",
+    "en": "Assesses agreement among pathologists from several countries on prostate cancer grading, using quadratic weighted kappa."
    },
    "highlights": [
     {
@@ -1332,29 +1328,29 @@
    "single"
   ],
   "n": {
-   "zh": "有一组只有 1 个，不能做统计推断",
-   "en": "one group has only 1, so no inference is possible"
+   "zh": "生物学重复；至少一组 n = 1，无法估计该组的组内变异",
+   "en": "biological replicates; with n = 1 in a group, its within-group variability cannot be estimated"
   },
   "situation": {
-   "zh": "有一组只有 1 个样本",
-   "en": "One of the groups has a single sample"
+   "zh": "Bulk RNA-seq 组间比较，至少一组仅有 1 个生物学重复 (biological replicate)",
+   "en": "Bulk RNA-seq comparison in which at least one group has a single biological replicate"
   },
   "method": {
-   "zh": "不做推断检验，只做描述",
-   "en": "No inference; describe only"
+   "zh": "不进行统计推断，仅做描述性分析",
+   "en": "No statistical inference; descriptive analysis only"
   },
   "code": [
    "lfc <- log2((cpm_b + 1) / (cpm_a + 1))"
   ],
   "tips": [
    {
-    "zh": "只能列出候选基因，之后要用独立重复验证",
-    "en": "You can only list candidate genes and must verify them with independent replicates"
+    "zh": "结果仅可用于提出候选基因，须以独立的生物学重复加以验证",
+    "en": "Results can only nominate candidate genes, which must be verified in independent biological replicates"
    }
   ],
   "avoid": {
-   "zh": "把技术重复当生物学重复，或报告 p 值。",
-   "en": "Treating technical replicates as biological ones, or reporting p-values."
+   "zh": "将技术重复 (technical replicate) 视为生物学重复；或报告组间差异的 p 值。",
+   "en": "Treating technical replicates as biological replicates; or reporting p-values for the group difference."
   },
   "refs": [],
   "paper": {
@@ -1363,8 +1359,8 @@
    "title": "Getting the most out of RNA-seq data analysis",
    "doi": "10.7717/peerj.1360",
    "note": {
-    "zh": "方法学论文，比较每组 1、3、6 个重复时的可靠性，说明单样本不能做可靠推断。",
-    "en": "Methods paper comparing 1, 3 and 6 replicates per group and showing why single samples do not support reliable inference."
+    "zh": "方法学研究，比较每组 1、3、6 个重复时结果的可靠性，说明无重复设计不能支持可靠的统计推断。",
+    "en": "Methodological study comparing the reliability of results with 1, 3 and 6 replicates per group, showing that unreplicated designs do not support reliable inference."
    },
    "highlights": [
     {
@@ -1391,12 +1387,12 @@
    "independent"
   ],
   "n": {
-   "zh": "独立样本数，不是测序读段数",
-   "en": "independent samples, not sequencing reads"
+   "zh": "生物学重复数，而非测序读段 (reads) 数或技术重复数",
+   "en": "biological replicates, not sequencing reads or technical replicates"
   },
   "situation": {
-   "zh": "两组比较，小到中等样本，独立的生物学重复 (biological replicate)",
-   "en": "Two groups, small to medium samples, independent biological replicates"
+   "zh": "Bulk RNA-seq 两组比较，生物学重复相互独立，样本量为小到中等",
+   "en": "Bulk RNA-seq, two groups, independent biological replicates, small to moderate sample size"
   },
   "method": {
    "zh": "DESeq2、edgeR 或 limma-voom",
@@ -1413,21 +1409,21 @@
   ],
   "tips": [
    {
-    "zh": "输入原始计数 (raw counts)，不要先标准化",
-    "en": "Input raw counts, not normalized values"
+    "zh": "输入原始计数 (raw counts)，不使用标准化后的数值",
+    "en": "Supply raw counts, not normalized values"
    },
    {
-    "zh": "批次 (batch) 放进设计公式；没有批次就去掉",
-    "en": "Put batch in the design formula; drop it if there is none"
+    "zh": "存在批次 (batch) 时，将其纳入设计公式 (design formula)；无批次时删去该项",
+    "en": "Include batch in the design formula when present; omit the term otherwise"
    },
    {
-    "zh": "2 个重复只是勉强能算；有研究建议至少 6 个",
-    "en": "Two replicates barely work; one study suggests at least six"
+    "zh": "每组 2 个生物学重复仅满足运行的最低要求；有研究建议每组至少 6 个",
+    "en": "Two biological replicates per group is only the minimum needed to run the analysis; one study recommends at least six"
    }
   ],
   "avoid": {
-   "zh": "对 TPM/FPKM 做 t 检验，或用未校正的 p 值筛基因。",
-   "en": "Running t-tests on TPM/FPKM, or selecting genes by unadjusted p-values."
+   "zh": "对 TPM 或 FPKM 直接进行 t 检验；或以未经多重检验校正的 p 值筛选基因。",
+   "en": "Applying t-tests to TPM or FPKM values; or selecting genes by p-values not adjusted for multiple testing."
   },
   "refs": [
    "schurch"
@@ -1438,8 +1434,8 @@
    "title": "Targeting NHE6 gene expression identifies lysosome and neurodevelopmental mechanisms in a haploid in vitro cell model",
    "doi": "10.1242/bio.059778",
    "note": {
-    "zh": "基因敲除细胞与对照比较，按校正后 p 值筛选，还独立重复了一次实验。",
-    "en": "Knock-out cells and controls, selected by adjusted p-value, with a full replication experiment."
+    "zh": "比较基因敲除细胞与对照细胞，依据校正后 p 值筛选差异表达基因，并独立重复了整个实验。",
+    "en": "Compares knockout and control cells, selects differentially expressed genes by adjusted p-value and independently replicates the entire experiment."
    },
    "highlights": [
     {
@@ -1466,16 +1462,16 @@
    "independent"
   ],
   "n": {
-   "zh": "独立个体数，每人一个样本",
-   "en": "independent people, one sample each"
+   "zh": "受试者，每人一个样本",
+   "en": "participants, one sample each"
   },
   "situation": {
-   "zh": "大型人群队列，每组约 50 个以上",
-   "en": "Large human cohort, roughly 50 or more per group"
+   "zh": "大型人群队列的 bulk RNA-seq，每组约 50 人以上",
+   "en": "Bulk RNA-seq in a large human cohort, approximately 50 or more participants per group"
   },
   "method": {
-   "zh": "limma-voom（稳健设置），并用置换检验核对假阳性",
-   "en": "limma-voom with robust settings, checked by permutation"
+   "zh": "limma-voom（稳健设置），并以置换检验 (permutation) 评估假阳性",
+   "en": "limma-voom with robust settings, with permutation to assess false positives"
   },
   "code": [
    "library(edgeR)",
@@ -1486,26 +1482,26 @@
    "fit <- voomLmFit(y, design, sample.weights = TRUE)",
    "fit <- eBayes(fit, robust = TRUE)",
    "topTable(fit, coef = ncol(design))",
-   "# {{核对：打乱分组再跑几次，应几乎没有显著基因||Check: shuffle the groups and rerun; almost nothing should be significant}}",
-   "perm <- transform(coldata, group = sample(group))  # {{用 perm 重建 design||rebuild design from perm}}"
+   "# {{核查：随机置换分组后重新分析，预期几乎无显著基因||Check: permute the group labels and repeat the analysis; almost no genes should be significant}}",
+   "perm <- transform(coldata, group = sample(group))  # {{用 perm 重新构建 design||rebuild design from perm}}"
   ],
   "tips": [
    {
-    "zh": "有研究报告 DESeq2、edgeR 和 limma-voom 在大队列中都可能假阳性过多，建议用 Wilcoxon",
-    "en": "One study reported too many false positives from DESeq2, edgeR and limma-voom in large cohorts and recommended Wilcoxon"
+    "zh": "有研究报告，DESeq2、edgeR 和 limma-voom 在大型队列中的假阳性可能超出预期，并建议使用 Wilcoxon 秩和检验",
+    "en": "One study reported that DESeq2, edgeR and limma-voom can produce more false positives than expected in large cohorts and recommended the Wilcoxon rank-sum test"
    },
    {
-    "zh": "后续论文质疑其模拟方法，也有论文认为处理离群值即可改善；原作者已回应，争议未完全解决",
-    "en": "Later papers questioned its simulations or showed that handling outliers helps; the authors replied, and the debate is not fully settled"
+    "zh": "后续研究对其模拟方法提出质疑，或指出处理离群值即可改善结果；原作者已作回应，争议尚未完全解决",
+    "en": "Later studies questioned its simulations or showed that handling outliers improves the results; the original authors have replied and the debate is not fully resolved"
    },
    {
-    "zh": "Wilcoxon 不能调整年龄、批次等协变量，适合在标准化数据上做敏感性分析",
-    "en": "Wilcoxon cannot adjust for age or batch, so it suits a sensitivity analysis on normalized data"
+    "zh": "Wilcoxon 检验不能调整年龄、批次等协变量，可基于标准化数据作为敏感性分析 (sensitivity analysis)",
+    "en": "The Wilcoxon test cannot adjust for covariates such as age or batch; it can serve as a sensitivity analysis on normalized data"
    }
   ],
   "avoid": {
-   "zh": "认为样本越多，结果就一定越可靠；忽略队列中隐藏的批次和混杂。",
-   "en": "Assuming that more samples guarantee reliable results, or ignoring hidden batches and confounders."
+   "zh": "认为增大样本量必然提高结果的可靠性；忽视队列中未识别的批次效应和混杂因素。",
+   "en": "Assuming that a larger sample necessarily yields more reliable results; overlooking unrecognized batch effects and confounders in the cohort."
   },
   "refs": [
    "li",
@@ -1519,8 +1515,8 @@
    "title": "RNA sequencing identifies novel non-coding RNA and exon-specific effects associated with cigarette smoking",
    "doi": "10.1186/s12920-017-0295-9",
    "note": {
-    "zh": "515 人的血液 RNA-seq，比较现吸烟者与已戒烟者，调整了多个协变量。",
-    "en": "Blood RNA-seq from 515 people comparing current and former smokers, adjusted for several covariates."
+    "zh": "对 515 名受试者的血液进行 RNA-seq，比较现吸烟者与既往吸烟者，并调整多个协变量。",
+    "en": "Blood RNA-seq from 515 participants comparing current and former smokers, adjusted for several covariates."
    },
    "highlights": [
     {
@@ -1547,20 +1543,20 @@
    "repeated"
   ],
   "n": {
-   "zh": "配对的个体数，不是样本数",
-   "en": "paired subjects, not samples"
+   "zh": "配对的患者数，而非样本总数",
+   "en": "patients with paired samples, not the total number of samples"
   },
   "situation": {
-   "zh": "配对样本（同一患者的肿瘤与癌旁、治疗前后）",
-   "en": "Paired samples (tumour and adjacent tissue, before and after treatment)"
+   "zh": "配对设计的 bulk RNA-seq：同一患者的肿瘤与癌旁组织，或治疗前后",
+   "en": "Paired-design bulk RNA-seq: tumour and adjacent tissue, or before and after treatment, from the same patient"
   },
   "method": {
-   "zh": "在设计公式中加入患者 (paired design)",
-   "en": "Add the patient to the design formula (paired design)"
+   "zh": "在设计公式中纳入患者因子 (paired design)",
+   "en": "Include patient as a factor in the design formula (paired design)"
   },
   "code": [
    "library(DESeq2)",
-   "# {{必须转成因子：数字编号会被当成连续变量||Must be a factor: numeric IDs are treated as a continuous variable}}",
+   "# {{必须转换为因子；数字编号会被视为连续变量||Must be a factor; numeric identifiers are treated as a continuous variable}}",
    "coldata$patient <- factor(coldata$patient)",
    "coldata$condition <- factor(coldata$condition)",
    "dds <- DESeqDataSetFromMatrix(counts, coldata, ~ patient + condition)",
@@ -1569,17 +1565,17 @@
   ],
   "tips": [
    {
-    "zh": "每名患者自己做自己的对照",
-    "en": "Each patient serves as their own control"
+    "zh": "每名患者以自身为对照，从而消除患者间的基线差异",
+    "en": "Each patient serves as their own control, which removes baseline differences between patients"
    },
    {
-    "zh": "只有一个样本的患者在这个设计里不提供比较信息",
-    "en": "Patients with only one sample add no information to the comparison"
+    "zh": "仅有一个样本的患者在该设计中不提供比较信息",
+    "en": "Patients with a single sample contribute no information to the comparison in this design"
    }
   ],
   "avoid": {
-   "zh": "忽略配对，按两组独立样本分析；或患者编号忘了转成因子。",
-   "en": "Ignoring the pairing, or forgetting to turn patient IDs into a factor."
+   "zh": "忽略配对关系，按两个独立组分析；或未将患者编号转换为因子。",
+   "en": "Ignoring the pairing and analysing two independent groups; or failing to convert patient identifiers to a factor."
   },
   "refs": [],
   "paper": {
@@ -1588,8 +1584,8 @@
    "title": "A longitudinal study highlights shared aspects of the transcriptomic response to cardiogenic and septic shock",
    "doi": "10.1186/s13054-019-2670-8",
    "note": {
-    "zh": "休克患者两个时间点自身对照，用 DESeq2 做配对分析。",
-    "en": "Patients in shock compared with themselves over time, using a paired analysis in DESeq2."
+    "zh": "以休克患者自身为对照，比较两个时间点的基因表达，用 DESeq2 进行配对分析。",
+    "en": "Compares gene expression at two time points within patients in shock, using a paired analysis in DESeq2."
    },
    "highlights": [
     {
@@ -1616,16 +1612,16 @@
    "repeated"
   ],
   "n": {
-   "zh": "个体数。同一个体的多个样本彼此相关",
-   "en": "subjects. Several samples from one subject are related"
+   "zh": "受试者；同一受试者的多个样本彼此相关",
+   "en": "participants; samples from the same participant are correlated"
   },
   "situation": {
-   "zh": "同一个体多个时间点或多个部位，设计不平衡",
-   "en": "Several time points or sites per person, unbalanced design"
+   "zh": "同一受试者在多个时间点或部位取样的 bulk RNA-seq，设计不平衡 (unbalanced design)",
+   "en": "Bulk RNA-seq with samples from several time points or sites per participant, unbalanced design"
   },
   "method": {
-   "zh": "带随机效应的模型：dream (variancePartition)",
-   "en": "Random-effect model: dream (variancePartition)"
+   "zh": "含随机效应 (random effect) 的线性混合模型：dream（variancePartition 包）",
+   "en": "Linear mixed model with random effects: dream (variancePartition package)"
   },
   "code": [
    "library(edgeR); library(variancePartition)",
@@ -1637,17 +1633,17 @@
   ],
   "tips": [
    {
-    "zh": "权重用 voomWithDreamWeights 计算，与后面的模型一致",
-    "en": "Compute weights with voomWithDreamWeights so they match the model"
+    "zh": "用 voomWithDreamWeights 计算权重，使其与后续模型一致",
+    "en": "Compute weights with voomWithDreamWeights so that they are consistent with the fitted model"
    },
    {
-    "zh": "limma 的 duplicateCorrelation 较简单，但假定所有基因的个体内相关相同",
-    "en": "limma's duplicateCorrelation is simpler but assumes the same within-person correlation for every gene"
+    "zh": "limma 的 duplicateCorrelation 较为简便，但假设所有基因具有相同的受试者内相关性",
+    "en": "limma's duplicateCorrelation is simpler but assumes the same within-participant correlation for all genes"
    }
   ],
   "avoid": {
-   "zh": "把每个时间点当独立个体。",
-   "en": "Treating each time point as a separate person."
+   "zh": "将同一受试者的不同时间点视为独立样本。",
+   "en": "Treating time points from the same participant as independent samples."
   },
   "refs": [],
   "paper": {
@@ -1656,8 +1652,8 @@
    "title": "Increased biological relevance of transcriptome analyses in human skeletal muscle using a model-specific pipeline",
    "doi": "10.1186/s12859-020-03866-y",
    "note": {
-    "zh": "同一受试者多次肌肉活检。用的是带随机效应的负二项模型，不是 dream，思路相同。",
-    "en": "Repeated muscle biopsies per person. It uses a negative binomial model with random effects instead of dream; the idea is the same."
+    "zh": "对同一受试者进行多次肌肉活检。该研究使用含随机效应的负二项模型，而非 dream，但处理重复测量的原理相同。",
+    "en": "Repeated muscle biopsies from the same participants. The study uses a negative binomial model with random effects rather than dream, but the principle for handling repeated measures is the same."
    },
    "highlights": [
     {
@@ -1684,16 +1680,16 @@
    "independent"
   ],
   "n": {
-   "zh": "独立样本数。同一个体反复取样时，改用重复测量的方法",
-   "en": "independent samples. If the same subjects were sampled repeatedly, use a repeated-measures method"
+   "zh": "相互独立的生物学重复；若对同一受试者重复取样，应改用重复测量模型",
+   "en": "independent biological replicates; if the same participants were sampled repeatedly, use a repeated-measures model"
   },
   "situation": {
-   "zh": "多组、时间趋势或交互作用 (interaction)",
-   "en": "Several groups, time trends or interactions"
+   "zh": "Bulk RNA-seq，涉及多组比较、时间趋势或交互作用 (interaction)",
+   "en": "Bulk RNA-seq with several groups, time trends or interactions"
   },
   "method": {
-   "zh": "似然比检验 (likelihood ratio test, LRT) 或指定对比 (contrast)",
-   "en": "Likelihood ratio test (LRT) or specific contrasts"
+   "zh": "似然比检验 (likelihood ratio test, LRT) 或预设对比 (contrast)",
+   "en": "Likelihood ratio test (LRT) or prespecified contrasts"
   },
   "code": [
    "library(DESeq2)",
@@ -1701,21 +1697,21 @@
    "         ~ genotype + treatment + genotype:treatment)",
    "dds <- DESeq(dds, test = \"LRT\",",
    "             reduced = ~ genotype + treatment)",
-   "res <- results(dds, alpha = 0.05)  # {{检验交互项||Tests the interaction}}"
+   "res <- results(dds, alpha = 0.05)  # {{检验交互项||Tests the interaction term}}"
   ],
   "tips": [
    {
-    "zh": "交互作用回答\"处理效果在两种基因型里是否不同\"",
-    "en": "The interaction asks whether the treatment effect differs between genotypes"
+    "zh": "交互作用检验处理效应是否因另一因素（如基因型）而异",
+    "en": "The interaction tests whether the treatment effect differs according to another factor, such as genotype"
    },
    {
-    "zh": "多组整体比较时 reduced = ~ 1；p 值针对整体，表中 log2FC 只对应其中一个对比",
-    "en": "For an overall multi-group test use reduced = ~ 1; the p-value is for all groups while the log2FC column shows one contrast only"
+    "zh": "进行多组整体检验时设 reduced = ~ 1；此时 p 值针对整体差异，而结果表中的 log2FC 仅对应其中一个对比",
+    "en": "For an overall test across groups, set reduced = ~ 1; the p-value then refers to any difference, whereas the log2FC column shows a single contrast"
    }
   ],
   "avoid": {
-   "zh": "一组显著、另一组不显著，就说两组效果不同。",
-   "en": "Claiming that effects differ because one group is significant and the other is not."
+   "zh": "以一组结果显著而另一组不显著为依据，推断两组效应不同。",
+   "en": "Inferring that effects differ between groups because the result is significant in one group but not in the other."
   },
   "refs": [],
   "paper": {
@@ -1724,8 +1720,8 @@
    "title": "Longitudinal transcriptomic analysis reveals persistent enrichment of iron homeostasis and erythrocyte function pathways in severe COVID-19 ARDS",
    "doi": "10.3389/fimmu.2024.1397629",
    "note": {
-    "zh": "新冠与其他原因的急性呼吸窘迫综合征患者多天的血液转录组，用 LRT 检验时间交互。每组只有几个人，结论需谨慎。",
-    "en": "Blood transcriptomes over days in acute respiratory distress syndrome from COVID-19 or other causes, using an LRT for the time interaction. Groups are very small, so read with caution."
+    "zh": "分析 COVID-19 与其他病因所致急性呼吸窘迫综合征患者多个时间点的血液转录组，用 LRT 检验时间与分组的交互作用。各组样本量很小，结论应谨慎解读。",
+    "en": "Analyses blood transcriptomes over several days in acute respiratory distress syndrome due to COVID-19 or other causes, using an LRT for the interaction with time. Groups are very small and conclusions should be interpreted with caution."
    },
    "highlights": [
     {
@@ -1755,12 +1751,12 @@
    "single"
   ],
   "n": {
-   "zh": "样本数。这一步只看质量，不做推断",
-   "en": "samples. This step checks quality and makes no inference"
+   "zh": "样本；此步骤用于质量评估，不涉及统计推断",
+   "en": "samples; this step assesses quality and involves no statistical inference"
   },
   "situation": {
-   "zh": "质量控制：看样本聚类和批次效应 (batch effect)",
-   "en": "Quality control: sample clustering and batch effects"
+   "zh": "Bulk RNA-seq 质量控制：检查样本聚类和批次效应 (batch effect)",
+   "en": "Bulk RNA-seq quality control: sample clustering and batch effects"
   },
   "method": {
    "zh": "主成分分析 (principal component analysis, PCA)",
@@ -1773,17 +1769,17 @@
   ],
   "tips": [
    {
-    "zh": "PCA 是探索工具，不给出显著性",
-    "en": "PCA is exploratory and gives no significance"
+    "zh": "PCA 属探索性分析，不提供统计显著性",
+    "en": "PCA is exploratory and does not provide statistical significance"
    },
    {
-    "zh": "批次与分组完全重合时，任何方法都分不开，只能重做设计",
-    "en": "If batch and group fully coincide, no method can separate them; the design must change"
+    "zh": "批次与分组完全混杂 (confounded) 时，任何统计方法都无法区分两者，只能重新设计实验",
+    "en": "When batch and group are completely confounded, no statistical method can separate them and the experiment must be redesigned"
    }
   ],
   "avoid": {
-   "zh": "先把数据做批次校正，再当作原始数据做差异检验。",
-   "en": "Batch-correcting the data and then testing it as if it were raw."
+   "zh": "将批次校正后的表达矩阵作为原始数据进行差异表达检验。",
+   "en": "Testing differential expression on a batch-corrected expression matrix as if it were raw data."
   },
   "refs": [],
   "paper": {
@@ -1792,8 +1788,8 @@
    "title": "Tissue specific human fibroblast differential expression based on RNAsequencing analysis",
    "doi": "10.1186/s12864-019-5682-5",
    "note": {
-    "zh": "用 PCA 检查年龄、性别对不同部位成纤维细胞样本的影响。",
-    "en": "Uses PCA to check whether age and sex affect fibroblast samples from different body sites."
+    "zh": "用 PCA 考察年龄和性别对不同部位成纤维细胞样本的影响。",
+    "en": "Uses PCA to examine the influence of age and sex on fibroblast samples from different body sites."
    },
    "highlights": [
     {
@@ -1820,15 +1816,15 @@
    "independent"
   ],
   "n": {
-   "zh": "患者数，每人一个样本。信息量主要由事件数决定",
-   "en": "patients, one sample each. The number of events mainly determines the information"
+   "zh": "患者，每人一个样本；检验效能主要取决于事件数",
+   "en": "patients, one sample each; statistical power depends mainly on the number of events"
   },
   "situation": {
-   "zh": "基因表达与患者生存的关系",
-   "en": "Gene expression and patient survival"
+   "zh": "基因表达水平与患者生存时间的关联",
+   "en": "Association between gene expression and patient survival"
   },
   "method": {
-   "zh": "Cox 回归，表达量按连续变量",
+   "zh": "Cox 回归，将表达量作为连续变量",
    "en": "Cox regression with expression as a continuous variable"
   },
   "code": [
@@ -1838,21 +1834,21 @@
   ],
   "tips": [
    {
-    "zh": "expr 用标准化并取对数后的值",
-    "en": "Use normalized, log-scale expression"
+    "zh": "expr 应为标准化并经对数转换的表达量",
+    "en": "expr should be normalized, log-transformed expression"
    },
    {
-    "zh": "筛很多基因时要做多重检验校正",
-    "en": "Correct for multiple testing when screening many genes"
+    "zh": "筛查大量基因时，须校正多重检验 (multiple testing)",
+    "en": "Adjust for multiple testing when screening many genes"
    },
    {
-    "zh": "关系可能不是直线时用样条 (spline)",
-    "en": "Use a spline if the relationship may not be linear"
+    "zh": "关联可能为非线性时，使用样条函数 (spline)",
+    "en": "Use splines when the association may be non-linear"
    }
   ],
   "avoid": {
-   "zh": "逐个尝试切点，挑 p 值最小的那个分高低组。",
-   "en": "Trying many cut-offs and keeping the one with the smallest p-value."
+   "zh": "尝试多个截断值，并选择 p 值最小者划分高表达组与低表达组。",
+   "en": "Trying multiple cut-offs and choosing the one with the smallest p-value to define high- and low-expression groups."
   },
   "refs": [],
   "paper": {
@@ -1861,8 +1857,8 @@
    "title": "High TWIST1 mRNA expression is associated with poor prognosis in lymph node-negative and estrogen receptor-positive human breast cancer and is co-expressed with stromal as well as ECM related genes",
    "doi": "10.1186/bcr3317",
    "note": {
-    "zh": "TWIST1 表达按连续变量放进 Cox 模型，并检查了比例风险。文中也有四分位分组，以连续分析为准。",
-    "en": "TWIST1 expression enters the Cox model as a continuous variable and proportional hazards are checked. Quartile groups are shown too; prefer the continuous analysis."
+    "zh": "将 TWIST1 表达量作为连续变量纳入 Cox 模型，并检查了比例风险假设。文中亦有四分位数分组分析，应以连续变量分析为准。",
+    "en": "Enters TWIST1 expression as a continuous variable in a Cox model and assesses the proportional hazards assumption. The quartile-based analysis also shown should be given less weight."
    },
    "highlights": [
     {
@@ -1892,16 +1888,16 @@
    "single"
   ],
   "n": {
-   "zh": "这一步比较的是细胞，只用来描述聚类，不能推断到人群",
-   "en": "cells. This step only describes clusters and does not support inference about people"
+   "zh": "细胞；仅用于描述聚类特征，不支持对人群的统计推断",
+   "en": "cells; the analysis describes clusters and does not support inference to a population"
   },
   "situation": {
-   "zh": "给细胞聚类 (cluster) 找标记基因 (marker genes)",
-   "en": "Finding marker genes for cell clusters"
+   "zh": "鉴定单细胞聚类 (cluster) 的标记基因 (marker gene)",
+   "en": "Identification of marker genes for single-cell clusters"
   },
   "method": {
-   "zh": "Wilcoxon 秩和检验（FindAllMarkers），结果只作排序",
-   "en": "Wilcoxon rank-sum test (FindAllMarkers), used for ranking only"
+   "zh": "Wilcoxon 秩和检验（FindAllMarkers），仅用于基因排序",
+   "en": "Wilcoxon rank-sum test (FindAllMarkers), for ranking genes only"
   },
   "code": [
    "library(Seurat)",
@@ -1910,17 +1906,17 @@
   ],
   "tips": [
    {
-    "zh": "聚类和检验用的是同一份数据，p 值会偏小（重复使用数据，double dipping）",
-    "en": "Clusters and tests use the same data, so p-values are too small (double dipping)"
+    "zh": "聚类与检验使用同一数据集 (double dipping)，因此 p 值偏小",
+    "en": "Clustering and testing use the same data (double dipping), so p-values are too small"
    },
    {
-    "zh": "看效应量和表达细胞比例，并做验证",
-    "en": "Look at effect size and the share of expressing cells, then verify"
+    "zh": "结合效应量和表达该基因的细胞比例进行判断，并作实验验证或独立数据验证",
+    "en": "Consider the effect size and the proportion of cells expressing the gene, and validate experimentally or in independent data"
    }
   ],
   "avoid": {
-   "zh": "把这里的 p 值当作组间差异的证据。",
-   "en": "Using these p-values as evidence of a difference between conditions."
+   "zh": "将此处的 p 值作为不同条件之间存在差异的证据。",
+   "en": "Taking these p-values as evidence of differences between conditions."
   },
   "refs": [],
   "paper": {
@@ -1929,8 +1925,8 @@
    "title": "Single-cell transcriptome atlas of the human corpus cavernosum",
    "doi": "10.1038/s41467-022-31950-9",
    "note": {
-    "zh": "人阴茎海绵体单细胞图谱，用 Wilcoxon 找各细胞群的标记基因。",
-    "en": "Single-cell atlas of the human corpus cavernosum, using Wilcoxon to find cluster markers."
+    "zh": "人阴茎海绵体单细胞图谱，用 Wilcoxon 检验鉴定各细胞群的标记基因。",
+    "en": "Single-cell atlas of the human corpus cavernosum that uses the Wilcoxon test to identify marker genes for each cell population."
    },
    "highlights": [
     {
@@ -1958,41 +1954,41 @@
    "repeated"
   ],
   "n": {
-   "zh": "每组的个体数，不是细胞数",
-   "en": "subjects per group, not cells"
+   "zh": "每组的供者 (donor) 或动物数，而非细胞数",
+   "en": "donors or animals per group, not cells"
   },
   "situation": {
-   "zh": "同一细胞类型在不同条件间的差异表达，每组有多个个体",
-   "en": "Differential expression between conditions within a cell type, several individuals per group"
+   "zh": "比较同一细胞类型在不同条件下的基因表达，每组有多个生物学重复",
+   "en": "Differential expression between conditions within a cell type, with several biological replicates per group"
   },
   "method": {
-   "zh": "伪批量 (pseudobulk) 后用 edgeR、DESeq2 或 limma-voom",
-   "en": "Pseudobulk, then edgeR, DESeq2 or limma-voom"
+   "zh": "伪批量 (pseudobulk) 汇总后，使用 edgeR、DESeq2 或 limma-voom",
+   "en": "Pseudobulk aggregation followed by edgeR, DESeq2 or limma-voom"
   },
   "code": [
    "library(muscat)",
-   "# {{sce 需先用 prepSCE() 整理出 cluster_id、sample_id、group_id||First use prepSCE() to create cluster_id, sample_id and group_id}}",
+   "# {{sce 须先经 prepSCE() 处理，以生成 cluster_id、sample_id 和 group_id||Prepare sce with prepSCE() first to create cluster_id, sample_id and group_id}}",
    "pb <- aggregateData(sce, assay = \"counts\", fun = \"sum\",",
    "                    by = c(\"cluster_id\", \"sample_id\"))",
    "res <- pbDS(pb, method = \"edgeR\")"
   ],
   "tips": [
    {
-    "zh": "每个细胞类型内，把同一样本的原始计数加总",
-    "en": "Within each cell type, sum the raw counts of each sample"
+    "zh": "在每种细胞类型内，按样本加总原始计数",
+    "en": "Within each cell type, sum raw counts by sample"
    },
    {
-    "zh": "同一患者治疗前后的样本，要把患者放进设计矩阵",
-    "en": "For before/after samples from one patient, include the patient in the design matrix"
+    "zh": "同一患者提供治疗前后样本时，将患者纳入设计矩阵 (design matrix)",
+    "en": "When the same patient provides samples before and after treatment, include patient in the design matrix"
    },
    {
-    "zh": "重复测量或复杂批次可用 dreamlet（伪批量加混合模型）；细胞水平的混合模型有 NEBULA",
-    "en": "For repeated measures or complex batches use dreamlet (pseudobulk with mixed models); NEBULA is a cell-level mixed model"
+    "zh": "存在重复测量或复杂批次结构时，可用 dreamlet（伪批量结合混合模型）；NEBULA 则是细胞水平的混合模型",
+    "en": "For repeated measures or complex batch structures, use dreamlet (pseudobulk with mixed models); NEBULA is a cell-level mixed model"
    }
   ],
   "avoid": {
-   "zh": "把每个细胞当一个独立样本做检验（伪重复，pseudoreplication）。",
-   "en": "Testing each cell as an independent sample (pseudoreplication)."
+   "zh": "将每个细胞视为独立重复进行检验，即伪重复 (pseudoreplication)。",
+   "en": "Testing with each cell treated as an independent replicate, that is, pseudoreplication."
   },
   "refs": [
    "squair"
@@ -2003,8 +1999,8 @@
    "title": "Physical inactivity exacerbates pathologic inflammatory signalling at the single cell level in patients with systemic lupus",
    "doi": "10.1016/j.ebiom.2024.105432",
    "note": {
-    "zh": "123 名狼疮患者，先把每人每类细胞的计数加总再比较。",
-    "en": "123 people with lupus; counts are summed per person and cell type before testing."
+    "zh": "纳入 123 名系统性红斑狼疮患者，先按患者和细胞类型汇总计数，再进行比较。",
+    "en": "Includes 123 patients with systemic lupus erythematosus; counts are aggregated by patient and cell type before testing."
    },
    "highlights": [
     {
@@ -2034,33 +2030,33 @@
    "single"
   ],
   "n": {
-   "zh": "有一组只有 1 个个体，再多细胞也不增加 n",
-   "en": "one group has only 1 subject; more cells do not add to n"
+   "zh": "供者或动物；至少一组 n = 1，增加细胞数不会增加样本量",
+   "en": "donors or animals; at least one group has n = 1, and more cells do not increase the sample size"
   },
   "situation": {
-   "zh": "条件间比较，但有一组只有 1 个个体",
-   "en": "Comparing conditions when a group has a single individual"
+   "zh": "单细胞数据的条件间比较，至少一组仅有 1 名供者或 1 只动物",
+   "en": "Single-cell comparison between conditions in which at least one group has a single donor or animal"
   },
   "method": {
-   "zh": "只做描述，不做总体推断",
-   "en": "Describe only; no inference to the population"
+   "zh": "仅做描述性分析，不对总体作统计推断",
+   "en": "Descriptive analysis only, without inference to the population"
   },
   "code": [
    "Seurat::VlnPlot(obj, features = \"GENE\", group.by = \"condition\")"
   ],
   "tips": [
    {
-    "zh": "结论只限于这几个样本",
-    "en": "Conclusions apply to these samples only"
+    "zh": "结论仅适用于所分析的样本",
+    "en": "Conclusions apply only to the samples analysed"
    },
    {
-    "zh": "下一步应增加生物学重复",
-    "en": "The next step is to add biological replicates"
+    "zh": "后续研究应增加生物学重复",
+    "en": "Further work should add biological replicates"
    }
   ],
   "avoid": {
-   "zh": "用几千个细胞换来极小的 p 值。",
-   "en": "Using thousands of cells to obtain a tiny p-value."
+   "zh": "以数千个细胞作为重复，得到极小的 p 值。",
+   "en": "Treating thousands of cells as replicates to obtain very small p-values."
   },
   "refs": [
    "squair"
@@ -2071,8 +2067,8 @@
    "title": "Pancreatic Neuroendocrine Tumor: The Case Report of a Patient with Germline FANCD2 Mutation and Tumor Analysis Using Single-Cell RNA Sequencing",
    "doi": "10.3390/jcm13247621",
    "note": {
-    "zh": "单个患者的病例报告。作者明确写了只有一名患者的局限。",
-    "en": "Case report of one patient, in which the authors state that limitation plainly."
+    "zh": "单个患者的病例报告，作者明确说明了仅有一名患者的局限性。",
+    "en": "Case report of a single patient in which the authors explicitly acknowledge this limitation."
    },
    "highlights": [
     {
@@ -2100,16 +2096,16 @@
    "repeated"
   ],
   "n": {
-   "zh": "每组的个体数，不是细胞数",
-   "en": "subjects per group, not cells"
+   "zh": "每组的供者 (donor) 或动物数，而非细胞数",
+   "en": "donors or animals per group, not cells"
   },
   "situation": {
-   "zh": "细胞类型比例在组间是否变化",
-   "en": "Do cell-type proportions differ between groups"
+   "zh": "比较不同组之间的细胞类型比例",
+   "en": "Comparison of cell-type proportions between groups"
   },
   "method": {
-   "zh": "propeller、scCODA 或 sccomp（以样本为单位）",
-   "en": "propeller, scCODA or sccomp (sample as the unit)"
+   "zh": "propeller、scCODA 或 sccomp（以样本为分析单位）",
+   "en": "propeller, scCODA or sccomp, with the sample as the unit of analysis"
   },
   "code": [
    "library(speckle)",
@@ -2119,21 +2115,21 @@
   ],
   "tips": [
    {
-    "zh": "比例加起来是 1，一类增多其他会被动减少（组成数据，compositional data），scCODA 专门考虑这一点",
-    "en": "Proportions sum to 1, so one type rising makes others fall (compositional data); scCODA is built for this"
+    "zh": "各细胞类型的比例之和为 1，一类比例升高必然使其他类的比例下降，此类数据称为成分数据 (compositional data)；scCODA 专为此设计",
+    "en": "Proportions sum to 1, so an increase in one cell type necessarily lowers the others (compositional data); scCODA was designed for such data"
    },
    {
-    "zh": "不想依赖聚类时可用 Milo",
-    "en": "Use Milo to avoid depending on clusters"
+    "zh": "不希望依赖离散聚类时，可用 Milo 进行差异丰度 (differential abundance) 分析",
+    "en": "To avoid dependence on discrete clusters, use Milo for differential abundance analysis"
    },
    {
-    "zh": "组织解离和取样会改变比例，这不是统计能修正的",
-    "en": "Tissue dissociation and sampling also shift proportions, which statistics cannot fix"
+    "zh": "组织解离和取样也会改变细胞比例，统计方法无法校正此类偏倚",
+    "en": "Tissue dissociation and sampling also alter proportions, a bias that statistical methods cannot correct"
    }
   ],
   "avoid": {
-   "zh": "把所有细胞合在一起做卡方检验。",
-   "en": "Pooling all cells into one chi-square test."
+   "zh": "合并各样本的全部细胞进行卡方检验。",
+   "en": "Pooling cells from all samples in a single chi-square test."
   },
   "refs": [
    "prop",
@@ -2145,8 +2141,8 @@
    "title": "Dissecting the Single-Cell Diversity and Heterogeneity Underlying Cervical Precancerous Lesions and Cancer Tissues",
    "doi": "10.1007/s43032-024-01695-5",
    "note": {
-    "zh": "宫颈癌各阶段的细胞组成变化，用 scCODA 分析。",
-    "en": "Changes in cell composition across stages of cervical cancer, analysed with scCODA."
+    "zh": "用 scCODA 分析宫颈癌不同阶段的细胞组成变化。",
+    "en": "Uses scCODA to analyse changes in cell composition across stages of cervical cancer."
    },
    "highlights": [
     {
@@ -2174,36 +2170,36 @@
    "repeated"
   ],
   "n": {
-   "zh": "每组的个体数，不是细胞数",
-   "en": "subjects per group, not cells"
+   "zh": "每组的供者 (donor) 或动物数，而非细胞数",
+   "en": "donors or animals per group, not cells"
   },
   "situation": {
-   "zh": "每个细胞的通路或模块分数在组间比较",
-   "en": "Comparing per-cell pathway or module scores between groups"
+   "zh": "比较不同组之间的单细胞通路或基因模块评分",
+   "en": "Comparison of per-cell pathway or gene module scores between groups"
   },
   "method": {
-   "zh": "先按样本取平均，再做 t 检验或线性模型",
-   "en": "Average by sample, then a t-test or linear model"
+   "zh": "先按样本计算平均评分，再进行 t 检验或拟合线性模型",
+   "en": "Average scores by sample, then apply a t-test or linear model"
   },
   "code": [
-   "# {{先只保留一种细胞类型||Keep one cell type first}}",
+   "# {{先选定一种细胞类型||Restrict to one cell type first}}",
    "md <- subset(obj@meta.data, celltype == \"T\")",
    "a <- aggregate(score ~ sample + condition, data = md, FUN = mean)",
    "t.test(score ~ condition, data = a)"
   ],
   "tips": [
    {
-    "zh": "每个样本只贡献一个数",
-    "en": "Each sample contributes one number"
+    "zh": "每个样本在每种细胞类型中只贡献一个平均值",
+    "en": "Each sample contributes one mean value per cell type"
    },
    {
-    "zh": "在同一细胞类型内比较，否则差异可能只来自细胞比例变化",
-    "en": "Compare within one cell type; otherwise the difference may only reflect changed proportions"
+    "zh": "应在同一细胞类型内比较，否则差异可能仅反映细胞组成的变化",
+    "en": "Compare within a cell type; otherwise the difference may merely reflect a change in cell composition"
    }
   ],
   "avoid": {
-   "zh": "直接比较两组所有细胞的分数。",
-   "en": "Comparing the scores of all cells directly."
+   "zh": "以全部细胞为单位，直接比较两组评分。",
+   "en": "Comparing scores between groups with individual cells as the unit of analysis."
   },
   "refs": [],
   "paper": {
@@ -2212,8 +2208,8 @@
    "title": "Single-Cell Level Characterization of B Cell Depletion and Repopulation Following Rituximab in Systemic Lupus Erythematosus",
    "doi": "10.1002/art.70116",
    "note": {
-    "zh": "狼疮患者用药前后的干扰素分数，按患者取平均再看变化。",
-    "en": "Interferon scores before and after treatment in lupus, averaged per patient."
+    "zh": "比较狼疮患者用药前后的干扰素评分，先按患者取平均值，再分析变化。",
+    "en": "Compares interferon scores before and after treatment in patients with lupus, averaging by patient before analysing change."
    },
    "highlights": [
     {
@@ -2243,15 +2239,15 @@
    "single"
   ],
   "n": {
-   "zh": "这一步数的是基因。名单可不可靠，取决于前一步有多少独立样本",
-   "en": "genes at this step. How reliable the list is depends on the number of independent samples before it"
+   "zh": "此步骤以基因为计数单位；基因列表的可靠性取决于上游分析的生物学重复数",
+   "en": "genes at this step; the reliability of the list depends on the number of biological replicates in the upstream analysis"
   },
   "situation": {
-   "zh": "已有一份差异基因名单，做通路富集",
-   "en": "Pathway enrichment from a list of differential genes"
+   "zh": "对已筛选的差异表达基因列表进行通路富集分析 (pathway enrichment analysis)",
+   "en": "Pathway enrichment analysis of a selected list of differentially expressed genes"
   },
   "method": {
-   "zh": "过度代表分析 (over-representation analysis, ORA)",
+   "zh": "过表征分析 (over-representation analysis, ORA)",
    "en": "Over-representation analysis (ORA)"
   },
   "code": [
@@ -2262,21 +2258,21 @@
   ],
   "tips": [
    {
-    "zh": "背景基因 (universe) 用实际检验过的基因",
-    "en": "Use the genes actually tested as the background (universe)"
+    "zh": "背景基因集 (universe) 应为实际参与检验的基因",
+    "en": "The background gene set (universe) should be the genes actually tested"
    },
    {
-    "zh": "本质是单侧 Fisher 精确检验（超几何检验），假定基因相互独立，所以 p 值常偏小",
-    "en": "It is a one-sided Fisher exact (hypergeometric) test that assumes independent genes, so p-values tend to be too small"
+    "zh": "该方法本质上是单侧 Fisher 精确检验（超几何检验），假设基因相互独立，因此 p 值往往偏小",
+    "en": "The method is a one-sided Fisher exact (hypergeometric) test that assumes independence between genes, so p-values tend to be too small"
    },
    {
-    "zh": "上调和下调基因最好分开做",
-    "en": "Analyse up- and down-regulated genes separately"
+    "zh": "建议对上调和下调基因分别进行分析",
+    "en": "Analyse up- and down-regulated genes separately where possible"
    }
   ],
   "avoid": {
-   "zh": "用全基因组当背景。",
-   "en": "Using the whole genome as background."
+   "zh": "以全基因组作为背景基因集。",
+   "en": "Using the whole genome as the background gene set."
   },
   "refs": [],
   "paper": {
@@ -2285,8 +2281,8 @@
    "title": "Increased biological relevance of transcriptome analyses in human skeletal muscle using a model-specific pipeline",
    "doi": "10.1186/s12859-020-03866-y",
    "note": {
-    "zh": "对训练后肌肉的差异基因做 GO 富集，用的就是 enrichGO。",
-    "en": "GO enrichment of genes that change in muscle after training, using enrichGO itself."
+    "zh": "用 enrichGO 对训练后肌肉的差异表达基因进行 GO 富集分析。",
+    "en": "Uses enrichGO for GO enrichment analysis of genes differentially expressed in muscle after training."
    },
    "highlights": [
     {
@@ -2315,42 +2311,42 @@
    "nested"
   ],
   "n": {
-   "zh": "独立样本数。只有排序列表时，这一步数的是基因",
-   "en": "independent samples. With only a ranked list, this step counts genes"
+   "zh": "生物学重复；若仅有排序后的基因列表，则以基因为计数单位",
+   "en": "biological replicates; if only a ranked gene list is available, genes"
   },
   "situation": {
-   "zh": "看基因集的整体变化，不想设阈值",
-   "en": "Overall shift of a gene set, without a cut-off"
+   "zh": "评价基因集 (gene set) 的整体表达变化，不预设差异基因筛选阈值",
+   "en": "Coordinated change in a gene set, without a cut-off for selecting genes"
   },
   "method": {
-   "zh": "CAMERA（从表达数据估计基因间相关）；fgsea 只作探索",
-   "en": "CAMERA with estimated inter-gene correlation; fgsea for exploration only"
+   "zh": "CAMERA（由表达数据估计基因间相关性）；fgsea 仅用于探索性分析",
+   "en": "CAMERA with inter-gene correlation estimated from the data; fgsea for exploratory analysis only"
   },
   "code": [
    "library(limma)",
-   "# {{v：voom 结果或对数表达矩阵；sets：基因集列表||v: voom object or log-expression matrix; sets: list of gene sets}}",
+   "# {{v：voom 对象或对数表达矩阵；sets：基因集列表||v: voom object or log-expression matrix; sets: list of gene sets}}",
    "idx <- ids2indices(sets, rownames(v))",
    "camera(v, idx, design, contrast = ncol(design),",
-   "       inter.gene.cor = NA)  # {{NA = 由数据估计||NA = estimate from the data}}",
-   "# {{只有排序时，仅供探索||With a ranking only: exploratory}}",
+   "       inter.gene.cor = NA)  # {{NA：由数据估计||NA: estimate from the data}}",
+   "# {{仅有基因排序时，限于探索性分析||With a ranked list only: exploratory use}}",
    "fgsea::fgsea(pathways = sets, stats = ranked)"
   ],
   "tips": [
    {
-    "zh": "同一通路的基因会一起波动 (inter-gene correlation)。预排序 GSEA 靠打乱基因算 p 值，忽略这一点，假阳性可能很多",
-    "en": "Genes in a pathway move together (inter-gene correlation). Pre-ranked GSEA shuffles genes to get p-values, ignores this, and can give many false positives"
+    "zh": "同一通路的基因表达通常相关 (inter-gene correlation)。预排序 GSEA 通过置换基因计算 p 值，未考虑该相关性，可能产生大量假阳性",
+    "en": "Expression of genes in the same pathway is usually correlated (inter-gene correlation). Pre-ranked GSEA obtains p-values by permuting genes, ignores this correlation and can produce many false positives"
    },
    {
-    "zh": "每组样本较多（约 7 个以上）时，也可用打乱样本标签的原版 GSEA",
-    "en": "With about 7 or more samples per group, the original GSEA that shuffles sample labels is another option"
+    "zh": "每组样本较多（约 7 个以上）时，也可使用置换样本标签的标准 GSEA",
+    "en": "With about seven or more samples per group, standard GSEA with permutation of sample labels is an alternative"
    },
    {
-    "zh": "CAMERA 默认用固定相关 0.01，需写 inter.gene.cor = NA 才会从数据估计",
-    "en": "CAMERA uses a fixed correlation of 0.01 unless you set inter.gene.cor = NA"
+    "zh": "CAMERA 默认将基因间相关系数固定为 0.01；设置 inter.gene.cor = NA 方可由数据估计",
+    "en": "CAMERA fixes the inter-gene correlation at 0.01 by default; set inter.gene.cor = NA to estimate it from the data"
    }
   ],
   "avoid": {
-   "zh": "把 fgsea 的校正后 p 值当作确证性证据。",
+   "zh": "将 fgsea 的校正后 p 值作为验证性 (confirmatory) 证据。",
    "en": "Treating adjusted p-values from fgsea as confirmatory evidence."
   },
   "refs": [
@@ -2363,8 +2359,8 @@
    "title": "The effect of air pollution on the transcriptomics of the immune response to respiratory infection",
    "doi": "10.1038/s41598-021-98729-8",
    "note": {
-    "zh": "空气污染与免疫通路。文中解释了 CAMERA 为什么要考虑基因间相关。",
-    "en": "Air pollution and immune pathways. It explains why CAMERA accounts for inter-gene correlation."
+    "zh": "研究空气污染与免疫相关通路，并说明了 CAMERA 考虑基因间相关性的理由。",
+    "en": "Studies air pollution and immune pathways and explains why CAMERA accounts for inter-gene correlation."
    },
    "highlights": [
     {
@@ -2391,16 +2387,16 @@
    "independent"
   ],
   "n": {
-   "zh": "个体数。有亲缘关系的人不独立",
-   "en": "people. Relatives are not independent"
+   "zh": "受试者；有亲缘关系者不满足独立性假设",
+   "en": "participants; related individuals violate the independence assumption"
   },
   "situation": {
-   "zh": "常见变异与性状的全基因组关联 (GWAS)",
-   "en": "Genome-wide association of common variants (GWAS)"
+   "zh": "常见变异与性状的全基因组关联分析 (genome-wide association study, GWAS)",
+   "en": "Genome-wide association study (GWAS) of common variants"
   },
   "method": {
-   "zh": "回归模型加祖源主成分 (ancestry principal components)",
-   "en": "Regression with ancestry principal components"
+   "zh": "回归模型，以遗传祖源主成分 (ancestry principal components) 为协变量",
+   "en": "Regression with ancestry principal components as covariates"
   },
   "code": [
    "# {{covar.txt：主成分、年龄、性别||covar.txt: principal components, age, sex}}",
@@ -2410,21 +2406,21 @@
   ],
   "tips": [
    {
-    "zh": "二分类性状用逻辑回归，连续性状用线性回归",
-    "en": "Logistic regression for binary traits, linear for continuous"
+    "zh": "二分类性状用 logistic 回归，连续性状用线性回归",
+    "en": "Use logistic regression for binary traits and linear regression for quantitative traits"
    },
    {
-    "zh": "常用全基因组显著阈值 5×10⁻⁸",
-    "en": "The usual genome-wide threshold is 5×10⁻⁸"
+    "zh": "常用的全基因组显著性阈值为 5×10⁻⁸",
+    "en": "The conventional genome-wide significance threshold is 5×10⁻⁸"
    },
    {
-    "zh": "样本有亲缘关系或病例对照极不平衡时用 REGENIE 或 SAIGE",
-    "en": "Use REGENIE or SAIGE for related samples or very unbalanced case-control ratios"
+    "zh": "存在亲缘关系，或病例与对照比例严重失衡时，使用 REGENIE 或 SAIGE",
+    "en": "Use REGENIE or SAIGE with related participants or severe case-control imbalance"
    }
   ],
   "avoid": {
-   "zh": "不控制群体分层 (population stratification)。",
-   "en": "Ignoring population stratification."
+   "zh": "未控制群体分层 (population stratification)。",
+   "en": "Not controlling for population stratification."
   },
   "refs": [],
   "paper": {
@@ -2433,8 +2429,8 @@
    "title": "Genome-Wide Association Study of NAFLD Using Electronic Health Records",
    "doi": "10.1002/hep4.1805",
    "note": {
-    "zh": "脂肪肝 GWAS，逻辑回归调整年龄、性别和前 20 个主成分。",
-    "en": "Fatty liver GWAS using logistic regression adjusted for age, sex and 20 principal components."
+    "zh": "脂肪肝 GWAS，采用 logistic 回归，调整年龄、性别和前 20 个主成分。",
+    "en": "GWAS of fatty liver using logistic regression adjusted for age, sex and the first 20 principal components."
    },
    "highlights": [
     {
@@ -2461,12 +2457,12 @@
    "independent"
   ],
   "n": {
-   "zh": "个体数。信息量主要由携带者人数决定",
-   "en": "people. The number of carriers mainly determines the information"
+   "zh": "受试者；检验效能主要取决于变异携带者人数",
+   "en": "participants; statistical power depends mainly on the number of variant carriers"
   },
   "situation": {
-   "zh": "罕见变异，按基因汇总",
-   "en": "Rare variants, aggregated by gene"
+   "zh": "罕见变异 (rare variant) 的基因水平聚合检验",
+   "en": "Gene-based aggregate testing of rare variants"
   },
   "method": {
    "zh": "负荷检验 (burden test) 或 SKAT-O",
@@ -2477,24 +2473,24 @@
    "# {{二分类性状||Binary trait}}",
    "null <- SKAT_Null_Model(y ~ PC1 + PC2, out_type = \"D\")",
    "SKATBinary(Z, null, method = \"SKATO\")$p.value",
-   "# {{连续性状：out_type = \"C\"，再用 SKAT(Z, null, method = \"SKATO\")||Continuous trait: out_type = \"C\", then SKAT(Z, null, method = \"SKATO\")}}"
+   "# {{连续性状：设 out_type = \"C\"，再运行 SKAT(Z, null, method = \"SKATO\")||Quantitative trait: set out_type = \"C\", then run SKAT(Z, null, method = \"SKATO\")}}"
   ],
   "tips": [
    {
-    "zh": "Z 是个体×变异的基因型矩阵",
-    "en": "Z is a person-by-variant genotype matrix"
+    "zh": "Z 为受试者 × 变异的基因型矩阵",
+    "en": "Z is a participant-by-variant genotype matrix"
    },
    {
-    "zh": "变异多数同方向时负荷检验更有效，方向混杂时 SKAT 更有效，SKAT-O 兼顾两者",
-    "en": "Burden tests win when most variants act in one direction, SKAT when directions are mixed; SKAT-O combines both"
+    "zh": "多数变异的效应方向一致时，负荷检验效能较高；方向不一致时，SKAT 效能较高；SKAT-O 兼顾两种情形",
+    "en": "Burden tests have greater power when most variants act in the same direction and SKAT when directions differ; SKAT-O combines the two"
    },
    {
-    "zh": "变异筛选标准要事先定好，并按基因数校正",
-    "en": "Fix the variant filter in advance and correct for the number of genes"
+    "zh": "预先确定变异的纳入标准，并按所检验的基因数校正多重检验",
+    "en": "Prespecify the criteria for including variants and correct for the number of genes tested"
    }
   ],
   "avoid": {
-   "zh": "逐个检验极罕见变异。",
+   "zh": "对极罕见变异逐一进行单变异检验。",
    "en": "Testing very rare variants one at a time."
   },
   "refs": [
@@ -2506,8 +2502,8 @@
    "title": "Exome sequencing in patients with chronic central serous chorioretinopathy",
    "doi": "10.1038/s41598-019-43152-3",
    "note": {
-    "zh": "眼病外显子测序，用 SKATBinary 同时做负荷检验、SKAT 和 SKAT-O。",
-    "en": "Exome sequencing of an eye disease, running burden, SKAT and SKAT-O with SKATBinary."
+    "zh": "眼科疾病的外显子组测序研究，用 SKATBinary 进行负荷检验、SKAT 和 SKAT-O 分析。",
+    "en": "Exome sequencing study of an eye disease that uses SKATBinary for burden, SKAT and SKAT-O analyses."
    },
    "highlights": [
     {
@@ -2534,16 +2530,16 @@
    "independent"
   ],
   "n": {
-   "zh": "患者数，每人一个肿瘤样本",
+   "zh": "患者，每人一个肿瘤样本",
    "en": "patients, one tumour sample each"
   },
   "situation": {
-   "zh": "两组肿瘤间某些基因的突变频率",
-   "en": "Mutation frequency of genes in two groups of tumours"
+   "zh": "比较两组肿瘤中特定基因的体细胞突变 (somatic mutation) 频率",
+   "en": "Comparison of somatic mutation frequency in specific genes between two groups of tumours"
   },
   "method": {
-   "zh": "Fisher 精确检验加 BH 校正 (Benjamini-Hochberg)",
-   "en": "Fisher exact test with Benjamini-Hochberg correction"
+   "zh": "Fisher 精确检验，并以 Benjamini-Hochberg (BH) 法校正多重检验",
+   "en": "Fisher exact test with Benjamini-Hochberg (BH) adjustment for multiple testing"
   },
   "code": [
    "p <- sapply(genes, function(g)",
@@ -2553,20 +2549,20 @@
   ],
   "tips": [
    {
-    "zh": "以患者为单位计数",
-    "en": "Count patients, not mutations"
+    "zh": "统计各组中携带该基因突变的患者数",
+    "en": "Count the patients in each group who carry a mutation in the gene"
    },
    {
-    "zh": "两组肿瘤突变负荷 (tumour mutational burden) 不同会造成混杂，可用逻辑回归调整",
-    "en": "Different tumour mutational burden confounds the comparison; adjust with logistic regression"
+    "zh": "两组肿瘤突变负荷 (tumour mutational burden) 不同时会产生混杂，可用 logistic 回归调整",
+    "en": "A difference in tumour mutational burden between groups is a source of confounding; adjust with logistic regression"
    },
    {
-    "zh": "两组的测序范围和深度要可比",
-    "en": "Sequencing panel and depth must be comparable"
+    "zh": "两组的测序范围和测序深度应具有可比性",
+    "en": "Sequencing coverage and depth should be comparable between groups"
    }
   ],
   "avoid": {
-   "zh": "以突变条数当样本量。",
+   "zh": "以突变数作为样本量。",
    "en": "Using the number of mutations as the sample size."
   },
   "refs": [],
@@ -2576,8 +2572,8 @@
    "title": "Genomic alterations in normal breast tissues preceding breast cancer diagnosis",
    "doi": "10.1186/s13058-025-02018-5",
    "note": {
-    "zh": "比较后来患癌者与健康人乳腺组织的突变频率，Fisher 检验加 BH 校正。",
-    "en": "Mutation frequency in breast tissue of women who later developed cancer and healthy controls, with Fisher tests and BH correction."
+    "zh": "比较后来罹患乳腺癌的女性与健康对照者乳腺组织中的突变频率，采用 Fisher 精确检验和 BH 校正。",
+    "en": "Compares mutation frequency in breast tissue between women who later developed breast cancer and healthy controls, using the Fisher exact test with BH adjustment."
    },
    "highlights": [
     {
