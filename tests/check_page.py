@@ -6,9 +6,9 @@ root = Path(__file__).parent.parent
 M, TREE, UI = (json.loads((root / f"data/{f}.json").read_text(encoding="utf8")) for f in ("methods", "tree", "ui"))
 shots = Path(sys.argv[1]) if len(sys.argv) > 1 else None
 url = (root / "docs/index.html").as_uri(); U = UI["unit"]["options"]; errors = []; seen = set()
-paths = {}
+paths = []
 def walk(area, n, p):
-    if isinstance(n, str): paths[n] = (area, p)
+    if isinstance(n, str): paths.append((n, area, p))
     else: [walk(area, o["go"], p + [o["label"]]) for o in n["options"]]
 for a, x in TREE.items(): walk(a, x["start"], [])
 with sync_playwright() as p:
@@ -23,7 +23,7 @@ with sync_playwright() as p:
         g = page(w, h, "#" + lang); shot(g, lang + "-start"); wide(g, "start")
         assert g.locator(".opt").count() == 5, "the first question must be about n"
         for unit in ("independent", "repeated", "nested"):
-            for m, (area, labels) in paths.items():
+            for m, area, labels in paths:
                 g.locator("#crumbs button").first.click() if g.locator("#crumbs button").count() else None
                 pick(g, U[unit]["label"][lang]); pick(g, TREE[area]["name"][lang])
                 for l in labels: pick(g, l[lang])
@@ -32,7 +32,7 @@ with sync_playwright() as p:
                 if kind != ("ok" if unit in M[m]["fits"] else "warn"): errors.append(f"{m}/{unit}: check says {kind}")
                 if not g.url.endswith(f"#{lang}/{m}"): errors.append(f"{m}: address {g.url}")
                 wide(g, m); seen.add(m)
-                if (unit, m) in (("independent", "paired"), ("nested", "pseudo")): shot(g, f"{lang}-{m}-{unit}")
+                if (unit, m) in (("independent", "paired"), ("nested", "pseudo"), ("nested", "subsample"), ("repeated", "crossover")): shot(g, f"{lang}-{m}-{unit}")
         g.locator(".check.warn .btn, #crumbs button").first.click()
         g = page(w, h, "#" + lang); pick(g, U["unsure"]["label"][lang]); shot(g, lang + "-help"); wide(g, "help")
         g.locator(".ex .btn").nth(2).click(); assert g.locator(".panel h2").inner_text() == UI["unit"]["singleTitle"][lang]; shot(g, lang + "-single")
@@ -50,4 +50,4 @@ with sync_playwright() as p:
         g.locator("#rows td button").first.click(); assert g.locator(".leaf").count() == 1
         g.locator("#lang").click(); assert g.locator("#lang").inner_text() == ("English" if lang == "en" else "中文")
     b.close()
-print(len(seen), "of", len(M), "methods opened by clicking, two languages, three answers about n;", len(errors), "problems"); [print(" -", e) for e in errors]; sys.exit(bool(errors))
+print(len(paths), "paths;", len(seen), "of", len(M), "methods opened by clicking, two languages, three answers about n;", len(errors), "problems"); [print(" -", e) for e in errors]; sys.exit(bool(errors))

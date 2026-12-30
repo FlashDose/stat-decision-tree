@@ -4,12 +4,12 @@
   "en": "Statistical Method Decision Tree"
  },
  "status": {
-  "zh": "⚠ 制作中的 Demo（0.5 版，2026-12-29），目前仅用于个人学习。统计方法和示例论文尚未经独立核查，不应作为正式研究的唯一依据。",
-  "en": "⚠ Demo in progress (version 0.5, 2026-12-29), currently for personal study only. The methods and example papers have not been independently verified and should not be the sole basis for formal research."
+  "zh": "⚠ 制作中的 Demo（0.6 版，2026-12-29），目前仅用于个人学习。统计方法和示例论文尚未经独立核查，不应作为正式研究的唯一依据。",
+  "en": "⚠ Demo in progress (version 0.6, 2026-12-29), currently for personal study only. The methods and example papers have not been independently verified and should not be the sole basis for formal research."
  },
  "sub": {
-  "zh": "适用于临床研究、bulk RNA-seq、单细胞 RNA-seq 和遗传分析的常见研究设计。先确定样本量 (sample size, n) 的计数单位，再选择统计方法。",
-  "en": "Covers common designs in clinical research, bulk and single-cell RNA-seq, and genetic analysis. First establish the unit in which the sample size (n) is counted, then select a method."
+  "zh": "适用于临床研究、基础实验、bulk RNA-seq、单细胞 RNA-seq 和遗传分析的常见研究设计。先确定样本量 (sample size, n) 的计数单位，再选择统计方法。",
+  "en": "Covers common designs in clinical research, laboratory experiments, bulk and single-cell RNA-seq, and genetic analysis. First establish the unit in which the sample size (n) is counted, then select a method."
  },
  "viewTree": {
   "zh": "决策树",
@@ -171,8 +171,8 @@
      "en": "Multiple subsamples (nested data)"
     },
     "hint": {
-     "zh": "例：每只小鼠计数 30 个细胞；每名供者测序数千个细胞",
-     "en": "e.g. 30 cells counted per mouse; thousands of cells sequenced per donor"
+     "zh": "例：每只小鼠计数 30 个细胞；每笼 5 只小鼠接受同一处理；qPCR 复孔",
+     "en": "e.g. 30 cells counted per mouse; 5 mice in a cage given the same treatment; replicate qPCR wells"
     },
     "short": {
      "zh": "嵌套数据",
@@ -274,6 +274,17 @@
      "en": "n = 20 per group"
     },
     "independent"
+   ],
+   [
+    {
+     "zh": "每组 4 笼、每笼 5 只小鼠，经饮水对整笼给药",
+     "en": "4 cages per group, 5 mice per cage, whole cages treated through drinking water"
+    },
+    {
+     "zh": "每组 n = 4 笼，而非 20 只；实验单位为笼",
+     "en": "n = 4 cages per group, not 20 mice; the cage is the experimental unit"
+    },
+    "nested"
    ]
   ],
   "helpPick": {
@@ -338,8 +349,8 @@
     "en": "This method is for repeated measures, but a single observation per unit was selected. Please check the study design."
    },
    "independent>nested": {
-    "zh": "单细胞数据中，每名供者或每只动物提供大量细胞，属于嵌套数据。样本量应为供者或动物数，而非细胞数。",
-    "en": "In single-cell data, each donor or animal contributes many cells, so the data are nested. The sample size is the number of donors or animals, not cells."
+    "zh": "该方法适用于嵌套数据，即每个实验单位含有多个观测值，而所选数据结构为单次观测。请核实实验单位：样本量应为动物、供者、笼或窝的数量，而非细胞数。",
+    "en": "This method is for nested data, in which each experimental unit contains several observations, but a single observation per unit was selected. Check the experimental unit: the sample size is the number of animals, donors, cages or litters, not cells."
    },
    "nested>independent": {
     "zh": "每个实验单位含有多个下级观测值。应先将其汇总为每个单位一个值（如均值），并以实验单位数为 n；或使用以实验单位为随机效应的混合模型。",
@@ -356,6 +367,10 @@
    "single>*": {
     "zh": "至少一组仅有 1 个实验单位，无法估计该组的组内变异，不能据此推断总体差异。仅可进行描述性分析。",
     "en": "At least one group has a single experimental unit, so its within-group variability cannot be estimated and no inference about population differences is possible. Restrict the analysis to description."
+   },
+   "repeated>nested": {
+    "zh": "该方法适用于同一实验单位内的下级观测值或技术重复，而所选数据结构为配对或重复测量。若各次测量对应不同处理或时间点，请选择配对或重复测量分析方法。",
+    "en": "This method is for subsamples or technical replicates within an experimental unit, but paired or repeated measurements were selected. If the measurements represent different treatments or time points, choose a method for paired or repeated measures."
    }
   }
  },
@@ -386,8 +401,8 @@
     "en": "Non-inferiority or equivalence trials: the margin must be prespecified, and a non-significant difference does not establish equivalence."
    },
    {
-    "zh": "整群随机试验 (cluster randomized trial)：以医院、班级或笼为单位随机分组时，分析须考虑群内相关性 (intracluster correlation)。",
-    "en": "Cluster randomized trials: when hospitals, classes or cages are randomized, the analysis must account for intracluster correlation."
+    "zh": "整群随机试验 (cluster randomized trial)：以医院、社区或班级为单位随机分组时，分析须考虑群内相关性 (intracluster correlation)。笼或窝的情形见“基础实验”。",
+    "en": "Cluster randomized trials: when hospitals, communities or classes are randomized, the analysis must account for intracluster correlation. For cages and litters, see Laboratory experiments."
    },
    {
     "zh": "倾向性评分 (propensity score) 等因果推断 (causal inference) 方法：须预先明确变量之间的因果结构。",
@@ -454,5 +469,13 @@
  "nLabel": {
   "zh": "样本量 (n) 的计数单位：",
   "en": "Unit counted by the sample size (n): "
+ },
+ "report": {
+  "zh": "Methods 写法参考",
+  "en": "Example wording for the Methods section"
+ },
+ "reportHelp": {
+  "zh": "请替换方括号中的内容，并按实际研究修改。",
+  "en": "Replace the text in brackets and adapt it to the study."
  }
 }

@@ -16,6 +16,12 @@ mk <- function(id){
  if(id=="mixed"){ d <- merge(base[,c("id","group","baseline")], data.frame(time=factor(1:4))); d$y <- d$baseline+rnorm(n,0,6)[d$id]+as.numeric(d$time)*ifelse(d$group=="trt",-2,0)+rnorm(nrow(d),0,4)}
  if(id=="glmm"){ d <- merge(base[,c("id","group")], data.frame(time=1:4)); u<-rnorm(n); d$event <- rbinom(nrow(d),1,plogis(-.5+u[d$id]+.3*d$time*(d$group=="trt"))); d<-d[order(d$id,d$time),]}
  if(id=="comp") d$status <- sample(0:2,n,TRUE)
+ if(id=="subsample"){ d <- data.frame(animal=factor(rep(1:8,each=20)), group=rep(c("ctrl","trt"),each=80)); d$y <- rnorm(8)[d$animal]+rnorm(160) }
+ if(id=="cluster"){ d <- data.frame(cage=factor(rep(1:8,each=4)), group=rep(c("ctrl","trt"),each=16), sex=rep(c("F","M"),16)); d$y <- rnorm(8)[d$cage]+rnorm(32) }
+ if(id=="techrep"){ d <- data.frame(sample=factor(rep(1:8,each=3)), group=rep(c("ctrl","trt"),each=12)); d$ct_target <- 25+rnorm(8)[d$sample]+rnorm(24,0,.1); d$ct_ref <- 18+rnorm(24,0,.1) }
+ if(id=="crossover"){ d <- data.frame(id=factor(rep(1:20,2)), period=rep(1:2,each=20), sequence=rep(rep(c("AB","BA"),each=10),2)); d$treatment <- ifelse(d$period==1,substr(d$sequence,1,1),substr(d$sequence,2,2)); d$y <- rnorm(20)[d$id]+.3*d$period+.5*(d$treatment=="B")+rnorm(40) }
+ if(id=="effectdiff"){ d$treatment <- d$group; d$subgroup <- factor(sample(c("A","B"),n,TRUE)) }
+ if(id=="onesample"){ d <- data.frame(y=rnorm(20,54,8)) }
  e$d <- d
  bulk <- function(ns,cd){G<-2000; mu<-rexp(G,1/200)+5; cn<-matrix(MASS::rnegbin(G*ns,rep(mu,ns),5),G); rownames(cn)<-paste0("g",1:G); colnames(cn)<-rownames(cd); cn}
  if(id %in% c("norep")){e$cpm_a<-rexp(100);e$cpm_b<-rexp(100)}

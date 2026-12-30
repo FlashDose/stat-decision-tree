@@ -81,6 +81,24 @@
             "en": "Repeated measures over several time points"
            },
            "go": "mixed"
+          },
+          {
+           "label": {
+            "zh": "交叉设计",
+            "en": "Crossover design"
+           },
+           "hint": {
+            "zh": "每名受试者先后接受不同处理",
+            "en": "Each participant receives the treatments in turn"
+           },
+           "go": "crossover"
+          },
+          {
+           "label": {
+            "zh": "单组数据与预先确定的参考值比较",
+            "en": "One group compared with a fixed reference value"
+           },
+           "go": "onesample"
           }
          ]
         }
@@ -201,6 +219,17 @@
     },
     {
      "label": {
+      "zh": "比较处理效应是否因亚组而异",
+      "en": "Assess whether a treatment effect differs between subgroups"
+     },
+     "hint": {
+      "zh": "交互作用检验",
+      "en": "Test of interaction"
+     },
+     "go": "effectdiff"
+    },
+    {
+     "label": {
       "zh": "分析两个变量的关联",
       "en": "Assess the association between two variables"
      },
@@ -248,6 +277,124 @@
        }
       ]
      }
+    }
+   ]
+  }
+ },
+ "lab": {
+  "name": {
+   "zh": "基础实验（体内与体外）",
+   "en": "Laboratory experiments (in vivo and in vitro)"
+  },
+  "start": {
+   "question": {
+    "zh": "符合哪种实验设计？",
+    "en": "Which experimental design applies?"
+   },
+   "options": [
+    {
+     "label": {
+      "zh": "每个实验单位含多个观测值",
+      "en": "Several observations within each experimental unit"
+     },
+     "go": {
+      "question": {
+       "zh": "多个观测值来自哪里？",
+       "en": "Where do the multiple observations come from?"
+      },
+      "options": [
+       {
+        "label": {
+         "zh": "同一动物或供者的多个细胞、切片或视野",
+         "en": "Cells, sections or fields from the same animal or donor"
+        },
+        "go": "subsample"
+       },
+       {
+        "label": {
+         "zh": "同一笼或同一窝的多只动物",
+         "en": "Animals from the same cage or litter"
+        },
+        "hint": {
+         "zh": "处理以笼或窝为单位施加",
+         "en": "Treatment applied to whole cages or litters"
+        },
+        "go": "cluster"
+       },
+       {
+        "label": {
+         "zh": "同一生物样本的重复测定",
+         "en": "Repeated assays of the same biological sample"
+        },
+        "hint": {
+         "zh": "如 qPCR 复孔",
+         "en": "Such as replicate qPCR wells"
+        },
+        "go": "techrep"
+       }
+      ]
+     }
+    },
+    {
+     "label": {
+      "zh": "两个独立组",
+      "en": "Two independent groups"
+     },
+     "hint": {
+      "zh": "每个实验单位一个观测值",
+      "en": "One observation per experimental unit"
+     },
+     "go": "welch"
+    },
+    {
+     "label": {
+      "zh": "三个及以上独立组",
+      "en": "Three or more independent groups"
+     },
+     "go": "multi"
+    },
+    {
+     "label": {
+      "zh": "配对设计",
+      "en": "Paired design"
+     },
+     "hint": {
+      "zh": "同一动物处理前后，或匹配的对子",
+      "en": "Before and after treatment in the same animal, or matched pairs"
+     },
+     "go": "paired"
+    },
+    {
+     "label": {
+      "zh": "同一动物在多个时间点重复测量",
+      "en": "Repeated measures in the same animals over time"
+     },
+     "go": "mixed"
+    },
+    {
+     "label": {
+      "zh": "同一动物先后接受不同处理（交叉设计）",
+      "en": "Each animal receives different treatments in turn (crossover)"
+     },
+     "go": "crossover"
+    },
+    {
+     "label": {
+      "zh": "比较处理效应是否因基因型或性别而异",
+      "en": "Whether a treatment effect differs by genotype or sex"
+     },
+     "go": "effectdiff"
+    },
+    {
+     "label": {
+      "zh": "单组数据与预先确定的参考值比较",
+      "en": "One group compared with a fixed reference value"
+     },
+     "hint": {
+      "zh": "如偏好指数与 50%",
+      "en": "Such as a preference index against 50%"
+     },
+     "go": "onesample"
     }
    ]
   }

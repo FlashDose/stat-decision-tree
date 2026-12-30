@@ -58,5 +58,49 @@
  "skat": {
   "title": "SKAT package manual: SKATBinary",
   "url": "https://search.r-project.org/CRAN/refmans/SKAT/html/SKATBinary.html"
+ },
+ "arrive": {
+  "title": "ARRIVE guidelines 2.0, item 1b: Experimental unit",
+  "url": "https://arriveguidelines.org/arrive-guidelines/study-design/1b/explanation"
+ },
+ "lazic18": {
+  "title": "Lazic et al., PLoS Biology 2018: What exactly is 'N' in cell culture and animal experiments?",
+  "url": "https://doi.org/10.1371/journal.pbio.2005282"
+ },
+ "aarts": {
+  "title": "Aarts et al., Nature Neuroscience 2014: Multilevel analysis to accommodate nested data",
+  "url": "https://doi.org/10.1038/nn.3648"
+ },
+ "lazic13": {
+  "title": "Lazic & Essioux, BMC Neuroscience 2013: Accounting for litter-to-litter variation",
+  "url": "https://doi.org/10.1186/1471-2202-14-37"
+ },
+ "miqe": {
+  "title": "Bustin et al., Clinical Chemistry 2025: MIQE 2.0 guidelines for quantitative PCR",
+  "url": "https://doi.org/10.1093/clinchem/hvaf043"
+ },
+ "vaux": {
+  "title": "Vaux et al., EMBO Reports 2012: Replicates and repeats",
+  "url": "https://doi.org/10.1038/embor.2012.36"
+ },
+ "dwan": {
+  "title": "Dwan et al., BMJ 2019: CONSORT extension to randomised crossover trials",
+  "url": "https://doi.org/10.1136/bmj.l4378"
+ },
+ "freeman": {
+  "title": "Freeman, Statistics in Medicine 1989: The two-stage analysis of two-period crossover trials",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/2616932/"
+ },
+ "nieu": {
+  "title": "Nieuwenhuis et al., Nature Neuroscience 2011: Erroneous analyses of interactions",
+  "url": "https://doi.org/10.1038/nn.2886"
+ },
+ "altman03": {
+  "title": "Altman & Bland, BMJ 2003: Interaction revisited, the difference between two estimates",
+  "url": "https://doi.org/10.1136/bmj.326.7382.219"
+ },
+ "krz": {
+  "title": "Krzywinski & Altman, Nature Methods 2013: Significance, P values and t-tests",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/24344377/"
  }
 }

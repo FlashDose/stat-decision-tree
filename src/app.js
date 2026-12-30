@@ -65,6 +65,7 @@ function methodCard(id) {
       el('div', {}, cite(p), lang === 'en' ? '. ' : '。', el('span', { lang: 'en', textContent: p.title })),
       el('p', { textContent: t(p.note) }), hlButtons(p),
       el('p', { className: 'exhint' }, t(UI.hlHelp), el('code', { textContent: p.highlights.find(h => h.kind === 'method').words[0] }))));
+  if (m.report) card.append(el('h3', { textContent: t(UI.report) }), copyBlock(t(m.report), true), el('p', { className: 'exhint', textContent: t(UI.reportHelp) }));
   if (m.refs.length) card.append(el('div', { className: 'refs' }, el('h3', { textContent: t(UI.refs) }), ...m.refs.map(r => el('div', {}, link(REF[r].url, REF[r].title)))));
   return card;
 }

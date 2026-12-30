@@ -6,9 +6,9 @@
 >
 > ⚠ **Demo in progress, currently for personal study only.** The methods and example papers have not been independently verified and should not be the sole basis for formal research.
 
-面向具备学术背景的研究人员。先确定样本量 (sample size, n) 的计数单位，再依据研究设计选择统计方法。中英文双语，涵盖临床研究、bulk RNA-seq、单细胞 RNA-seq、遗传变异与富集分析。
+面向具备学术背景的研究人员。先确定样本量 (sample size, n) 的计数单位，再依据研究设计选择统计方法。中英文双语，涵盖临床研究、基础实验、bulk RNA-seq、单细胞 RNA-seq、遗传变异与富集分析。
 
-For readers with an academic background. It first establishes the unit in which the sample size (n) is counted, then selects a method from the study design. In Chinese and English, for clinical research, bulk and single-cell RNA-seq, genetic variation and enrichment analysis.
+For readers with an academic background. It first establishes the unit in which the sample size (n) is counted, then selects a method from the study design. In Chinese and English, for clinical research, laboratory experiments, bulk and single-cell RNA-seq, genetic variation and enrichment analysis.
 
 ## What is here
 
@@ -36,13 +36,14 @@ Rscript tests/r/run_examples.R       # runs the R examples on simulated data
 Rscript tests/r/simulations.R        # false positive rates behind several choices
 ```
 
-On 2026-12-29, 35 of the 36 R examples ran without error (R 4.5). `enrichGO` did not run because `org.Hs.eg.db` could not be downloaded. The GWAS example is a PLINK 2 command and was run separately. These tests show that the code runs, not that each method is the right choice.
+On 2026-12-29, 41 of the 42 R examples ran without error (R 4.5). `enrichGO` did not run because `org.Hs.eg.db` could not be downloaded. The GWAS example is a PLINK 2 command and was run separately. These tests show that the code runs, not that each method is the right choice.
 
 ## Fields in `methods.json`
 
 - `unit` and `fits`: which data structures suit the method. Other choices show a warning.
 - `code`: `{{中文||English}}` marks a comment in two languages.
 - `paper.highlights`: words in the PMC full text that a button jumps to and highlights. `kind` is `design`, `method` or `result`.
+- `report`: example wording for a Methods section, written for this project.
 - `paper.status: "replace"` shows the label 待替换 / To be replaced.
 
 Example papers are linked, not copied. Built with the help of Claude.
@@ -55,7 +56,8 @@ Example papers are linked, not copied. Built with the help of Claude.
 | 样本量 (n) | sample size (n) | Number of experimental units |
 | 观测值 | observation | One recorded value |
 | 受试者、患者 | participant, patient | Experimental unit in studies of people |
-| 供者、动物 | donor, animal | Experimental unit in single-cell studies |
+| 供者、动物 | donor, animal | Usual experimental unit in single-cell and laboratory studies |
+| 笼、窝 | cage, litter | Experimental unit when treatment is applied to the whole cage or dam |
 | 生物学重复 | biological replicate | Independent unit in RNA-seq designs |
 | 样本 | sample | Physical specimen or library, never a synonym for a person |
 | 技术重复 | technical replicate | Repeated measurement of one specimen; does not add to n |

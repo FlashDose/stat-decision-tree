@@ -17,12 +17,13 @@ const errors = [], cjk = /[\u4e00-\u9fff]/;
 const seen = [];
 for (const [area, a] of Object.entries(TREE)) (function walk(n) {
   if (typeof n !== 'string') return n.options.forEach(o => walk(o.go));
-  seen.push(n);
-  if (!M[n]) errors.push(`tree: unknown method ${n}`); else if (M[n].area !== area) errors.push(`${n}: wrong area`);
+  if (!M[n]) return errors.push(`tree: unknown method ${n}`);
+  // A method may be linked from other areas; it needs exactly one path in its own.
+  if (M[n].area === area) seen.push(n);
 })(a.start);
 const answers = ['independent', 'repeated', 'nested', 'single'];
 for (const [id, m] of Object.entries(M)) {
-  if (seen.filter(x => x === id).length !== 1) errors.push(`${id}: must be reachable by exactly one path`);
+  if (seen.filter(x => x === id).length !== 1) errors.push(`${id}: must have exactly one path in its own area`);
   for (const k of ['situation', 'method', 'n', 'avoid']) if (!m[k]?.zh) errors.push(`${id}: ${k} missing`);
   for (const r of m.refs) if (!REF[r]) errors.push(`${id}: unknown reference ${r}`);
   if (cjk.test(m.code.join('\n').replace(/\{\{[\s\S]*?\|\|([\s\S]*?)\}\}/g, '$1'))) errors.push(`${id}: untranslated comment`);

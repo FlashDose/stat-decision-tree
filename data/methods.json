@@ -2592,5 +2592,546 @@
     }
    ]
   }
+ },
+ "subsample": {
+  "area": "lab",
+  "unit": "nested",
+  "fits": [
+   "nested"
+  ],
+  "n": {
+   "zh": "独立接受处理的动物或供者，而非细胞、切片或视野",
+   "en": "independently treated animals or donors, not cells, sections or fields"
+  },
+  "situation": {
+   "zh": "从每只动物或每名供者获取多个细胞、切片或视野，连续型结局",
+   "en": "Several cells, sections or fields measured in each animal or donor, continuous outcome"
+  },
+  "method": {
+   "zh": "先按动物汇总再比较，或采用线性混合模型 (linear mixed model)",
+   "en": "Summarize by animal before comparison, or fit a linear mixed model"
+  },
+  "code": [
+   "library(lmerTest)",
+   "# {{方法一：每只动物先计算均值，再比较两组||Option 1: one mean per animal, then compare groups}}",
+   "a <- aggregate(y ~ animal + group, data = d, FUN = mean)",
+   "t.test(y ~ group, data = a)",
+   "# {{方法二：线性混合模型，以动物为随机效应||Option 2: linear mixed model with animal as a random effect}}",
+   "m <- lmer(y ~ group + (1 | animal), data = d)",
+   "summary(m, ddf = \"Kenward-Roger\")"
+  ],
+  "tips": [
+   {
+    "zh": "每只动物的观测数相等时，两种方法的结论通常一致；观测数差异较大或需调整细胞水平的协变量时，宜采用混合模型",
+    "en": "With equal numbers of observations per animal, both options usually lead to the same conclusion; prefer the mixed model when numbers differ markedly or cell-level covariates are needed"
+   },
+   {
+    "zh": "增加每只动物的细胞数只能提高该动物估计值的精密度 (precision)；提高检验效能主要依靠增加动物数",
+    "en": "Counting more cells per animal only improves the precision of that animal's estimate; power is gained mainly by adding animals"
+   },
+   {
+    "zh": "存在多级嵌套（如动物、切片、细胞）时，设 (1 | animal/slice)，并为每只动物赋予唯一编号",
+    "en": "With several levels of nesting (such as animal, section and cell), use (1 | animal/slice) and give every animal a unique identifier"
+   },
+   {
+    "zh": "本项目模拟（每组 4 只动物、每只 30 个细胞、组内相关系数 0.3、无真实效应）：以细胞为 n 时假阳性率约为 55%，采用上述两种方法时约为 4% 至 5%",
+    "en": "Simulation for this project (4 animals per group, 30 cells per animal, intraclass correlation 0.3, no true effect): the false positive rate was about 55% with cells as n and about 4% to 5% with either option above"
+   }
+  ],
+  "avoid": {
+   "zh": "将细胞、切片或视野数作为样本量，即伪重复 (pseudoreplication)。",
+   "en": "Using the number of cells, sections or fields as the sample size, that is, pseudoreplication."
+  },
+  "refs": [
+   "aarts",
+   "lazic18"
+  ],
+  "paper": {
+   "pmc": "PMC11802452",
+   "cite": "O'Keeffe et al., Nat Neurosci 2025",
+   "title": "Typical development of synaptic and neuronal properties can proceed without microglia in the cortex and thalamus",
+   "doi": "10.1038/s41593-024-01833-x",
+   "note": {
+    "zh": "比较有无小胶质细胞的小鼠的树突棘密度。每只小鼠测量多个细胞，采用嵌套 t 检验 (nested t-test)，并以动物为生物学重复。多数结果为组间无显著差异；无显著差异不等同于证明两组相同。",
+    "en": "Compares dendritic spine density in mice with and without microglia. Several cells were measured per mouse and analysed with a nested t-test, with animals as biological replicates. Most comparisons were not significant, which does not by itself demonstrate equivalence."
+   },
+   "highlights": [
+    {
+     "kind": "design",
+     "words": [
+      "Two dendritic sections were imaged per cell"
+     ]
+    },
+    {
+     "kind": "method",
+     "words": [
+      "performed on biological replicates, not technical replicates",
+      "were treated as technical replicates"
+     ]
+    },
+    {
+     "kind": "result",
+     "label": "Fig. 1",
+     "words": [
+      "Absence of brain microglia does not alter hippocampal synaptic density"
+     ]
+    }
+   ]
+  },
+  "report": {
+   "zh": "每组纳入 [N] 只小鼠，每只小鼠测量 [K] 个细胞。以小鼠为实验单位，采用线性混合模型分析，以组别为固定效应、小鼠为随机效应，并以 Kenward-Roger 法估计自由度。结果以组间差值及其 95% 置信区间表示。",
+   "en": "[N] mice were included per group and [K] cells were measured per mouse. The mouse was the experimental unit. Data were analysed with a linear mixed model with group as a fixed effect and mouse as a random effect, using Kenward-Roger degrees of freedom. Results are reported as the between-group difference with its 95% confidence interval."
+  }
+ },
+ "cluster": {
+  "area": "lab",
+  "unit": "nested",
+  "fits": [
+   "nested"
+  ],
+  "n": {
+   "zh": "接受处理的笼或窝，而非其中的动物",
+   "en": "treated cages or litters, not the animals within them"
+  },
+  "situation": {
+   "zh": "以笼或窝 (litter) 为单位施加处理，并测量其中的多只动物，连续型结局",
+   "en": "Treatment applied to whole cages or litters, several animals measured in each, continuous outcome"
+  },
+  "method": {
+   "zh": "以笼或窝为单位汇总后比较，或采用线性混合模型",
+   "en": "Summarize by cage or litter before comparison, or fit a linear mixed model"
+  },
+  "code": [
+   "library(lmerTest)",
+   "# {{方法一：每笼（或每窝）计算一个均值||Option 1: one mean per cage (or litter)}}",
+   "a <- aggregate(y ~ cage + group, data = d, FUN = mean)",
+   "t.test(y ~ group, data = a)",
+   "# {{方法二：混合模型，可调整个体协变量（如性别）||Option 2: mixed model, which can adjust for animal-level covariates such as sex}}",
+   "m <- lmer(y ~ group + sex + (1 | cage), data = d)",
+   "summary(m, ddf = \"Kenward-Roger\")"
+  ],
+  "tips": [
+   {
+    "zh": "对妊娠母鼠给药时，实验单位是母鼠（即窝）；经饮水或饲料对整笼给药时，实验单位是笼",
+    "en": "When pregnant dams are treated, the experimental unit is the dam (that is, the litter); when a whole cage is treated through water or feed, it is the cage"
+   },
+   {
+    "zh": "若同窝幼鼠分别随机分配至不同处理，则实验单位为幼鼠，窝为区组 (block)；模型仍应保留窝的随机效应",
+    "en": "If littermates are individually randomized to different treatments, the pup is the experimental unit and the litter is a block; keep litter as a random effect in the model"
+   },
+   {
+    "zh": "每个处理组仅有 1 笼或 1 窝时，处理效应与笼效应或窝效应完全混杂，不能进行统计推断",
+    "en": "With only one cage or litter per treatment, the treatment effect is completely confounded with the cage or litter effect and inference is not possible"
+   },
+   {
+    "zh": "本项目模拟（每组 4 笼、每笼 4 只、组内相关系数 0.3、无真实效应）：以动物为 n 时假阳性率约为 15%，以笼为 n 时约为 4%",
+    "en": "Simulation for this project (4 cages per group, 4 animals per cage, intraclass correlation 0.3, no true effect): the false positive rate was about 15% with animals as n and about 4% with cages as n"
+   }
+  ],
+  "avoid": {
+   "zh": "对母鼠或整笼施加处理，却以幼鼠或单只动物的数量作为样本量。",
+   "en": "Treating dams or whole cages but using the number of pups or individual animals as the sample size."
+  },
+  "refs": [
+   "arrive",
+   "lazic13"
+  ],
+  "paper": {
+   "pmc": "PMC7554197",
+   "cite": "Vuong et al., Nature 2020",
+   "title": "The maternal microbiome modulates fetal neurodevelopment in mice",
+   "doi": "10.1038/s41586-020-2745-3",
+   "note": {
+    "zh": "处理施加于母鼠，因此以母鼠数为样本量，并对同一母鼠的后代取平均值。该文的离体组织培养分析以组织块为计数单位，不在本例范围内。",
+    "en": "Treatment was applied to dams, so the sample size is the number of dams and data from offspring of the same dam were averaged. The explant culture experiments count explants and are not part of this example."
+   },
+   "highlights": [
+    {
+     "kind": "design",
+     "words": [
+      "biological sample sizes reflect independent dams"
+     ]
+    },
+    {
+     "kind": "method",
+     "words": [
+      "data from offspring from a single dam were averaged",
+      "to represent the dam as the biological"
+     ]
+    },
+    {
+     "kind": "result",
+     "label": "Fig. 2",
+     "words": [
+      "Colonization of the maternal microbiota prevents neurodevelopmental abnormalities"
+     ]
+    }
+   ]
+  },
+  "report": {
+   "zh": "处理施加于妊娠母鼠，因此以窝为实验单位（每组 [N] 窝）。每窝测量 [K] 只幼鼠，采用线性混合模型分析，以处理和性别为固定效应、窝为随机效应。",
+   "en": "Treatment was applied to pregnant dams, and the litter was therefore the experimental unit ([N] litters per group). [K] pups were measured per litter. Data were analysed with a linear mixed model with treatment and sex as fixed effects and litter as a random effect."
+  }
+ },
+ "techrep": {
+  "area": "lab",
+  "unit": "nested",
+  "fits": [
+   "nested"
+  ],
+  "n": {
+   "zh": "相互独立的生物样本，而非复孔或重复测定次数",
+   "en": "independent biological samples, not replicate wells or repeated assays"
+  },
+  "situation": {
+   "zh": "同一生物样本的多次测定，即技术重复 (technical replicate)，如 qPCR 复孔",
+   "en": "Repeated assays of the same biological sample (technical replicates), such as replicate qPCR wells"
+  },
+  "method": {
+   "zh": "先合并技术重复，再对生物学重复进行检验",
+   "en": "Combine technical replicates first, then test across biological replicates"
+  },
+  "code": [
+   "# {{以 qPCR 为例：每个样本的复孔先取均值||qPCR example: average replicate wells within each sample}}",
+   "a <- aggregate(cbind(ct_target, ct_ref) ~ sample + group,",
+   "               data = d, FUN = mean)",
+   "a$dct <- a$ct_target - a$ct_ref",
+   "# {{在 ΔCt 尺度上比较||Compare groups on the ΔCt scale}}",
+   "t.test(dct ~ group, data = a)"
+  ],
+  "tips": [
+   {
+    "zh": "技术重复反映测量误差，生物学重复反映生物学变异；增加技术重复不能替代增加生物学重复",
+    "en": "Technical replicates capture measurement error and biological replicates capture biological variation; adding technical replicates cannot replace biological replication"
+   },
+   {
+    "zh": "qPCR 数据应在 ΔCt（对数尺度）上检验；倍数变化 2^−ΔΔCt 适用于结果展示",
+    "en": "Test qPCR data on the ΔCt (logarithmic) scale; the fold change 2^−ΔΔCt is suited to presentation"
+   },
+   {
+    "zh": "RNA-seq 中同一文库的技术重复应加总计数，例如使用 DESeq2 的 collapseReplicates()",
+    "en": "For RNA-seq, sum the counts of technical replicates of the same library, for example with collapseReplicates() in DESeq2"
+   },
+   {
+    "zh": "在不同日期独立重复的细胞实验可作为独立重复；若每次实验均包含处理组和对照组，应按实验批次配对分析",
+    "en": "Cell culture experiments repeated independently on different days can serve as independent replicates; if each contains both treatment and control, analyse them as pairs within experiment"
+   }
+  ],
+  "avoid": {
+   "zh": "将同一样本的 3 个复孔作为 n = 3 进行检验。",
+   "en": "Testing three wells of the same sample as n = 3."
+  },
+  "refs": [
+   "miqe",
+   "vaux"
+  ],
+  "paper": {
+   "pmc": "PMC13873681",
+   "cite": "Dungan et al., Nat Cardiovasc Res 2026",
+   "title": "Angiotensin II-induced hypertension induces innate immune memory and promotes atherosclerosis progression",
+   "doi": "10.1038/s44161-026-00915-2",
+   "note": {
+    "zh": "同一小鼠的技术重复先取平均值，每只小鼠对应一个数据点，再行组间比较。图 2 中 t 检验的样本量较小（每组 4 至 6 只），结论应谨慎解读。",
+    "en": "Technical replicates were averaged so that each mouse gives one data point before groups were compared. Sample sizes for the t-tests in Fig. 2 are small (4 to 6 mice per group) and the results should be interpreted with caution."
+   },
+   "highlights": [
+    {
+     "kind": "design",
+     "words": [
+      "Marrow was collected from these donor mice and transplanted into irradiated C57BL/6J mice"
+     ]
+    },
+    {
+     "kind": "method",
+     "words": [
+      "technical replicates were averaged to a single value per mouse"
+     ]
+    },
+    {
+     "kind": "result",
+     "label": "Fig. 2",
+     "words": [
+      "Ang II promotes a conferrable, trained phenotype in marrow progenitors"
+     ]
+    }
+   ]
+  },
+  "report": {
+   "zh": "每个生物样本设 [3] 个技术重复，取其均值作为该样本的测定值。样本量 n 为独立生物样本数（每组 [N] 个）。组间 ΔCt 值采用 Welch t 检验比较。",
+   "en": "Each biological sample was assayed in [3] technical replicates, and their mean was taken as the value for that sample. The sample size n is the number of independent biological samples ([N] per group). ΔCt values were compared between groups with Welch's t-test."
+  }
+ },
+ "crossover": {
+  "area": "clinical",
+  "unit": "repeated",
+  "fits": [
+   "repeated"
+  ],
+  "n": {
+   "zh": "受试者，而非治疗时期数",
+   "en": "participants, not treatment periods"
+  },
+  "situation": {
+   "zh": "交叉设计 (crossover design)：每名受试者按随机顺序先后接受不同处理，连续型结局",
+   "en": "Crossover design: each participant receives the treatments in random order, continuous outcome"
+  },
+  "method": {
+   "zh": "线性混合模型，纳入处理、时期 (period) 和序列 (sequence)",
+   "en": "Linear mixed model with treatment, period and sequence"
+  },
+  "code": [
+   "library(lmerTest)",
+   "d$treatment <- factor(d$treatment)",
+   "d$period <- factor(d$period)",
+   "m <- lmer(y ~ treatment + period + sequence + (1 | id), data = d)",
+   "summary(m, ddf = \"Kenward-Roger\")",
+   "# {{处理效应及其 95% 置信区间||Treatment effect with its 95% confidence interval}}",
+   "ls_means(m, which = \"treatment\", pairwise = TRUE,",
+   "         ddf = \"Kenward-Roger\")"
+  ],
+  "tips": [
+   {
+    "zh": "在设计阶段设定足够长的洗脱期 (washout period)，以避免残留效应 (carryover effect)；交叉设计适用于病情稳定且处理效应可逆的情形",
+    "en": "Plan a washout period long enough to avoid carryover effects; crossover designs suit stable conditions and reversible treatment effects"
+   },
+   {
+    "zh": "不建议先检验残留效应，再据此决定分析方法：该检验效能低，且两阶段策略会增加 I 类错误",
+    "en": "Do not test for carryover first and then choose the analysis accordingly: the test has low power and the two-stage strategy inflates the type I error rate"
+   },
+   {
+    "zh": "仅完成部分时期的受试者仍可纳入混合模型，前提是满足随机缺失假设",
+    "en": "Participants who complete only some periods can still be included in the mixed model under the missing-at-random assumption"
+   },
+   {
+    "zh": "本项目模拟（20 名受试者，序列人数 14 比 6，存在时期效应、无处理效应）：忽略时期的配对 t 检验假阳性率约为 14%，纳入时期的模型约为 6%",
+    "en": "Simulation for this project (20 participants, sequences of 14 and 6, a period effect but no treatment effect): the false positive rate was about 14% for a paired t-test that ignores period and about 6% for the model that includes it"
+   }
+  ],
+  "avoid": {
+   "zh": "将同一受试者的不同时期按独立组分析；或忽略时期效应。",
+   "en": "Analysing periods from the same participants as independent groups; or ignoring period effects."
+  },
+  "refs": [
+   "dwan",
+   "freeman"
+  ],
+  "paper": {
+   "pmc": "PMC10091169",
+   "cite": "Sundström et al., JAMA 2023",
+   "title": "Heterogeneity in Blood Pressure Response to 4 Antihypertensive Drugs: A Randomized Clinical Trial",
+   "doi": "10.1001/jama.2023.3322",
+   "note": {
+    "zh": "280 名高血压患者按随机顺序接受 4 种降压药，共 6 个治疗时期，时期之间设 1 周安慰剂洗脱期。线性混合模型以时期和治疗对比为固定效应、受试者为随机效应。该试验旨在评价疗效的个体间差异，因此主要模型比上述示例复杂。",
+    "en": "280 patients with hypertension received four drugs in random order over six treatment periods separated by one-week placebo washouts. The linear mixed model had period and treatment contrasts as fixed effects and participant as a random effect. The trial aimed to assess between-person variation in response, so its primary model is more complex than the code above."
+   },
+   "highlights": [
+    {
+     "kind": "design",
+     "words": [
+      "used a repeated crossover design"
+     ]
+    },
+    {
+     "kind": "method",
+     "words": [
+      "was a linear mixed model for SBP",
+      "random factor by participant"
+     ]
+    },
+    {
+     "kind": "result",
+     "label": "Table 2",
+     "words": [
+      "Statistical Analysis of Personal and Mean Treatment Contrasts"
+     ]
+    }
+   ]
+  },
+  "report": {
+   "zh": "采用随机双盲两时期交叉设计，洗脱期为 [W] 周。采用线性混合模型分析，以处理、时期和序列为固定效应，受试者为随机效应。处理效应以校正后均值差及其 95% 置信区间表示。",
+   "en": "This was a randomized, double-blind, two-period crossover trial with a washout of [W] weeks. The outcome was analysed with a linear mixed model with treatment, period and sequence as fixed effects and participant as a random effect. The treatment effect is reported as the adjusted mean difference with its 95% confidence interval."
+  }
+ },
+ "effectdiff": {
+  "area": "clinical",
+  "unit": "independent",
+  "fits": [
+   "independent"
+  ],
+  "n": {
+   "zh": "受试者或实验单位，每个仅一个结局值",
+   "en": "participants or experimental units, one outcome value each"
+  },
+  "situation": {
+   "zh": "比较处理效应是否因亚组、基因型或性别等因素而异",
+   "en": "Whether a treatment effect differs by subgroup, genotype, sex or another factor"
+  },
+  "method": {
+   "zh": "交互作用检验 (interaction test)",
+   "en": "Test of interaction"
+  },
+  "code": [
+   "# {{连续型结局：交互项系数即两组处理效应之差||Continuous outcome: the interaction coefficient is the difference between the two effects}}",
+   "m <- lm(y ~ treatment * subgroup, data = d)",
+   "summary(m); confint(m)",
+   "# {{二分类结局：logistic 回归中的交互项||Binary outcome: interaction term in logistic regression}}",
+   "g <- glm(event ~ treatment * subgroup, family = binomial, data = d)",
+   "summary(g)"
+  ],
+  "tips": [
+   {
+    "zh": "报告各亚组的效应估计值及置信区间，并报告交互作用的估计值和 p 值",
+    "en": "Report the effect estimate with its confidence interval in each subgroup, together with the interaction estimate and p-value"
+   },
+   {
+    "zh": "本项目模拟（两种基因型的真实效应相同，均为 0.8 个标准差，每组 n = 12）：约 49% 的模拟出现“一组显著、另一组不显著”",
+    "en": "Simulation for this project (the same true effect of 0.8 standard deviations in both genotypes, n = 12 per group): about 49% of runs were significant in one genotype but not the other"
+   },
+   {
+    "zh": "在各组样本量相等的 2×2 设计中，以相同效能检测与主效应大小相同的交互作用，约需 4 倍样本量",
+    "en": "In a balanced 2×2 design, detecting an interaction as large as the main effect with the same power requires about four times the sample size"
+   },
+   {
+    "zh": "交互作用依赖于效应尺度：在差值尺度上不存在的交互作用，在比值尺度上可能存在",
+    "en": "Interaction depends on the effect scale: an interaction absent on the difference scale may be present on the ratio scale"
+   },
+   {
+    "zh": "亚组应预先指定且数量有限；事后亚组分析属探索性分析",
+    "en": "Subgroups should be prespecified and few; post hoc subgroup analyses are exploratory"
+   }
+  ],
+  "avoid": {
+   "zh": "以“一组显著、另一组不显著”为依据，推断两组效应不同。",
+   "en": "Concluding that effects differ because one group is significant and the other is not."
+  },
+  "refs": [
+   "nieu",
+   "altman03"
+  ],
+  "paper": {
+   "pmc": "PMC12776454",
+   "cite": "Wang et al., BMJ 2026",
+   "title": "Edaravone dexborneol versus placebo on functional outcomes in patients with acute ischaemic stroke undergoing endovascular thrombectomy (TASTE-2): randomised controlled trial",
+   "doi": "10.1136/bmj-2025-086850",
+   "note": {
+    "zh": "预先指定亚组，并在 logistic 回归中检验处理与亚组的交互作用。该试验检验了多个亚组，且主要结局的总体差异未达统计学显著性，作者亦将亚组结果视为探索性发现。",
+    "en": "Subgroups were prespecified and the treatment-by-subgroup interaction was tested in logistic regression. Many subgroups were examined and the overall difference in the primary outcome was not significant; the authors also describe the subgroup findings as exploratory."
+   },
+   "highlights": [
+    {
+     "kind": "design",
+     "words": [
+      "Multicentre, double blind, randomised, placebo controlled trial"
+     ]
+    },
+    {
+     "kind": "method",
+     "words": [
+      "pre-specified subgroup analysis to evaluate",
+      "logistic regression models"
+     ]
+    },
+    {
+     "kind": "result",
+     "label": "Fig. 3",
+     "words": [
+      "Primary outcome by pre-specified subgroups (relative risks)"
+     ]
+    }
+   ]
+  },
+  "report": {
+   "zh": "采用包含处理、[亚组] 及其交互项的线性回归模型，检验处理效应是否因 [亚组] 而异。报告各亚组的效应估计值、交互作用估计值及其 95% 置信区间。亚组分析已在方案中预先指定。",
+   "en": "We tested whether the treatment effect differed by [subgroup] using a linear regression model with treatment, [subgroup] and their interaction. We report the effect in each subgroup and the interaction estimate with 95% confidence intervals. The subgroup analysis was prespecified in the protocol."
+  }
+ },
+ "onesample": {
+  "area": "lab",
+  "unit": "independent",
+  "fits": [
+   "independent"
+  ],
+  "n": {
+   "zh": "受试者或实验单位，每个仅一个观测值",
+   "en": "participants or experimental units, one observation each"
+  },
+  "situation": {
+   "zh": "单组数据与预先确定的参考值比较，连续型结局，如正确率与随机水平 (chance level) 50%",
+   "en": "One group compared with a fixed reference value, continuous outcome, such as accuracy against a chance level of 50%"
+  },
+  "method": {
+   "zh": "单样本 t 检验 (one-sample t-test)",
+   "en": "One-sample t-test"
+  },
+  "code": [
+   "# {{mu 为预先确定的参考值||mu is the prespecified reference value}}",
+   "t.test(d$y, mu = 50)",
+   "# {{差值近似对称但存在离群值||Approximately symmetric, with outliers}}",
+   "wilcox.test(d$y, mu = 50, conf.int = TRUE)"
+  ],
+  "tips": [
+   {
+    "zh": "参考值须为预先确定的常数，如随机水平、理论值或公认标准",
+    "en": "The reference must be a constant fixed in advance, such as a chance level, a theoretical value or an accepted standard"
+   },
+   {
+    "zh": "参考值若由对照组数据估计，则其本身存在抽样误差，应改用两组比较",
+    "en": "A reference estimated from a control group has its own sampling error; compare the two groups instead"
+   },
+   {
+    "zh": "报告均值与参考值之差及其 95% 置信区间",
+    "en": "Report the difference between the mean and the reference with its 95% confidence interval"
+   },
+   {
+    "zh": "同一受试者进行多次试验时，应先汇总为一个值",
+    "en": "When each participant completes many trials, first summarize them as one value"
+   },
+   {
+    "zh": "本项目模拟（每组 n = 4、无真实效应）：将处理组除以对照组均值后与 1 比较，假阳性率约为 13%；对两组的对数值进行 Welch t 检验时约为 4%",
+    "en": "Simulation for this project (n = 4 per group, no true effect): dividing treated values by the control mean and testing against 1 gave a false positive rate of about 13%, compared with about 4% for Welch's t-test on the log values of both groups"
+   }
+  ],
+  "avoid": {
+   "zh": "将处理组数值除以对照组均值，再以 1 或 100% 为参考值进行单样本 t 检验，从而忽略对照组的变异。",
+   "en": "Dividing treated values by the control mean and testing them against 1 or 100%, which ignores variability in the control group."
+  },
+  "refs": [
+   "krz"
+  ],
+  "paper": {
+   "pmc": "PMC8973118",
+   "cite": "Schlichting et al., Nat Hum Behav 2022",
+   "title": "Developmental differences in memory reactivation relate to encoding and inference in the human brain",
+   "doi": "10.1038/s41562-021-01206-5",
+   "note": {
+    "zh": "每名参与者计算一个记忆再激活指数，以单样本 t 检验与 0 比较；分类准确率则与随机水平 0.5 比较。文中同时报告了均值、效应量和 95% 置信区间。",
+    "en": "One memory reactivation index was computed per participant and compared with 0 in a one-sample t-test; classifier accuracy was compared with the chance level of 0.5. Means, effect sizes and 95% confidence intervals are reported."
+   },
+   "highlights": [
+    {
+     "kind": "design",
+     "words": [
+      "Eighty-six participants aged 7 to 30 years"
+     ]
+    },
+    {
+     "kind": "method",
+     "words": [
+      "generated a reactivation index for which values significantly above zero"
+     ]
+    },
+    {
+     "kind": "result",
+     "label": "Fig. 3",
+     "words": [
+      "Perception and memory reactivation decoding analyses"
+     ]
+    }
+   ]
+  },
+  "report": {
+   "zh": "每名受试者的 [指标] 先汇总为一个值，再采用双侧单样本 t 检验与预先确定的参考值 [50%] 比较。结果以均值差及其 95% 置信区间表示。",
+   "en": "[Measure] was summarized as one value per participant and compared with the prespecified reference value of [50%] using a two-sided one-sample t-test. Results are reported as the mean difference with its 95% confidence interval."
+  }
  }
 }
