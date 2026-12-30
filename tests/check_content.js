@@ -14,6 +14,27 @@ const errors = [], cjk = /[\u4e00-\u9fff]/;
   }
   for (const k in x) bilingual(x[k], `${at}.${k}`);
 })({ M, TREE, UI }, '');
+const filled = x => typeof x === 'string' && x.trim() !== '';
+// Format checks only: they cannot tell whether an identifier belongs to the right paper.
+const PMC = /^PMC[1-9]\d{5,7}$/, DOI = /^10\.\d{4,9}\/[-._;()\/:A-Za-z0-9]*[A-Za-z0-9)]$/;
+function goodUrl(u) {
+  // Printable ASCII only; the URL parser alone accepts spaces, a single slash and other slips.
+  if (typeof u !== 'string' || !/^https:\/\/[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}(:\d+)?([/?#][!-~]*)?$/.test(u) || /["<>\\]|%(?![0-9A-Fa-f]{2})/.test(u)) return false;
+  try { return new URL(u).protocol === 'https:'; } catch { return false; }
+}
+function checkPaper(id, p) {
+  if (!p) return errors.push(`${id}: paper missing`);
+  for (const k of ['pmc', 'doi', 'cite', 'title']) if (!filled(p[k])) errors.push(`${id}: paper.${k} missing`);
+  if (!filled(p.note?.zh) || !filled(p.note?.en)) errors.push(`${id}: paper.note missing`);
+  if (filled(p.pmc) && !PMC.test(p.pmc)) errors.push(`${id}: bad PMC id`);
+  if (filled(p.doi) && !DOI.test(p.doi)) errors.push(`${id}: bad DOI`);
+  if (!Array.isArray(p.highlights) || !p.highlights.length) return errors.push(`${id}: paper.highlights missing`);
+  p.highlights.forEach((h, i) => {
+    if (!['design', 'method', 'result'].includes(h.kind)) errors.push(`${id}: highlight ${i + 1}: unknown kind`);
+    if (!Array.isArray(h.words) || h.words.length < 1 || h.words.length > 2 || !h.words.every(filled)) errors.push(`${id}: highlight ${i + 1}: words must be 1 or 2 texts`);
+  });
+  if (!p.highlights.some(h => h.kind === 'method')) errors.push(`${id}: highlight missing`);
+}
 const seen = [];
 for (const [area, a] of Object.entries(TREE)) (function walk(n) {
   if (typeof n !== 'string') return n.options.forEach(o => walk(o.go));
@@ -28,9 +49,11 @@ for (const [id, m] of Object.entries(M)) {
   for (const r of m.refs) if (!REF[r]) errors.push(`${id}: unknown reference ${r}`);
   if (cjk.test(m.code.join('\n').replace(/\{\{[\s\S]*?\|\|([\s\S]*?)\}\}/g, '$1'))) errors.push(`${id}: untranslated comment`);
   for (const a of answers) if (!m.fits.includes(a) && !UI.unit.warn[a === 'single' ? 'single>*' : `${a}>${m.unit}`]) errors.push(`${id}: no warning text for ${a}`);
-  const p = m.paper;
-  if (!/^PMC\d+$/.test(p.pmc) || !/^10\./.test(p.doi)) errors.push(`${id}: bad paper id`);
-  if (!p.highlights.some(h => h.kind === 'method') || p.highlights.some(h => !h.words.every(Boolean))) errors.push(`${id}: highlight missing`);
+  checkPaper(id, m.paper);
+}
+for (const [r, x] of Object.entries(REF)) {
+  if (!filled(x.title)) errors.push(`refs.${r}: title missing`);
+  if (!goodUrl(x.url)) errors.push(`refs.${r}: bad link (https, parsable, no spaces)`);
 }
 console.log(`${Object.keys(M).length} methods, ${seen.length} reached, ${errors.length} problems`);
 errors.forEach(e => console.log(' -', e)); process.exit(errors.length ? 1 : 0);
