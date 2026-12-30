@@ -3,7 +3,7 @@ const { methods: M, tree: TREE, refs: REF, ui: UI } = DATA;
 const $ = id => document.getElementById(id);
 const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
 const btn = (text, onclick, className = 'btn') => el('button', { textContent: text, onclick, className });
-const link = (href, text, className = '') => el('a', { href, textContent: text, className, target: '_blank', rel: 'noopener' });
+const link = (href, text, className = '') => el('a', { href, textContent: text, className, target: '_blank', rel: 'noopener noreferrer' });
 
 // unit: answer to "what is n"; area: research area; path: chosen option at each question.
 // screen: '' (questions), 'help' (how to work out n) or 'exit' (nothing fits).
@@ -174,12 +174,8 @@ function readHash() {
 }
 addEventListener('hashchange', () => { const id = readHash(); if (id) open(id); else render(); });
 
-function start(saved) {
-  const id = readHash();
-  if (saved && 'unit' in saved) st = { ...FRESH, ...saved };
-  $('search').value = st.q;
-  if (id) open(id); else render();
-}
-const hot = window.claude?.hot;
-hot?.snapshot(() => st);
-hot?.ready ? hot.ready(start) : start(hot?.data);
+// The page is one file, so the offline version is the page itself. A saved copy does not need the link.
+if (/^https?:$/.test(location.protocol)) $('offline').href = location.pathname; else $('offline').hidden = true;
+
+const first = readHash();
+if (first) open(first); else render();

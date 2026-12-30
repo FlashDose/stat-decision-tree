@@ -4,12 +4,20 @@
   "en": "Statistical Method Decision Tree"
  },
  "status": {
-  "zh": "⚠ 制作中的 Demo（0.6 版，2026-12-29），目前仅用于个人学习。统计方法和示例论文尚未经独立核查，不应作为正式研究的唯一依据。",
-  "en": "⚠ Demo in progress (version 0.6, 2026-12-29), currently for personal study only. The methods and example papers have not been independently verified and should not be the sole basis for formal research."
+  "zh": "⚠ 制作中的 Demo（0.7 版，2026-12-30），目前仅用于个人学习。统计方法和示例论文尚未经独立核查，不应作为正式研究的唯一依据。",
+  "en": "⚠ Demo in progress (version 0.7, 2026-12-30), currently for personal study only. The methods and example papers have not been independently verified and should not be the sole basis for formal research."
  },
  "sub": {
   "zh": "适用于临床研究、基础实验、bulk RNA-seq、单细胞 RNA-seq 和遗传分析的常见研究设计。先确定样本量 (sample size, n) 的计数单位，再选择统计方法。",
   "en": "Covers common designs in clinical research, laboratory experiments, bulk and single-cell RNA-seq, and genetic analysis. First establish the unit in which the sample size (n) is counted, then select a method."
+ },
+ "privacy": {
+  "zh": "数据安全：本工具不需要输入或上传任何研究数据。方法选择和检索均在浏览器本地完成；下载离线版后，断网也可使用。",
+  "en": "Data security: no research data are entered or uploaded. Method selection and search run entirely in your browser, and the offline version works without an internet connection."
+ },
+ "offline": {
+  "zh": "下载离线版 (HTML)",
+  "en": "Download offline version (HTML)"
  },
  "viewTree": {
   "zh": "决策树",
@@ -454,12 +462,16 @@
    "en": "This tool gives a default method for typical situations; other methods may also be appropriate. For formal research, write a statistical analysis plan before analysing the data, and consult a statistician about complex designs."
   },
   {
-   "zh": "示例代码已用模拟数据测试（R 4.5、PLINK 2）；enrichGO 示例因注释数据库无法下载而未经测试。变量名仅为示例，使用时须替换。",
-   "en": "Code examples were tested on simulated data (R 4.5, PLINK 2). The enrichGO example was not tested because its annotation database could not be downloaded. Variable names are placeholders."
+   "zh": "示例代码已用模拟数据测试（R 4.5、PLINK 2）。变量名仅为示例，使用时须替换。",
+   "en": "Code examples were tested on simulated data (R 4.5, PLINK 2). Variable names are placeholders."
   },
   {
    "zh": "示例论文通过 PubMed 检索获得，用于展示统计方法的实际应用与报告方式，收录并不代表对研究整体质量的认可。原文定位功能需要较新版本的浏览器。",
    "en": "Example papers were identified through PubMed to show how each method is applied and reported; inclusion does not imply endorsement of the overall study quality. Links that locate text need a recent browser."
+  },
+  {
+   "zh": "隐私说明：本页不使用 cookie 或访问统计，仅在浏览器本地保存语言选择；所打开的方法会显示在网址中，因此可能留在浏览历史中。网站由 GitHub Pages 托管，GitHub 可获知访问者的 IP 地址。论文和参考资料链接需要联网；点击后，目标网站可获知该次访问，但不会收到来源页面的地址。",
+   "en": "Privacy: this page uses no cookies or analytics and stores only the language choice, in your browser. The open method appears in the address and may therefore remain in the browsing history. The website is hosted on GitHub Pages, so GitHub can see visitors' IP addresses. Links to papers and references need an internet connection; the destination website can see the visit but does not receive the address of this page."
   },
   {
    "zh": "本工具在 Claude 的协助下制作。",

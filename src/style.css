@@ -48,12 +48,15 @@ pre{background:var(--code);border-radius:8px;padding:12px;overflow-x:auto;margin
 .tw{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:10px}
 table{border-collapse:collapse;width:100%;min-width:1000px;font-size:14px}
 th,td{text-align:left;vertical-align:top;padding:8px 12px;border-bottom:1px solid var(--line)}
+th:nth-child(1){width:21%}th:nth-child(2){width:20%}th:nth-child(4){width:22%}th:nth-child(5){width:15%}
 th{font-size:13px;color:var(--mute);font-weight:500}
 tbody tr:last-child td{border-bottom:0}
 td button{background:none;border:0;padding:0;text-align:left;color:var(--acc);font-weight:500}
 footer p{margin:0 0 8px}
 footer{margin-top:32px;border-top:1px solid var(--line);padding-top:12px;font-size:13px;color:var(--mute)}
 .status{font-size:14px;background:var(--warn-soft);border:1px solid var(--warn);border-radius:8px;padding:8px 12px;margin:0 0 16px}
+.privacy{font-size:14px;color:var(--mute);margin:0 0 16px}
+.privacy a{font-weight:500;white-space:nowrap}
 .q+.explain{color:var(--mute);margin:-6px 0 14px}
 .opt.quiet{border-left-color:var(--line);background:none}
 .opt.quiet:hover{background:var(--acc-soft)}

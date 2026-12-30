@@ -32,11 +32,21 @@ python3 build.py
 ```
 node tests/check_content.js          # structure, both languages, every method reachable
 python3 tests/check_page.py          # clicks through every path (needs playwright)
+python3 tests/check_privacy.py       # works offline, outside requests are blocked (needs playwright)
 Rscript tests/r/run_examples.R       # runs the R examples on simulated data
 Rscript tests/r/simulations.R        # false positive rates behind several choices
 ```
 
-On 2026-12-29, 41 of the 42 R examples ran without error (R 4.5). `enrichGO` did not run because `org.Hs.eg.db` could not be downloaded. The GWAS example is a PLINK 2 command and was run separately. These tests show that the code runs, not that each method is the right choice.
+On 2026-12-30, all 42 R examples ran without error (R 4.5.3). The GWAS example is a PLINK 2 command and was run separately. These tests show that the code runs, not that each method is the right choice.
+
+## Data security
+
+研究者无需输入或上传任何研究数据即可选择统计方法。选择和检索均在浏览器本地完成，页面可下载后离线使用，R 代码在使用者自己的计算机上运行。
+
+No research data are entered or uploaded. Selection and search run in the browser, the page can be downloaded for offline use, and the R code runs on the reader's own computer.
+
+- The page is one file with no external scripts, fonts, analytics or cookies. Its Content Security Policy allows only the built-in script and style, so the browser blocks other scripts and background requests.
+- Limits: GitHub, as the host, can see visitors' IP addresses. Opening a paper or reference contacts that website, without passing on the address of this page. The open method is part of the page address and may remain in the browsing history.
 
 ## Fields in `methods.json`
 
