@@ -2844,7 +2844,7 @@
     {
      "kind": "method",
      "words": [
-      "technical replicates were averaged to a single value per mouse"
+      "Each data point is one mouse (biological replicate); technical replicates were averaged to a single value per mouse"
      ]
     },
     {

@@ -116,8 +116,8 @@
   "en": "Locate "
  },
  "hlHelp": {
-  "zh": "点击后打开 PMC 全文，并高亮显示相应文字。若未高亮，请在全文页面中检索：",
-  "en": "Each link opens the PMC full text and highlights the relevant passage. If nothing is highlighted, search the page for: "
+  "zh": "点击后打开 PMC 全文，并高亮显示相应文字；页面加载可能需要数秒。若停在页首，请返回后再次点击，或在全文页面中检索：",
+  "en": "Each link opens the PMC full text and highlights the relevant passage; loading can take several seconds. If the page stays at the top, go back and click again, or search the page for: "
  },
  "unit": {
   "question": {
