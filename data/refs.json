@@ -1,0 +1,62 @@
+{
+ "vick": {
+  "title": "Vickers & Altman, BMJ 2001: Analysing controlled trials with baseline and follow up measurements",
+  "url": "https://www.doi.org/10.1136/BMJ.323.7321.1123"
+ },
+ "boer": {
+  "title": "de Boer et al. 2015: Testing for baseline differences in randomized controlled trials",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4310023"
+ },
+ "sign": {
+  "title": "JMP Statistics Knowledge Portal: Wilcoxon signed rank test (symmetry assumption)",
+  "url": "https://www.jmp.com/en/statistics-knowledge-portal/inferential-statistics/hypothesis-testing/wilcoxon-signed-rank-test"
+ },
+ "austin": {
+  "title": "Austin et al., Circulation 2016: Survival data in the presence of competing risks",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4741409"
+ },
+ "schurch": {
+  "title": "Schurch et al., RNA 2016: How many biological replicates are needed",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4878611"
+ },
+ "li": {
+  "title": "Li et al., Genome Biology 2022: Exaggerated false positives in population samples",
+  "url": "https://link.springer.com/doi/10.1186/s13059-022-02648-4"
+ },
+ "hejblum": {
+  "title": "Hejblum et al., Genome Biology 2024: Neglecting the impact of normalization",
+  "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11523660/"
+ },
+ "wins": {
+  "title": "Genome Biology 2024: Winsorization reduces false positives of DESeq2 and edgeR",
+  "url": "https://link.springer.com/article/10.1186/s13059-024-03230-w"
+ },
+ "ge": {
+  "title": "Ge et al., Genome Biology 2024: Response from the original authors",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11526515"
+ },
+ "squair": {
+  "title": "Squair et al., Nat Commun 2021: False discoveries in single-cell differential expression",
+  "url": "https://www.nature.com/articles/s41467-021-25960-2"
+ },
+ "prop": {
+  "title": "Phipson et al., Bioinformatics 2022: propeller",
+  "url": "https://academic.oup.com/bioinformatics/article/38/20/4720/6675456"
+ },
+ "sccoda": {
+  "title": "Büttner et al., Nat Commun 2021: scCODA",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8616929"
+ },
+ "camera": {
+  "title": "Wu & Smyth, Nucleic Acids Research 2012: Camera",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3458527"
+ },
+ "abey": {
+  "title": "Abeysekera & Smyth, Lorne Genome 2026 (abstract): Pre-ranked GSEA is hugely anticonservative",
+  "url": "https://genome-2026.p.asnevents.com.au/days/2026-02-16/abstract/133160"
+ },
+ "skat": {
+  "title": "SKAT package manual: SKATBinary",
+  "url": "https://search.r-project.org/CRAN/refmans/SKAT/html/SKATBinary.html"
+ }
+}

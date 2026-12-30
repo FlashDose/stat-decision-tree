@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>统计方法决策树 (Demo)</title>
+<meta name="description" content="中英文双语的统计方法选择工具：先确认样本量 n，再逐步选择方法。覆盖临床研究、bulk RNA-seq、单细胞、遗传变异与富集分析，附 R 代码、常见错误和可标亮原文的示例论文。Bilingual (Chinese and English) statistical test chooser that settles the sample size n first, with R code, common mistakes and example papers.">
+<style>/*STYLE*/</style>
+</head>
+<body>
+<main>
+<header>
+<div class="top"><h1 data-t="title"></h1><button id="lang"></button></div>
+<p class="sub" data-t="sub"></p>
+<p class="status" data-t="status"></p>
+<nav class="views"><button id="v-tree" data-t="viewTree"></button><button id="v-table" data-t="viewTable"></button></nav>
+</header>
+<section id="tree"><div class="crumbs" id="crumbs"></div><div id="node" aria-live="polite"></div></section>
+<section id="table" hidden>
+<div class="areas" id="areas"></div>
+<input id="search" type="search">
+<div class="tw"><table><thead><tr><th style="width:21%" data-t="thSituation"></th><th style="width:20%" data-t="thMethod"></th><th data-t="thAvoid"></th><th style="width:22%" data-t="thPaper"></th><th style="width:15%" data-t="thHighlight"></th></tr></thead><tbody id="rows"></tbody></table></div>
+</section>
+<footer id="foot"></footer>
+</main>
+<script>
+const DATA=/*DATA*/;
+/*APP*/
+</script>
+</body>
+</html>

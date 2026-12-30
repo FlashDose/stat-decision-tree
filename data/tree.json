@@ -1,0 +1,503 @@
+{
+ "clinical": {
+  "name": {
+   "zh": "临床研究",
+   "en": "Clinical research"
+  },
+  "start": {
+   "question": {
+    "zh": "你想做什么？",
+    "en": "What do you want to do?"
+   },
+   "options": [
+    {
+     "label": {
+      "zh": "比较各组的结果",
+      "en": "Compare outcomes between groups"
+     },
+     "hint": {
+      "zh": "治疗组与对照组、暴露与未暴露",
+      "en": "Treated and control, exposed and unexposed"
+     },
+     "go": {
+      "question": {
+       "zh": "结果变量是什么类型？",
+       "en": "What type is the outcome?"
+      },
+      "options": [
+       {
+        "label": {
+         "zh": "连续数值",
+         "en": "Continuous"
+        },
+        "hint": {
+         "zh": "血压、指标浓度",
+         "en": "Blood pressure, biomarker level"
+        },
+        "go": {
+         "question": {
+          "zh": "研究设计是哪一种？",
+          "en": "What is the study design?"
+         },
+         "options": [
+          {
+           "label": {
+            "zh": "两组独立个体，不需调整",
+            "en": "Two independent groups, no adjustment"
+           },
+           "go": "welch"
+          },
+          {
+           "label": {
+            "zh": "观察性研究，要调整混杂因素",
+            "en": "Observational, adjusting for confounders"
+           },
+           "go": "linreg"
+          },
+          {
+           "label": {
+            "zh": "随机试验，有基线值",
+            "en": "Randomized trial with a baseline"
+           },
+           "go": "ancova"
+          },
+          {
+           "label": {
+            "zh": "同一个体两次测量",
+            "en": "Two measurements per person"
+           },
+           "go": "paired"
+          },
+          {
+           "label": {
+            "zh": "三组及以上",
+            "en": "Three or more groups"
+           },
+           "go": "multi"
+          },
+          {
+           "label": {
+            "zh": "多个时间点重复测量",
+            "en": "Repeated over several time points"
+           },
+           "go": "mixed"
+          }
+         ]
+        }
+       },
+       {
+        "label": {
+         "zh": "是/否",
+         "en": "Yes/no"
+        },
+        "hint": {
+         "zh": "缓解、死亡（不看时间）",
+         "en": "Remission, death (ignoring time)"
+        },
+        "go": {
+         "question": {
+          "zh": "数据是哪种情况？",
+          "en": "Which describes your data?"
+         },
+         "options": [
+          {
+           "label": {
+            "zh": "独立分组，不调整",
+            "en": "Independent groups, no adjustment"
+           },
+           "go": "chisq"
+          },
+          {
+           "label": {
+            "zh": "需要调整混杂因素",
+            "en": "Need to adjust for confounders"
+           },
+           "go": "logit"
+          },
+          {
+           "label": {
+            "zh": "同一个体的两个结果",
+            "en": "Two results per person"
+           },
+           "go": "mcnemar"
+          },
+          {
+           "label": {
+            "zh": "同一个体多次测量",
+            "en": "Many measurements per person"
+           },
+           "go": "glmm"
+          }
+         ]
+        }
+       },
+       {
+        "label": {
+         "zh": "事件发生时间",
+         "en": "Time to event"
+        },
+        "hint": {
+         "zh": "总生存期、复发时间",
+         "en": "Overall survival, time to relapse"
+        },
+        "go": {
+         "question": {
+          "zh": "要做什么？",
+          "en": "What do you need?"
+         },
+         "options": [
+          {
+           "label": {
+            "zh": "只比较组间曲线",
+            "en": "Compare curves between groups"
+           },
+           "go": "km"
+          },
+          {
+           "label": {
+            "zh": "调整协变量",
+            "en": "Adjust for covariates"
+           },
+           "go": "cox"
+          },
+          {
+           "label": {
+            "zh": "有其他事件会抢先发生",
+            "en": "Another event can happen first"
+           },
+           "hint": {
+            "zh": "竞争风险",
+            "en": "Competing risks"
+           },
+           "go": "comp"
+          }
+         ]
+        }
+       },
+       {
+        "label": {
+         "zh": "次数",
+         "en": "Counts"
+        },
+        "hint": {
+         "zh": "发作次数、住院次数",
+         "en": "Attacks, hospital admissions"
+        },
+        "go": "count"
+       },
+       {
+        "label": {
+         "zh": "有序评分或分级",
+         "en": "Ordered scores or grades"
+        },
+        "go": "ordinal"
+       }
+      ]
+     }
+    },
+    {
+     "label": {
+      "zh": "看两个变量的关系",
+      "en": "Relate two variables"
+     },
+     "go": "corr"
+    },
+    {
+     "label": {
+      "zh": "评价诊断或测量方法",
+      "en": "Evaluate a test or measurement"
+     },
+     "go": {
+      "question": {
+       "zh": "要评价什么？",
+       "en": "What are you evaluating?"
+      },
+      "options": [
+       {
+        "label": {
+         "zh": "区分患病与否的能力",
+         "en": "Ability to separate diseased from healthy"
+        },
+        "go": "roc"
+       },
+       {
+        "label": {
+         "zh": "两种仪器或方法是否一致",
+         "en": "Agreement of two instruments or methods"
+        },
+        "hint": {
+         "zh": "连续数值",
+         "en": "Continuous values"
+        },
+        "go": "ba"
+       },
+       {
+        "label": {
+         "zh": "两名医生判读是否一致",
+         "en": "Agreement of two readers"
+        },
+        "hint": {
+         "zh": "分类结果",
+         "en": "Categories"
+        },
+        "go": "kappa"
+       }
+      ]
+     }
+    }
+   ]
+  }
+ },
+ "bulk": {
+  "name": {
+   "zh": "Bulk RNA-seq",
+   "en": "Bulk RNA-seq"
+  },
+  "start": {
+   "question": {
+    "zh": "你想回答什么？",
+    "en": "What is your question?"
+   },
+   "options": [
+    {
+     "label": {
+      "zh": "找差异表达基因",
+      "en": "Find differentially expressed genes"
+     },
+     "go": {
+      "question": {
+       "zh": "样本设计是哪一种？",
+       "en": "What is the sample design?"
+      },
+      "options": [
+       {
+        "label": {
+         "zh": "有一组只有 1 个样本",
+         "en": "A group has only 1 sample"
+        },
+        "go": "norep"
+       },
+       {
+        "label": {
+         "zh": "独立样本，每组 2 到约 50 个",
+         "en": "Independent samples, 2 to about 50 per group"
+        },
+        "go": "de"
+       },
+       {
+        "label": {
+         "zh": "大型人群队列，每组约 50 个以上",
+         "en": "Large cohort, about 50 or more per group"
+        },
+        "hint": {
+         "zh": "界限是大致的",
+         "en": "The boundary is approximate"
+        },
+        "go": "large"
+       },
+       {
+        "label": {
+         "zh": "配对样本",
+         "en": "Paired samples"
+        },
+        "hint": {
+         "zh": "肿瘤与癌旁、治疗前后",
+         "en": "Tumour and adjacent, before and after"
+        },
+        "go": "depair"
+       },
+       {
+        "label": {
+         "zh": "多个时间点或部位，不平衡",
+         "en": "Several times or sites, unbalanced"
+        },
+        "go": "derep"
+       },
+       {
+        "label": {
+         "zh": "多组、时间趋势或交互作用",
+         "en": "Several groups, trends or interactions"
+        },
+        "go": "lrt"
+       }
+      ]
+     }
+    },
+    {
+     "label": {
+      "zh": "检查样本质量和批次",
+      "en": "Check sample quality and batches"
+     },
+     "go": "pca"
+    },
+    {
+     "label": {
+      "zh": "表达量与生存的关系",
+      "en": "Relate expression to survival"
+     },
+     "go": "exsurv"
+    }
+   ]
+  }
+ },
+ "singlecell": {
+  "name": {
+   "zh": "单细胞",
+   "en": "Single-cell"
+  },
+  "start": {
+   "question": {
+    "zh": "你想回答什么？",
+    "en": "What is your question?"
+   },
+   "options": [
+    {
+     "label": {
+      "zh": "给聚类找标记基因",
+      "en": "Find marker genes for clusters"
+     },
+     "hint": {
+      "zh": "判断是什么细胞",
+      "en": "Work out the cell type"
+     },
+     "go": "marker"
+    },
+    {
+     "label": {
+      "zh": "条件间的差异表达",
+      "en": "Differential expression between conditions"
+     },
+     "hint": {
+      "zh": "同一细胞类型内比较",
+      "en": "Within one cell type"
+     },
+     "go": {
+      "question": {
+       "zh": "每组有几个独立个体？",
+       "en": "How many independent individuals per group?"
+      },
+      "options": [
+       {
+        "label": {
+         "zh": "2 个以上（3 个以上更稳）",
+         "en": "2 or more (3 or more is safer)"
+        },
+        "go": "pseudo"
+       },
+       {
+        "label": {
+         "zh": "有一组只有 1 个",
+         "en": "A group has only 1"
+        },
+        "go": "scnorep"
+       }
+      ]
+     }
+    },
+    {
+     "label": {
+      "zh": "细胞类型比例变化",
+      "en": "Changes in cell-type proportions"
+     },
+     "go": "compo"
+    },
+    {
+     "label": {
+      "zh": "通路或模块分数比较",
+      "en": "Compare pathway or module scores"
+     },
+     "go": "score"
+    }
+   ]
+  }
+ },
+ "genetics": {
+  "name": {
+   "zh": "遗传变异与富集",
+   "en": "Genetics and enrichment"
+  },
+  "start": {
+   "question": {
+    "zh": "你的分析是哪一类？",
+    "en": "What kind of analysis?"
+   },
+   "options": [
+    {
+     "label": {
+      "zh": "通路或基因集富集",
+      "en": "Pathway or gene set enrichment"
+     },
+     "go": {
+      "question": {
+       "zh": "手里是什么？",
+       "en": "What do you have?"
+      },
+      "options": [
+       {
+        "label": {
+         "zh": "筛好的基因名单",
+         "en": "A selected gene list"
+        },
+        "go": "ora"
+       },
+       {
+        "label": {
+         "zh": "全部基因的表达数据或排序",
+         "en": "Expression data or a ranking of all genes"
+        },
+        "go": "gsea"
+       }
+      ]
+     }
+    },
+    {
+     "label": {
+      "zh": "遗传关联分析",
+      "en": "Genetic association"
+     },
+     "hint": {
+      "zh": "胚系变异",
+      "en": "Germline variants"
+     },
+     "go": {
+      "question": {
+       "zh": "变异频率如何？",
+       "en": "How frequent are the variants?"
+      },
+      "options": [
+       {
+        "label": {
+         "zh": "常见变异",
+         "en": "Common variants"
+        },
+        "hint": {
+         "zh": "全基因组关联",
+         "en": "Genome-wide association"
+        },
+        "go": "gwas"
+       },
+       {
+        "label": {
+         "zh": "罕见变异",
+         "en": "Rare variants"
+        },
+        "go": "rare"
+       }
+      ]
+     }
+    },
+    {
+     "label": {
+      "zh": "体细胞突变频率比较",
+      "en": "Compare somatic mutation frequency"
+     },
+     "hint": {
+      "zh": "肿瘤测序",
+      "en": "Tumour sequencing"
+     },
+     "go": "somatic"
+    }
+   ]
+  }
+ }
+}
