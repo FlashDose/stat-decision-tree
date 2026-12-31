@@ -35,6 +35,15 @@ function checkPaper(id, p) {
   });
   if (!p.highlights.some(h => h.kind === 'method')) errors.push(`${id}: highlight missing`);
 }
+// Optional link under the code example: a CTTIR tutorial, or the software's own documentation.
+function checkTutorial(id, x) {
+  if (x === undefined) return;
+  if (!x || Object.keys(x).sort().join() !== 'source,title,url') return errors.push(`${id}: tutorial must have exactly source, title and url`);
+  if (!['cttir', 'docs'].includes(x.source)) errors.push(`${id}: tutorial: unknown source`);
+  if (!filled(x.title)) errors.push(`${id}: tutorial.title missing`);
+  if (!goodUrl(x.url)) return errors.push(`${id}: tutorial: bad link (https, parsable, no spaces)`);
+  if (x.source === 'cttir' && new URL(x.url).host !== 'cttir.github.io') errors.push(`${id}: tutorial: a CTTIR link must be on cttir.github.io`);
+}
 const seen = [];
 for (const [area, a] of Object.entries(TREE)) (function walk(n) {
   if (typeof n !== 'string') return n.options.forEach(o => walk(o.go));
@@ -55,6 +64,7 @@ for (const [id, m] of Object.entries(M)) {
     if (!filled(m.notes[a]?.zh) || !filled(m.notes[a]?.en)) errors.push(`${id}: note for ${a} missing`);
   }
   checkPaper(id, m.paper);
+  checkTutorial(id, m.tutorial);
 }
 for (const [r, x] of Object.entries(REF)) {
   if (!Object.values(M).some(m => m.refs.includes(r))) errors.push(`refs.${r}: not used`);

@@ -4,8 +4,8 @@
   "en": "Statistical Method Decision Tree"
  },
  "status": {
-  "zh": "⚠ 制作中的 Demo（0.8 版，2026-12-30），目前仅用于个人学习。方法内容由独立的 AI 对话对照权威来源核对，未经统计师审核；示例论文尚未逐篇核对。不应作为正式研究的唯一依据。",
-  "en": "⚠ Demo in progress (version 0.8, 2026-12-30), currently for personal study only. The methods were checked against authoritative sources in independent AI sessions and have not been reviewed by a statistician; the example papers have not been checked one by one. This tool should not be the sole basis for formal research."
+  "zh": "⚠ 个人学习项目（0.9 版，2026-12-31）。方法内容和示例论文的统计部分由独立的 AI 对话对照权威来源和原文核对，未经统计师审核。不应作为正式研究的唯一依据。",
+  "en": "⚠ Personal study project (version 0.9, 2026-12-31). The methods and the statistical sections of the example papers were checked in independent AI sessions against authoritative sources and the original papers; nothing has been reviewed by a statistician. This tool should not be the sole basis for formal research."
  },
  "sub": {
   "zh": "适用于临床研究、基础实验、bulk RNA-seq、单细胞 RNA-seq 和遗传分析的常见研究设计。先确定样本量 (sample size, n) 的计数单位，再选择统计方法。",
@@ -90,6 +90,16 @@
  "command": {
   "zh": "命令行示例",
   "en": "Command-line example"
+ },
+ "tutorial": {
+  "cttir": {
+   "zh": "CTTIR 教程：",
+   "en": "CTTIR tutorial: "
+  },
+  "docs": {
+   "zh": "官方文档：",
+   "en": "Official documentation: "
+  }
  },
  "tips": {
   "zh": "要点",
@@ -482,8 +492,8 @@
    "en": "Example papers were identified through PubMed to show how each method is applied and reported; inclusion does not imply endorsement of the overall study quality. Links that locate text need a recent browser."
   },
   {
-   "zh": "隐私说明：本页不使用 cookie 或访问统计，仅在浏览器本地保存语言选择；所打开的方法会显示在网址中，因此可能留在浏览历史中。网站由 GitHub Pages 托管，GitHub 可获知访问者的 IP 地址。论文和参考资料链接需要联网；点击后，目标网站可获知该次访问，但不会收到来源页面的地址。",
-   "en": "Privacy: this page uses no cookies or analytics and stores only the language choice, in your browser. The open method appears in the address and may therefore remain in the browsing history. The website is hosted on GitHub Pages, so GitHub can see visitors' IP addresses. Links to papers and references need an internet connection; the destination website can see the visit but does not receive the address of this page."
+   "zh": "隐私说明：本页不使用 cookie 或访问统计，仅在浏览器本地保存语言选择；所打开的方法会显示在网址中，因此可能留在浏览历史中。网站由 GitHub Pages 托管，GitHub 可获知访问者的 IP 地址。论文、教程和参考资料链接需要联网；点击后，目标网站可获知该次访问，但不会收到来源页面的地址。",
+   "en": "Privacy: this page uses no cookies or analytics and stores only the language choice, in your browser. The open method appears in the address and may therefore remain in the browsing history. The website is hosted on GitHub Pages, so GitHub can see visitors' IP addresses. Links to papers, tutorials and references need an internet connection; the destination website can see the visit but does not receive the address of this page."
   },
   {
    "zh": "本工具在 Claude 的协助下制作。",

@@ -60,6 +60,7 @@ function methodCard(id) {
     el('h2', { textContent: t(m.method) }), el('p', { className: 'sc', textContent: t(m.situation) }),
     el('p', { className: 'nline' }, el('b', { textContent: t(UI.nLabel) }), t(m.n)), check,
     el('h3', { textContent: t(id === 'gwas' ? UI.command : UI.code) }), copyBlock(code(m)),
+    ...(m.tutorial ? [el('div', { className: 'hls tut' }, link(m.tutorial.url, t(UI.tutorial[m.tutorial.source]) + m.tutorial.title, 'hl'))] : []),
     el('h3', { textContent: t(UI.tips) }), el('ul', {}, ...m.tips.map(x => el('li', { textContent: t(x) }))),
     el('div', { className: 'no' }, el('b', { textContent: t(UI.avoid) }), t(m.avoid)),
     el('div', { className: 'expaper' }, el('h3', { textContent: t(UI.paper) }),

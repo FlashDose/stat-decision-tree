@@ -52,30 +52,44 @@
    "zimmer04"
   ],
   "paper": {
-   "pmc": "PMC9646855",
-   "cite": "Philbert et al., EBioMedicine 2022",
-   "title": "Elevated hippocampal copper in cases of type 2 diabetes",
-   "doi": "10.1016/j.ebiom.2022.104317",
+   "pmc": "PMC10394573",
+   "cite": "Dhayalan et al., JAMA 2023",
+   "title": "Upfront Radiosurgery vs a Wait-and-Scan Approach for Small- or Medium-Sized Vestibular Schwannoma: The V-REX Randomized Clinical Trial",
+   "doi": "10.1001/jama.2023.12222",
    "note": {
-    "zh": "比较 2 型糖尿病患者与对照者的海马铜含量，并说明了选择 Welch 检验的理由。",
-    "en": "Compares hippocampal copper content between patients with type 2 diabetes and controls, and justifies the choice of the Welch test."
+    "zh": "随机试验，比较立即放射外科治疗（分析 48 名患者）与观察等待（50 名）4 年时的肿瘤体积比。主要结局以 Welch t 检验分析，每名患者一个数值。体积比呈右偏分布，因此取对数后分析，效应以几何均值之比表示：1.73（95% CI 1.23–2.44），而非均值差。",
+    "en": "Randomized trial comparing the 4-year tumour volume ratio between upfront radiosurgery (48 patients analysed) and a wait-and-scan approach (50 patients). The primary outcome was analysed with the Welch t-test, with one value per patient. Because volume ratios were right-skewed, the analysis was done on the log scale and the effect is a ratio of geometric means, 1.73 (95% CI 1.23–2.44), rather than a mean difference."
    },
    "highlights": [
     {
+     "kind": "design",
+     "words": [
+      "Participants were randomized to receive either upfront radiosurgery"
+     ]
+    },
+    {
      "kind": "method",
      "words": [
-      "differences determined by unpaired",
-      "unequal variances and sample sizes"
+      "in the same way. The primary outcome",
+      "log scale. We prespecified both volume ratio"
      ]
     },
     {
      "kind": "result",
-     "label": "Fig. 1",
      "words": [
-      "First run dry-weight concentrations of"
+      "significantly lower among those who received upfront radiosurgery"
      ]
     }
    ]
+  },
+  "tutorial": {
+   "source": "cttir",
+   "title": "Welch’s t-Test",
+   "url": "https://cttir.github.io/tutorials/tutorials/inference/welch-t-test.html"
+  },
+  "report": {
+   "zh": "采用 Welch t 检验（双侧，不假定两组方差相等）比较 [A] 组（[N] 名受试者）与 [B] 组（[N] 名受试者）的 [指标]，每名受试者一个数值。检验方法在分析前确定，未依据正态性或方差齐性检验的结果选择。结果以均值差及其 95% 置信区间表示。",
+   "en": "[Outcome] was compared between group [A] ([N] participants) and group [B] ([N] participants) using a two-sided Welch t-test, which does not assume equal variances, with one value per participant. The test was chosen before the analysis and not on the basis of tests of normality or equal variance. Results are mean differences with 95% confidence intervals."
   }
  },
  "linreg": {
@@ -137,30 +151,44 @@
    "vander"
   ],
   "paper": {
-   "pmc": "PMC12185928",
-   "cite": "Jaspert et al., BMJ Open 2024",
-   "title": "Association of relationship satisfaction with blood pressure: a cross-sectional study of older adults in rural Burkina Faso",
-   "doi": "10.1136/bmjopen-2024-089374",
+   "pmc": "PMC13856698",
+   "cite": "El Sammak et al., JAMA Netw Open 2026",
+   "title": "Food Insecurity and Cognitive Function in Older Adults in Lebanon",
+   "doi": "10.1001/jamanetworkopen.2026.47162",
    "note": {
-    "zh": "横断面研究，分析伴侣关系满意度与血压的关联，调整了年龄和性别。",
-    "en": "Cross-sectional study of the association between relationship satisfaction and blood pressure, adjusted for age and gender."
+    "zh": "横断面研究，2,542 名老年人，以线性回归分析粮食不安全与认知评分的关系。混杂因素依据有向无环图 (DAG) 预先选定，而非依据 p 值筛选。调整后，重度粮食不安全者的总体认知评分低 0.17 个标准差（95% CI 0.03–0.31）。分析使用抽样权重。每户最多纳入两人，正文未说明是否考虑户内相关，也未说明是否使用稳健标准误。",
+    "en": "Cross-sectional study of 2,542 older adults using linear regression to relate food insecurity to cognitive scores. Confounders were chosen in advance from a directed acyclic graph (DAG), not by p-values. After adjustment, the general cognitive score was 0.17 standard deviations lower (95% CI 0.03–0.31) with severe food insecurity. Sampling weights were used. Up to two people per household were included; the main text does not say whether within-household correlation was handled or whether robust standard errors were used."
    },
    "highlights": [
     {
+     "kind": "design",
+     "words": [
+      "This cross-sectional analysis used baseline data"
+     ]
+    },
+    {
      "kind": "method",
      "words": [
-      "Multiple linear regression models were then",
-      "adjusted for age and gender"
+      "constructed a directed acyclic graph to define"
      ]
     },
     {
      "kind": "result",
-     "label": "Table 5",
+     "label": "Table 3",
      "words": [
-      "Results of regression models estimating the association between relationship satisfaction and systolic"
+      "Models were adjusted for age, sex, educational level"
      ]
     }
    ]
+  },
+  "tutorial": {
+   "source": "cttir",
+   "title": "Multiple Linear Regression",
+   "url": "https://cttir.github.io/tutorials/tutorials/regression-modelling/multiple-linear-regression.html"
+  },
+  "report": {
+   "zh": "采用多元线性回归分析 [暴露] 与 [结局] 的关系，纳入 [N] 名受试者。协变量（[年龄、性别等]）依据既有知识和有向无环图预先选定，未按单变量 p 值或逐步法筛选，也未调整可能的中介变量。标准误采用 HC3 稳健估计。结果以调整后的均值差及其 95% 置信区间表示。观察性研究的结果不能单独证明因果关系。",
+   "en": "The association between [exposure] and [outcome] was analysed by multiple linear regression in [N] participants. Covariates ([age, sex, etc.]) were chosen in advance from prior knowledge and a directed acyclic graph, not by univariable p-values or stepwise selection, and potential mediators were not adjusted for. HC3 robust standard errors were used. Results are adjusted mean differences with 95% confidence intervals. Observational results alone do not establish causation."
   }
  },
  "ancova": {
@@ -210,30 +238,45 @@
    "ema"
   ],
   "paper": {
-   "pmc": "PMC12458713",
-   "cite": "Shabani et al., BMJ Open 2025",
-   "title": "Effect of curcumin on fatigue and musculoskeletal health in postmenopausal women: a double-blind randomised controlled trial",
-   "doi": "10.1136/bmjopen-2024-096399",
+   "pmc": "PMC6287121",
+   "cite": "Mason et al., BMJ 2018",
+   "title": "Effectiveness of a brief behavioural intervention to prevent weight gain over the Christmas holiday period: randomised controlled trial",
+   "doi": "10.1136/bmj.k4867",
    "note": {
-    "zh": "随机试验，以干预后评分为结局，以基线评分为协变量。",
-    "en": "Randomized trial with the post-intervention score as the outcome and the baseline score as a covariate."
+    "zh": "272 名成人随机分为简短行为干预组或健康生活手册组。以随访体重为结局，以组别、基线体重和分层因素（是否参加商业减重项目）为自变量拟合线性回归，与上述示例代码一致。校正后均值差为 −0.49 kg（95% CI −0.85 至 −0.13）。主要分析排除了 6 名无随访体重的受试者；次要结局未做多重性校正。",
+    "en": "272 adults were randomized to a brief behavioural intervention or a healthy-living leaflet. Follow-up weight was the outcome of a linear regression on trial arm, baseline weight and the stratification factor (attendance at a commercial weight loss programme), which matches the code above. The adjusted mean difference was −0.49 kg (95% CI −0.85 to −0.13). The primary analysis excluded six participants without follow-up weight, and secondary outcomes were not adjusted for multiplicity."
    },
    "highlights": [
     {
+     "kind": "design",
+     "words": [
+      "individually randomised participants at the baseline visit"
+     ]
+    },
+    {
      "kind": "method",
      "words": [
-      "The primary analysis to evaluate",
-      "was included as a covariate"
+      "We used linear regression modelling to assess",
+      "attendance at a weight loss programme"
      ]
     },
     {
      "kind": "result",
      "label": "Table 2",
      "words": [
-      "Comparison of the mean score of musculoskeletal"
+      "Adjusted differences in primary and secondary outcomes between"
      ]
     }
    ]
+  },
+  "tutorial": {
+   "source": "cttir",
+   "title": "Baseline Adjustment with ANCOVA",
+   "url": "https://cttir.github.io/tutorials/tutorials/clinical-biostatistics/baseline-adjustment-ancova.html"
+  },
+  "report": {
+   "zh": "受试者按 [分层因素] 分层，随机分配至 [A] 组或 [B] 组。采用协方差分析（线性模型）分析 [时点] 的 [结局]，以组别为自变量，以基线值和分层因素为协变量。处理效应以校正后均值差及其 95% 置信区间表示。[N] 名受试者因缺少随访值未纳入主要分析。",
+   "en": "Participants were randomized to [A] or [B], stratified by [factor]. [Outcome] at [time point] was analysed by analysis of covariance (a linear model) with group as the explanatory variable and the baseline value and stratification factor as covariates. The treatment effect is reported as the adjusted mean difference with its 95% confidence interval. [N] participants without a follow-up value were not included in the primary analysis."
   }
  },
  "paired": {
@@ -283,30 +326,44 @@
    "rwilcox"
   ],
   "paper": {
-   "pmc": "PMC8699066",
-   "cite": "Chow & Stokic, Brain Sci 2021",
-   "title": "Longitudinal Changes in Temporospatial Gait Characteristics during the First Year Post-Stroke",
-   "doi": "10.3390/brainsci11121648",
+   "pmc": "PMC13182989",
+   "cite": "Cohen et al., Hypertension 2026",
+   "title": "Calcium Channel Blockade Versus β-Blockade for Hypertension in Heart Failure With Preserved Ejection Fraction: A Randomized Crossover Trial",
+   "doi": "10.1161/HYPERTENSIONAHA.126.26801",
    "note": {
-    "zh": "比较同一批卒中患者在两个时间点的步态参数。作者指出部分变量呈偏态分布，解读时应予注意。",
-    "en": "Compares gait parameters at two time points in the same stroke patients. The authors note that some variables were skewed, which should be considered when interpreting the results."
+    "zh": "随机交叉试验，同一患者先后服用氨氯地平和美托洛尔，以配对 t 检验比较家庭收缩压。随机分组 50 人，45 人有完整配对数据；氨氯地平期低 4 mmHg（95% CI 1–7）。用药顺序随机，两期之间设有洗脱期，因此差异不易归因于时间。作者同时做了 Wilcoxon 符号秩检验，并以混合效应模型调整时期和顺序，结果一致。",
+    "en": "Randomized crossover trial in which the same patients took amlodipine and metoprolol in turn; home systolic blood pressure was compared with a paired t-test. Of 50 randomized participants, 45 had complete paired data, and pressure was 4 mmHg lower (95% CI 1–7) on amlodipine. Treatment order was randomized with washout periods, so the difference is less likely to reflect time effects. The authors also ran a Wilcoxon signed-rank test, and a mixed-effects model adjusted for period and sequence gave consistent results."
    },
    "highlights": [
     {
+     "kind": "design",
+     "words": [
+      "Participants received each medication for four weeks"
+     ]
+    },
+    {
      "kind": "method",
      "words": [
-      "For the first two hypotheses",
-      "using a two-tailed paired t-test"
+      "These paired methods estimate the within"
      ]
     },
     {
      "kind": "result",
-     "label": "Fig. 1",
+     "label": "Fig. 2",
      "words": [
-      "Box-and-whisker plots for the"
+      "Panel A shows the distribution of the primary"
      ]
     }
    ]
+  },
+  "tutorial": {
+   "source": "cttir",
+   "title": "Paired t-Test",
+   "url": "https://cttir.github.io/tutorials/tutorials/inference/paired-t-test.html"
+  },
+  "report": {
+   "zh": "采用配对 t 检验比较同一受试者在 [条件 A] 与 [条件 B] 下的 [指标]，共 [N] 对完整数据，[N] 名受试者因数据缺失未纳入。检验针对每名受试者的差值。结果以差值的均值及其 95% 置信区间表示。[若为无对照的前后比较：变化可能受时间趋势和向均数回归影响，不能全部归因于干预。]",
+   "en": "[Outcome] under [condition A] and [condition B] in the same participants was compared with a paired t-test, based on [N] complete pairs; [N] participants were excluded because of missing data. The test was applied to within-participant differences. Results are mean differences with 95% confidence intervals. [For an uncontrolled before-after comparison: changes may reflect time trends and regression to the mean and cannot be attributed entirely to the intervention.]"
   }
  },
  "multi": {
@@ -356,30 +413,44 @@
    "delacre19"
   ],
   "paper": {
-   "pmc": "PMC7909663",
-   "cite": "Dadachanji et al., PLoS One 2021",
-   "title": "Elucidating the impact of obesity on hormonal and metabolic perturbations in polycystic ovary syndrome phenotypes in Indian women",
-   "doi": "10.1371/journal.pone.0246862",
+   "pmc": "PMC11333286",
+   "cite": "Petriti et al., Nat Med 2024",
+   "title": "Peripheral blood mononuclear cell respiratory function is associated with progressive glaucomatous vision loss",
+   "doi": "10.1038/s41591-024-03068-6",
    "note": {
-    "zh": "比较多囊卵巢综合征各表型与对照组的激素和代谢指标。",
-    "en": "Compares hormonal and metabolic measures between polycystic ovary syndrome phenotypes and controls."
+    "zh": "比较三组独立受试者外周血单个核细胞的耗氧率：对照 50 名、高眼压性青光眼 69 名、正常眼压性青光眼 99 名，均值依次为每 10 万个细胞 26.8、21.6 和 19.2 pmol/min。采用单因素方差分析 (one-way ANOVA)，再以 Tukey 法校正两两比较，三组两两之间均有差异。所用为假定方差相等的普通 ANOVA，与上述代码的 Welch ANOVA 不同；组间差值未给出置信区间。",
+    "en": "Compares oxygen consumption of peripheral blood mononuclear cells in three independent groups: 50 controls, 69 patients with high-tension glaucoma and 99 with normal-tension glaucoma, with means of 26.8, 21.6 and 19.2 pmol/min per 100,000 cells. One-way ANOVA was followed by Tukey-adjusted pairwise comparisons, and all three pairs differed. This is the standard ANOVA assuming equal variances, not the Welch ANOVA in the code above, and no confidence intervals are given for the pairwise differences."
    },
    "highlights": [
     {
-     "kind": "method",
+     "kind": "design",
      "words": [
-      "We compared the means of",
-      "pairwise differences between groups"
+      "patients was recruited from the glaucoma clinics"
+     ]
+    },
+    {
+     "kind": "method",
+     "label": "Fig. 1",
+     "words": [
+      "HSD post hoc test for basal OCR in"
      ]
     },
     {
      "kind": "result",
-     "label": "Table 1",
      "words": [
-      "Clinical, biochemical and hormonal parameters of polycystic"
+      "The differences HTG and NTG versus control"
      ]
     }
    ]
+  },
+  "tutorial": {
+   "source": "cttir",
+   "title": "Welch one-way ANOVA (unequal variances)",
+   "url": "https://cttir.github.io/tutorials/tutorials/inference/welch-one-way.html"
+  },
+  "report": {
+   "zh": "采用 Welch 单因素方差分析比较 [K] 组的 [指标]（各组分别为 [N] 名受试者），不假定各组方差相等。两两比较采用 Games-Howell 法，同时校正多重比较。检验方法在分析前确定，未依据正态性或方差齐性检验的结果选择。报告各组均值，以及两两均值差及其校正后的 95% 置信区间。",
+   "en": "[Outcome] was compared across [K] groups ([N] participants in each) using Welch one-way ANOVA, which does not assume equal variances. Pairwise comparisons used the Games-Howell procedure, which adjusts for multiple comparisons. Methods were chosen before the analysis and not on the basis of tests of normality or equal variance. Group means and pairwise mean differences with adjusted 95% confidence intervals are reported."
   }
  },
  "mixed": {
@@ -437,30 +508,45 @@
    "gurka11"
   ],
   "paper": {
-   "pmc": "PMC9716694",
-   "cite": "Barbanti et al., J Headache Pain 2022",
-   "title": "Effects of eptinezumab on self-reported work productivity in adults with migraine and prior preventive treatment failure in the randomized, double-blind, placebo-controlled DELIVER study",
-   "doi": "10.1186/s10194-022-01521-w",
+   "pmc": "PMC9117147",
+   "cite": "Yang et al., Nat Med 2022",
+   "title": "Dorzagliatin add-on therapy to metformin in patients with type 2 diabetes: a randomized, double-blind, placebo-controlled phase 3 trial",
+   "doi": "10.1038/s41591-022-01803-5",
    "note": {
-    "zh": "偏头痛药物试验，用 MMRM 分析各次随访相对于基线的变化。",
-    "en": "Migraine drug trial that uses MMRM to analyse change from baseline at each visit."
+    "zh": "767 名 2 型糖尿病患者在二甲双胍基础上随机接受 dorzagliatin 或安慰剂。以 MMRM 分析糖化血红蛋白 (HbA1c) 相对于基线的变化，固定效应包括组别、访视、两者的交互作用、合并中心、糖尿病病程和基线值；预先指定的主要时点为第 24 周，组间差值为 −0.66 个百分点（95% CI −0.79 至 −0.53）。正文未说明所用的协方差结构。",
+    "en": "767 patients with type 2 diabetes were randomized to dorzagliatin or placebo in addition to metformin. Change from baseline in glycated haemoglobin (HbA1c) was analysed with an MMRM with treatment, visit, their interaction, pooled site, diabetes duration and baseline value as fixed effects. At the prespecified primary time point, week 24, the between-group difference was −0.66 percentage points (95% CI −0.79 to −0.53). The main text does not state the covariance structure."
    },
    "highlights": [
     {
+     "kind": "design",
+     "words": [
+      "eligible patients were randomly assigned in a"
+     ]
+    },
+    {
      "kind": "method",
      "words": [
-      "A restricted maximum likelihood",
-      "work productivity loss, and activity impairment"
+      "The primary analysis method for the primary endpoint",
+      "interaction of treatment group with the scheduled visit"
      ]
     },
     {
      "kind": "result",
-     "label": "Fig. 1",
+     "label": "Table 2",
      "words": [
-      "Mean Changes From Baseline in WPAI"
+      "Changes in the efficacy endpoints from baseline to"
      ]
     }
    ]
+  },
+  "tutorial": {
+   "source": "cttir",
+   "title": "Linear mixed model and GLS for repeated measures",
+   "url": "https://cttir.github.io/tutorials/tutorials/regression-modelling/repeated-linear-model.html"
+  },
+  "report": {
+   "zh": "采用重复测量混合模型 (MMRM) 分析各次随访时 [结局] 相对于基线的变化。固定效应包括组别、访视、组别与访视的交互作用、基线值、基线值与访视的交互作用以及 [分层因素]；受试者内各次访视的相关性采用非结构化协方差矩阵，自由度以 Kenward-Roger 法估计。主要结果为预先指定的第 [W] 周组间差值及其 95% 置信区间。缺失数据按随机缺失假设处理，并以 [方法] 进行敏感性分析。",
+   "en": "Change from baseline in [outcome] at each visit was analysed with a mixed model for repeated measures (MMRM). Fixed effects were group, visit, group-by-visit interaction, baseline value, baseline-by-visit interaction and [stratification factors]. An unstructured covariance matrix was used for the correlation between visits within participants, with Kenward-Roger degrees of freedom. The primary result is the between-group difference at the prespecified week [W] with its 95% confidence interval. Missing data were assumed to be missing at random, and [method] was used as a sensitivity analysis."
   }
  },
  "chisq": {
@@ -507,30 +593,44 @@
    "campbell07"
   ],
   "paper": {
-   "pmc": "PMC9324311",
-   "cite": "Lee et al., J Clin Med 2022",
-   "title": "New Therapeutic Maneuver for Horizontal Semicircular Canal Cupulolithiasis: A Prospective Randomized Trial",
-   "doi": "10.3390/jcm11144136",
+   "pmc": "PMC11075576",
+   "cite": "Prekker et al., N Engl J Med 2023",
+   "title": "Video versus Direct Laryngoscopy for Tracheal Intubation of Critically Ill Adults",
+   "doi": "10.1056/NEJMoa2301601",
    "note": {
-    "zh": "小样本随机试验，用卡方检验和 Fisher 精确检验比较两种复位手法的成功率。",
-    "en": "Small randomized trial comparing the success rates of two repositioning manoeuvres with chi-square and Fisher exact tests."
+    "zh": "随机试验，比较两种喉镜的首次插管成功率，主要分析为未经调整的卡方检验。视频喉镜组 705 名患者中 600 名成功（85.1%），直接喉镜组 712 名中 504 名成功（70.8%），率差 14.3 个百分点（95% CI 9.9–18.7）。每名患者只计一次，效应以绝对率差而非仅以 p 值表示。试验在期中分析后提前终止。",
+    "en": "Randomized trial comparing first-attempt intubation success with two types of laryngoscope; the primary analysis was an unadjusted chi-square test. Success occurred in 600 of 705 patients (85.1%) with video laryngoscopy and 504 of 712 (70.8%) with direct laryngoscopy, an absolute risk difference of 14.3 percentage points (95% CI 9.9–18.7). Each patient counts once, and the effect is given as a risk difference rather than a p-value alone. The trial was stopped early after an interim analysis."
    },
    "highlights": [
     {
+     "kind": "design",
+     "words": [
+      "randomly assigned critically ill adults undergoing tracheal intubation"
+     ]
+    },
+    {
      "kind": "method",
      "words": [
-      "chi-square test was used to assess",
-      "history between the two groups"
+      "outcome in the two groups that was performed"
      ]
     },
     {
      "kind": "result",
-     "label": "Table 2",
+     "label": "Table 3",
      "words": [
-      "Treatment results of the CuRM"
+      "Outcomes of Tracheal Intubation"
      ]
     }
    ]
+  },
+  "tutorial": {
+   "source": "cttir",
+   "title": "Chi-Squared Test of Independence",
+   "url": "https://cttir.github.io/tutorials/tutorials/inference/chi-squared-independence.html"
+  },
+  "report": {
+   "zh": "采用卡方检验比较 [A] 组（[N] 名受试者中 [N] 名发生）与 [B] 组（[N] 名中 [N] 名发生）的 [结局] 发生率，每名受试者只计一次。[期望频数过小时改用 Fisher 精确检验。] 结果以率差和相对危险度 (RR) 及其 95% 置信区间表示。",
+   "en": "The proportion with [outcome] was compared between group [A] ([N] of [N] participants) and group [B] ([N] of [N]) using the chi-square test, with each participant counted once. [Fisher's exact test was used when expected counts were small.] Results are the risk difference and the risk ratio (RR) with 95% confidence intervals."
   }
  },
  "logit": {
@@ -579,30 +679,44 @@
    "pearce16"
   ],
   "paper": {
-   "pmc": "PMC8474776",
-   "cite": "Okekunle et al., BMC Public Health 2021",
-   "title": "Association of Environmental tobacco smoke exposure with depression among non-smoking adults",
-   "doi": "10.1186/s12889-021-11780-y",
+   "pmc": "PMC6425996",
+   "cite": "von Ehrenstein et al., BMJ 2019",
+   "title": "Prenatal and infant exposure to ambient pesticides and autism spectrum disorder in children: population based case-control study",
+   "doi": "10.1136/bmj.l962",
    "note": {
-    "zh": "分析二手烟暴露与抑郁的关联，报告调整后的优势比。",
-    "en": "Analyses the association between second-hand smoke exposure and depression, reporting adjusted odds ratios."
+    "zh": "基于人群的病例对照研究，2,961 名孤独症谱系障碍患儿和 35,370 名对照，以 logistic 回归分析农药暴露。混杂因素依据既有知识选定，并调整匹配变量（性别和出生年份）；例如孕期草甘膦暴露的优势比为 1.16（95% CI 1.06–1.27）。病例对照研究适合报告优势比；该病罕见，优势比近似相对危险度。暴露按住址估计，观察性结果不能证明因果。",
+    "en": "Population based case-control study of 2,961 children with autism spectrum disorder and 35,370 controls, using logistic regression to analyse pesticide exposure. Confounders were chosen from prior knowledge and the matching variables (sex and birth year) were adjusted for; for example, the odds ratio for prenatal glyphosate exposure was 1.16 (95% CI 1.06–1.27). Odds ratios suit a case-control design, and because the condition is uncommon they approximate risk ratios. Exposure was estimated from residence, and observational results do not prove causation."
    },
    "highlights": [
     {
+     "kind": "design",
+     "words": [
+      "Randomly selected controls from birth records were matched"
+     ]
+    },
+    {
      "kind": "method",
      "words": [
-      "Multivariable adjusted logistic regression was",
-      "in the overall sample"
+      "potential confounders on the basis of previous knowledge"
      ]
     },
     {
      "kind": "result",
-     "label": "Table 4",
+     "label": "Table 2",
      "words": [
-      "ETSE and odds of Depression in the"
+      "for association between pesticide exposure and all cases"
      ]
     }
    ]
+  },
+  "tutorial": {
+   "source": "cttir",
+   "title": "Logistic Regression",
+   "url": "https://cttir.github.io/tutorials/tutorials/regression-modelling/logistic-regression.html"
+  },
+  "report": {
+   "zh": "采用多因素 logistic 回归分析 [暴露] 与 [二分类结局] 的关系，纳入 [N] 名受试者，其中 [N] 名发生结局。协变量（[年龄、性别等]）依据既有知识预先选定，未按单变量 p 值筛选。结果以调整后的优势比 (OR) 及其 95% 置信区间表示。[结局常见时，OR 不能解释为相对危险度，因此同时报告调整后的率差或相对危险度。]",
+   "en": "The association between [exposure] and [binary outcome] was analysed by multivariable logistic regression in [N] participants, of whom [N] had the outcome. Covariates ([age, sex, etc.]) were chosen in advance from prior knowledge, not by univariable p-values. Results are adjusted odds ratios (OR) with 95% confidence intervals. [When the outcome is common, the OR should not be read as a risk ratio, so adjusted risk differences or risk ratios are also reported.]"
   }
  },
  "mcnemar": {
@@ -659,30 +773,44 @@
    "dwan"
   ],
   "paper": {
-   "pmc": "PMC8282318",
-   "cite": "Thu et al., Clin Infect Dis 2021",
-   "title": "Superiority of a Novel Mp1p Antigen Detection Enzyme Immunoassay Compared to Standard BACTEC Blood Culture in the Diagnosis of Talaromycosis",
-   "doi": "10.1093/cid/ciaa826",
+   "pmc": "PMC7469487",
+   "cite": "Calais et al., Lancet Oncol 2019",
+   "title": "18F-fluciclovine PET-CT and 68Ga-PSMA-11 PET-CT in patients with early biochemical recurrence after prostatectomy: a prospective, single-centre, single-arm, comparative imaging trial",
+   "doi": "10.1016/S1470-2045(19)30415-2",
    "note": {
-    "zh": "在同一批患者中比较抗原检测与血培养的灵敏度。",
-    "en": "Compares the sensitivity of antigen testing and blood culture in the same patients."
+    "zh": "50 名前列腺癌术后复发患者在 15 天内接受两种 PET-CT，以 McNemar 检验比较同一患者的检出率：PSMA 为 56%，fluciclovine 为 26%，优势比 4.8（95% CI 1.6–19.2）。比较的是检出率而非灵敏度，因为多数患者没有病理等金标准。论文报告配对优势比，未给出率差的置信区间。两则更正已核对，仅涉及图中一个区域的数字和注册号。",
+    "en": "Fifty patients with recurrence after prostatectomy had two PET-CT scans within 15 days, and detection rates in the same patients were compared with McNemar's test: 56% with PSMA and 26% with fluciclovine, odds ratio 4.8 (95% CI 1.6–19.2). Detection rate rather than sensitivity was compared, because a reference standard such as histology was rarely available. A paired odds ratio is reported, without a confidence interval for the difference in proportions. Two published corrections were checked and concern only one regional figure value and the registration number."
    },
    "highlights": [
     {
+     "kind": "design",
+     "words": [
+      "scans within 15 days"
+     ]
+    },
+    {
      "kind": "method",
      "words": [
-      "The sensitivities of the Mp1p EIA and",
-      "compared using McNemar test"
+      "test for paired proportions"
      ]
     },
     {
      "kind": "result",
-     "label": "Table 1",
+     "label": "Fig. 2",
      "words": [
-      "Clinical Performance of the Mp1p Enzyme Immunoassay"
+      "Detection rates per region and per patient"
      ]
     }
    ]
+  },
+  "tutorial": {
+   "source": "cttir",
+   "title": "Mid-p McNemar test",
+   "url": "https://cttir.github.io/tutorials/tutorials/inference/mcnemar-mid-p.html"
+  },
+  "report": {
+   "zh": "采用 McNemar 检验比较同一批 [N] 名受试者中 [方法 A] 与 [方法 B] 的阳性率；[不一致的对子数较少，因此采用精确检验]。两种方法结果不一致的受试者为 [N] 名（仅 A 阳性）和 [N] 名（仅 B 阳性）。结果以配对率差及其 95% 置信区间表示。[比较灵敏度时，只纳入经金标准确诊的 [N] 名患者。]",
+   "en": "The proportions positive by [method A] and [method B] in the same [N] participants were compared with McNemar's test; [the exact test was used because discordant pairs were few]. Results were discordant in [N] participants positive by A only and [N] positive by B only. Results are paired differences in proportions with 95% confidence intervals. [For sensitivity, only the [N] patients with disease confirmed by the reference standard were included.]"
   }
  },
  "glmm": {
@@ -749,30 +877,44 @@
    "hubbard10"
   ],
   "paper": {
-   "pmc": "PMC6746087",
-   "cite": "Baggett et al., JMIR Mhealth Uhealth 2019",
-   "title": "SmokefreeTXT for Homeless Smokers: Pilot Randomized Controlled Trial",
-   "doi": "10.2196/13162",
+   "pmc": "PMC5300771",
+   "cite": "Juthani-Mehta et al., JAMA 2016",
+   "title": "Effect of Cranberry Capsules on Bacteriuria Plus Pyuria Among Older Women in Nursing Homes: A Randomized Clinical Trial",
+   "doi": "10.1001/jama.2016.16141",
    "note": {
-    "zh": "戒烟试验，每名受试者接受 14 次戒断状态评估，用 GEE 处理重复测量。",
-    "en": "Smoking cessation trial with 14 assessments of abstinence per participant, analysed with GEE."
+    "zh": "随机试验，185 名养老院女性，每两个月检查一次尿液，共六次，结局为是否有菌尿伴脓尿。以广义估计方程 (GEE) 处理同一受试者的重复测量，采用非结构化相关矩阵，并以逆概率加权处理缺失数据；调整后优势比为 1.01（95% CI 0.61–1.66），未见差异。原计划使用混合模型 (GLMM)，后改用 GEE 并说明了理由。正文未说明如何处理同一养老院内的相关。",
+    "en": "Randomized trial in 185 women in nursing homes whose urine was tested every two months, six times in all, for bacteriuria plus pyuria. Generalized estimating equations (GEE) with an unstructured correlation matrix handled repeated outcomes, and inverse probability weighting handled missing data; the adjusted odds ratio was 1.01 (95% CI 0.61–1.66), showing no difference. A mixed model (GLMM) was originally planned, and the reasons for switching to GEE are given. The main text does not say how correlation within nursing homes was handled."
    },
    "highlights": [
     {
+     "kind": "design",
+     "words": [
+      "a total of six assessments over 12 months"
+     ]
+    },
+    {
      "kind": "method",
      "words": [
-      "We used repeated-measures logistic regression",
-      "across 14 measurements"
+      "An unstructured correlation matrix was used to model"
      ]
     },
     {
      "kind": "result",
      "label": "Fig. 2",
      "words": [
-      "smoking abstinence by study arm"
+      "Overall Adjusted Percentages of Bacteriuria Plus Pyuria Specimens"
      ]
     }
    ]
+  },
+  "tutorial": {
+   "source": "cttir",
+   "title": "Generalised Estimating Equations",
+   "url": "https://cttir.github.io/tutorials/tutorials/regression-modelling/generalized-estimating-equations.html"
+  },
+  "report": {
+   "zh": "[N] 名受试者各接受 [N] 次随访，结局为二分类。采用广义估计方程（logit 连接，[可交换] 工作相关矩阵，稳健标准误）比较 [A] 组与 [B] 组，以受试者为聚类单位，并调整 [时间] 和 [基线变量]。结果为人群平均优势比及其 95% 置信区间。[若采用随机截距 logistic 模型，所得为受试者特异的优势比，两者不能直接比较。]",
+   "en": "[N] participants were each assessed [N] times for a binary outcome. Groups [A] and [B] were compared using generalized estimating equations (logit link, [exchangeable] working correlation, robust standard errors) with participants as clusters, adjusted for [time] and [baseline variables]. Results are population-averaged odds ratios with 95% confidence intervals. [A logistic model with a random intercept gives participant-specific odds ratios; the two are not directly comparable.]"
   }
  },
  "km": {
@@ -826,30 +968,44 @@
    "royston13"
   ],
   "paper": {
-   "pmc": "PMC2894007",
-   "cite": "Ndeezi et al., J Int AIDS Soc 2010",
-   "title": "Effect of multiple micronutrient supplementation on survival of HIV-infected children in Uganda: a randomized, controlled trial",
-   "doi": "10.1186/1758-2652-13-18",
+   "pmc": "PMC12139608",
+   "cite": "Fang et al., BMJ 2025",
+   "title": "Sacituzumab tirumotecan versus docetaxel for previously treated EGFR-mutated advanced non-small cell lung cancer: multicentre, open label, randomised controlled trial",
+   "doi": "10.1136/bmj-2025-085680",
    "note": {
-    "zh": "随机试验，比较两组儿童的生存曲线。",
-    "en": "Randomized trial comparing survival curves between two groups of children."
+    "zh": "随机试验，137 名肺癌患者按 2:1 分为两组。以 Kaplan-Meier 法估计无进展生存，分层 log-rank 检验比较两组，风险比由分层 Cox 模型得到。中位无进展生存为 6.9 个月和 2.8 个月，风险比 0.30（95% CI 0.20–0.46）。总生存尚不成熟，且对照组患者可换用试验药。检验为单侧，并按预设因素分层；上述代码为双侧、不分层。",
+    "en": "Randomized trial of 137 patients with lung cancer, allocated 2:1. Progression-free survival was estimated by the Kaplan-Meier method and compared with a stratified log-rank test, with the hazard ratio from a stratified Cox model. Median progression-free survival was 6.9 versus 2.8 months, hazard ratio 0.30 (95% CI 0.20–0.46). Overall survival was immature, and control patients could cross over to the study drug. Tests were one-sided and stratified, whereas the code above is two-sided and unstratified."
    },
    "highlights": [
     {
+     "kind": "design",
+     "words": [
+      "conducted across 48 centres in China"
+     ]
+    },
+    {
      "kind": "method",
      "words": [
-      "Kaplan Meier curves and the log rank",
-      "survival in the two arms"
+      "overall survival were assessed using a stratified"
      ]
     },
     {
      "kind": "result",
-     "label": "Fig. 2",
+     "label": "Fig. 4",
      "words": [
-      "survival curves of the two arms"
+      "survival and overall survival in patients with"
      ]
     }
    ]
+  },
+  "tutorial": {
+   "source": "cttir",
+   "title": "Kaplan-Meier Estimation",
+   "url": "https://cttir.github.io/tutorials/tutorials/survival-analysis/kaplan-meier.html"
+  },
+  "report": {
+   "zh": "采用 Kaplan-Meier 法估计 [A] 组（[N] 名患者，[N] 例事件）与 [B] 组（[N] 名患者，[N] 例事件）的 [生存结局]，以双侧 log-rank 检验比较。未发生事件者于末次随访时删失，并假定删失与预后无关。报告各组中位生存时间或 [N] 个月生存率及其 95% 置信区间。[比例风险假设成立时，同时报告风险比。]",
+   "en": "[Survival outcome] was estimated by the Kaplan-Meier method in group [A] ([N] patients, [N] events) and group [B] ([N] patients, [N] events) and compared with a two-sided log-rank test. Patients without an event were censored at last follow-up, and censoring was assumed to be unrelated to prognosis. Median survival or survival at [N] months is reported for each group with 95% confidence intervals. [Hazard ratios are also reported when proportional hazards hold.]"
   }
  },
  "cox": {
@@ -895,30 +1051,44 @@
    "suissa08"
   ],
   "paper": {
-   "pmc": "PMC5370103",
-   "cite": "Avelino-Silva et al., PLoS Med 2017",
-   "title": "Association between delirium superimposed on dementia and mortality in hospitalized older adults: A prospective cohort study",
-   "doi": "10.1371/journal.pmed.1002264",
+   "pmc": "PMC11577545",
+   "cite": "Wang et al., BMJ 2024",
+   "title": "Endometriosis and uterine fibroids and risk of premature mortality: prospective cohort study",
+   "doi": "10.1136/bmj-2023-078797",
    "note": {
-    "zh": "前瞻性队列研究，预先选定协变量，分析痴呆叠加谵妄与死亡的关联。",
-    "en": "Prospective cohort study with prespecified covariates on the association between delirium superimposed on dementia and mortality."
+    "zh": "前瞻性队列纳入 110 091 名女性，记录 4356 例 70 岁前死亡。以调整混杂因素的 Cox 回归估计风险比，并检验了比例风险假设。暴露状态每两年更新，确诊前的随访时间计入非暴露组，从而减少永恒时间偏倚。经腹腔镜确诊的子宫内膜异位症对应的风险比为 1.31（95% CI 1.20 至 1.44）。模型含时变协变量，比上述示例复杂；正文未报告比例风险检验的结果，观察性研究也不能排除残余混杂。",
+    "en": "Prospective cohort of 110 091 women with 4356 deaths before age 70. Cox regression adjusted for confounders was used to estimate hazard ratios, and the proportional hazards assumption was tested. Exposure was updated every two years and follow-up before diagnosis was counted as unexposed, which reduces immortal time bias. The hazard ratio for laparoscopically confirmed endometriosis was 1.31 (95% CI 1.20 to 1.44). The model includes time-varying covariates and is more complex than the code above; the main text does not report the result of the proportional hazards test, and residual confounding cannot be excluded in an observational study."
    },
    "highlights": [
     {
+     "kind": "design",
+     "words": [
+      "Exposure status has been updated biennially since"
+     ]
+    },
+    {
      "kind": "method",
      "words": [
-      "The association between DSD and time",
-      "preselected covariates"
+      "The proportional assumption was tested by comparing",
+      "using the likelihood ratio test"
      ]
     },
     {
      "kind": "result",
-     "label": "Table 3",
      "words": [
-      "Association between delirium superimposed on dementia and 12-mo mortality"
+      "These associations became stronger after also adjusting for"
      ]
     }
    ]
+  },
+  "tutorial": {
+   "source": "cttir",
+   "title": "Cox Proportional Hazards Regression",
+   "url": "https://cttir.github.io/tutorials/tutorials/survival-analysis/cox-proportional-hazards.html"
+  },
+  "report": {
+   "zh": "随访自 [起点] 起，至 [事件]、失访或 [日期] 止，以先发生者为准。分组依据随访开始时已获得的信息确定。采用 Cox 比例风险回归，调整预先选定的 [协变量]，结果以风险比及其 95% 置信区间表示。以 Schoenfeld 残差检查比例风险假设；[假设成立／不成立时改用时变系数或限制性平均生存时间]。随访期间共发生 [E] 例事件。",
+   "en": "Follow-up ran from [start] to the earliest of [event], loss to follow-up or [date]. Groups were defined from information available at the start of follow-up. Cox proportional hazards regression was adjusted for prespecified [covariates], and results are reported as hazard ratios with 95% confidence intervals. The proportional hazards assumption was assessed with Schoenfeld residuals; [the assumption held / it did not hold, and time-varying coefficients or restricted mean survival time were used]. [E] events occurred during follow-up."
   }
  },
  "comp": {
@@ -973,30 +1143,44 @@
    "latouche13"
   ],
   "paper": {
-   "pmc": "PMC9731673",
-   "cite": "Shi et al., Front Oncol 2022",
-   "title": "Suicide risk among female breast cancer survivors: A population-based study",
-   "doi": "10.3389/fonc.2022.986822",
+   "pmc": "PMC12947078",
+   "cite": "Shadman et al., JAMA Oncol 2026",
+   "title": "Treatment of Follicular Lymphoma With CHOP and Anti-CD20 Therapy: 15-Year Follow-Up of the SWOG S0016 Trial",
+   "doi": "10.1001/jamaoncol.2026.0042",
    "note": {
-    "zh": "分析乳腺癌幸存者的自杀风险，以其他原因死亡为竞争事件。",
-    "en": "Analyses suicide risk in breast cancer survivors, with death from other causes as the competing event."
+    "zh": "滤泡性淋巴瘤随机试验的 15 年随访，531 名患者。以 Aalen-Johansen 法估计疾病进展的累积发生率，未进展而死亡视为竞争事件；组间比较采用 Gray 检验和 Fine-Gray 模型。例如髓系肿瘤 (AML/MDS) 所致死亡的 15 年累积发生率为 1.2% 和 4.4%，次分布风险比 3.8（95% CI 1.1–13.5），但事件数很少。论文未报告特定原因风险模型的结果。",
+    "en": "Fifteen-year follow-up of a randomized trial in follicular lymphoma with 531 patients. Cumulative incidence of progression was estimated by the Aalen-Johansen method, with death without progression as a competing event; arms were compared with the Gray test and the Fine-Gray model. For example, the 15-year cumulative incidence of death from myeloid neoplasms (AML/MDS) was 1.2% versus 4.4%, subdistribution hazard ratio 3.8 (95% CI 1.1–13.5), but events were few. No cause-specific hazard model results are reported."
    },
    "highlights": [
     {
+     "kind": "design",
+     "words": [
+      "Patients were randomized to receive either rituximab plus"
+     ]
+    },
+    {
      "kind": "method",
      "words": [
-      "test and cumulative incidence function",
-      "suicide probability in subgroups"
+      "cumulative incidence of disease progression was calculated using"
      ]
     },
     {
      "kind": "result",
      "label": "Fig. 2",
      "words": [
-      "Cumulative incidence estimates of suicide"
+      "Cumulative incidence of lymphoma progression or"
      ]
     }
    ]
+  },
+  "tutorial": {
+   "source": "cttir",
+   "title": "Competing Risks: Cumulative Incidence",
+   "url": "https://cttir.github.io/tutorials/tutorials/survival-analysis/competing-risks-cif.html"
+  },
+  "report": {
+   "zh": "以累积发生函数估计 [目标事件] 的发生率，[竞争事件] 作为竞争风险处理，不视为删失。[A] 组 [N] 名患者（目标事件 [N] 例，竞争事件 [N] 例），[B] 组 [N] 名患者（[N] 例，[N] 例），以 Gray 检验比较。[病因学问题采用特定原因风险模型；预测绝对风险采用 Fine-Gray 模型。] 报告 [N] 年累积发生率和风险比及其 95% 置信区间。",
+   "en": "Cumulative incidence of [event of interest] was estimated with the cumulative incidence function, treating [competing event] as a competing risk and not as censoring. Group [A] had [N] patients ([N] events of interest, [N] competing events) and group [B] had [N] ([N] and [N]); groups were compared with Gray's test. [Cause-specific hazard models were used for the etiological question; the Fine-Gray model for absolute risk.] Cumulative incidence at [N] years and hazard ratios are reported with 95% confidence intervals."
   }
  },
  "count": {
@@ -1048,30 +1232,44 @@
    "keene08"
   ],
   "paper": {
-   "pmc": "PMC8414469",
-   "cite": "Jansen et al., Int J Behav Nutr Phys Act 2021",
-   "title": "Lifestyle-integrated functional exercise to prevent falls and promote physical activity: Results from the LiFE-is-LiFE randomized non-inferiority trial",
-   "doi": "10.1186/s12966-021-01190-z",
+   "pmc": "PMC6233797",
+   "cite": "Devereux et al., JAMA 2018",
+   "title": "Effect of Theophylline as Adjunct to Inhaled Corticosteroids on Exacerbations in Patients With COPD: A Randomized Clinical Trial",
+   "doi": "10.1001/jama.2018.14432",
    "note": {
-    "zh": "比较两种运动方案的跌倒次数，报告发生率比。",
-    "en": "Compares the number of falls under two exercise programmes and reports an incidence rate ratio."
+    "zh": "慢阻肺随机试验，结局为一年内急性加重次数，每名受试者一个计数。以负二项回归分析 1,536 名受试者，随访时长作为偏移量 (offset)，离散参数用于处理过度离散，并调整基线因素。调整后发生率比为 0.99（95% CI 0.91–1.08），未见差异。研究中心作为随机效应纳入，上述代码不含此项。",
+    "en": "Randomized trial in chronic obstructive pulmonary disease with the number of exacerbations over one year as the outcome, one count per participant. Negative binomial regression in 1,536 participants used time in the study as an offset and a dispersion parameter for overdispersion, with adjustment for baseline factors. The adjusted incidence rate ratio was 0.99 (95% CI 0.91–1.08), showing no difference. Centre was included as a random effect, which the code above does not do."
    },
    "highlights": [
     {
+     "kind": "design",
+     "words": [
+      "were randomized to receive low-dose"
+     ]
+    },
+    {
      "kind": "method",
      "words": [
-      "Negative binomial regression was used",
-      "between gLiFE and LiFE"
+      "length of time in the study as an"
      ]
     },
     {
      "kind": "result",
      "label": "Fig. 2",
      "words": [
-      "Observed treatment differences in incidence"
+      "Exacerbations for Each Treatment Month by Baseline"
      ]
     }
    ]
+  },
+  "tutorial": {
+   "source": "cttir",
+   "title": "Negative Binomial Regression",
+   "url": "https://cttir.github.io/tutorials/tutorials/regression-modelling/negative-binomial-regression.html"
+  },
+  "report": {
+   "zh": "采用负二项回归比较 [A] 组（[N] 名受试者）与 [B] 组（[N] 名受试者）的 [事件] 次数，每名受试者一个计数，以随访时间的对数作为偏移量，并调整 [协变量]。选用该模型是因为计数的方差大于均值（过度离散）。结果以发生率比 (IRR) 及其 95% 置信区间表示，并报告各组每人年发生率。",
+   "en": "The number of [events] was compared between group [A] ([N] participants) and group [B] ([N] participants) by negative binomial regression, with one count per participant, the log of follow-up time as an offset, and adjustment for [covariates]. This model was used because the variance of the counts exceeded the mean (overdispersion). Results are incidence rate ratios (IRR) with 95% confidence intervals, together with event rates per person-year in each group."
   }
  },
  "ordinal": {
@@ -1126,15 +1324,20 @@
    "title": "Tranexamic acid for hyperacute primary IntraCerebral Haemorrhage (TICH-2): an international randomised, placebo-controlled, phase 3 superiority trial",
    "doi": "10.1016/S0140-6736(18)31033-X",
    "note": {
-    "zh": "脑出血试验 TICH-2，比较 mRS 的整体分布，并检验了比例优势假设。",
-    "en": "The TICH-2 trial in intracerebral haemorrhage compares the full mRS distribution and tests the proportional odds assumption."
+    "zh": "脑出血随机试验 TICH-2，2,325 名受试者，主要结局为第 90 天 mRS。以有序 logistic 回归比较 mRS 的整体分布，并调整分层和最小化因素；优势比小于 1 表示氨甲环酸组结局较好，结果为 0.88（95% CI 0.76–1.03），差异无统计学意义。作者用似然比检验核查了比例优势假设 (p = 0.97)。",
+    "en": "TICH-2 randomized trial in intracerebral haemorrhage with 2,325 participants and the day 90 mRS as the primary outcome. Ordinal logistic regression compared the full mRS distribution, adjusted for stratification and minimisation factors. An odds ratio below 1 favours tranexamic acid; the result was 0.88 (95% CI 0.76–1.03), not statistically significant. The proportional odds assumption was checked with a likelihood ratio test (p = 0.97)."
    },
    "highlights": [
     {
+     "kind": "design",
+     "words": [
+      "recruited 2325 participants between March"
+     ]
+    },
+    {
      "kind": "method",
      "words": [
-      "analysed the primary outcome as a shift",
-      "stratification and minimisation criteria"
+      "analysed the primary outcome as a shift"
      ]
     },
     {
@@ -1145,6 +1348,15 @@
      ]
     }
    ]
+  },
+  "tutorial": {
+   "source": "cttir",
+   "title": "Ordinal Logistic Regression",
+   "url": "https://cttir.github.io/tutorials/tutorials/regression-modelling/ordinal-logistic.html"
+  },
+  "report": {
+   "zh": "[A] 组（[N] 名受试者）与 [B] 组（[N] 名受试者）的 [有序结局] 采用 Mann-Whitney U 检验比较。另以有序 logistic 回归（比例优势模型）调整 [协变量]，结果以优势比 (OR) 及其 95% 置信区间表示，OR 大于 1 表示更可能处于较高等级 [即结局更差]。比例优势假设通过比较各切点的优势比核查。未将该结局二分类。",
+   "en": "[Ordinal outcome] was compared between group [A] ([N] participants) and group [B] ([N] participants) with the Mann-Whitney U test. Ordinal logistic regression (proportional odds model) adjusted for [covariates] was also fitted; results are odds ratios (OR) with 95% confidence intervals, where an OR above 1 means higher odds of a higher grade [that is, a worse outcome]. The proportional odds assumption was checked by comparing odds ratios across cut-points. The outcome was not dichotomized."
   }
  },
  "corr": {
@@ -1202,30 +1414,44 @@
    "schober"
   ],
   "paper": {
-   "pmc": "PMC10888244",
-   "cite": "Mousa et al., Diagnostics (Basel) 2024",
-   "title": "Correlation between Serum Biomarkers and Lung Ultrasound in COVID-19: An Observational Study",
-   "doi": "10.3390/diagnostics14040421",
+   "pmc": "PMC12281982",
+   "cite": "Daya et al., Diabetes Care 2025",
+   "title": "Detecting Hyperglycemia Using Biomarkers Versus Continuous Glucose Monitoring",
+   "doi": "10.2337/dc25-0595",
    "note": {
-    "zh": "分析血清标志物与肺部超声评分的相关性，依据数据分布选择 Pearson 或 Spearman 相关。",
-    "en": "Analyses the correlation between serum biomarkers and lung ultrasound score, choosing Pearson or Spearman according to the data distribution."
+    "zh": "552 名 2 型糖尿病受试者，分析血糖标志物与连续血糖监测 (CGM) 指标的相关性。变量均为连续型，统一采用 Pearson 相关系数，并绘制散点图；平均血糖与 HbA1c 的 r 为 0.72，与糖化白蛋白的 r 为 0.64。作者指出 Pearson 系数受取值范围和极端值影响，因此同时报告 R² 和预测误差。论文未给出相关系数的置信区间；数据合并自三项研究。",
+    "en": "Correlation between biomarkers of glycaemia and continuous glucose monitoring (CGM) metrics in 552 participants with type 2 diabetes. All variables are continuous; the Pearson coefficient was used throughout, with scatter plots. For mean glucose, r was 0.72 with HbA1c and 0.64 with glycated albumin. The authors note that the Pearson coefficient depends on the range of values and on extreme values, and therefore also report R² and prediction error. No confidence intervals are given for the correlation coefficients, and data were pooled from three studies."
    },
    "highlights": [
     {
+     "kind": "design",
+     "words": [
+      "used data from a subset of participants who"
+     ]
+    },
+    {
      "kind": "method",
      "words": [
-      "To assess the correlation between biomarker",
-      "depending on the distribution of variables"
+      "calculated the respective Pearson correlation coefficients"
      ]
     },
     {
      "kind": "result",
      "label": "Fig. 1",
      "words": [
-      "Correlation coefficients with 95% confidence intervals between lung"
+      "with CGM metrics, analyses of the HYPNOS"
      ]
     }
    ]
+  },
+  "tutorial": {
+   "source": "cttir",
+   "title": "Pearson Correlation Test",
+   "url": "https://cttir.github.io/tutorials/tutorials/inference/pearson-correlation-test.html"
+  },
+  "report": {
+   "zh": "先绘制散点图，再根据变量类型和关系形状选用 [Pearson / Spearman] 相关系数分析 [X] 与 [Y] 的关系，共 [N] 名受试者，每人一对观测值。报告相关系数及其 95% 置信区间 [Spearman 系数的区间由自助法得到]。相关不代表因果，也不能说明两种测量方法一致。",
+   "en": "After inspection of a scatter plot, the association between [X] and [Y] was analysed with the [Pearson / Spearman] correlation coefficient, chosen from the variable type and the shape of the relationship, in [N] participants with one pair of observations each. The coefficient is reported with its 95% confidence interval [obtained by bootstrap for Spearman]. Correlation does not imply causation or agreement between measurement methods."
   }
  },
  "roc": {
@@ -1283,30 +1509,44 @@
    "leeflang08"
   ],
   "paper": {
-   "pmc": "PMC12640957",
-   "cite": "Wei et al., Front Cell Infect Microbiol 2025",
-   "title": "The accuracy of heparin-binding protein and interleukin-6 in predicting prognosis of severe pneumonia with sepsis patients",
-   "doi": "10.3389/fcimb.2025.1554214",
+   "pmc": "PMC7388060",
+   "cite": "Palmqvist et al., JAMA 2020",
+   "title": "Discriminative Accuracy of Plasma Phospho-tau217 for Alzheimer Disease vs Other Neurodegenerative Disorders",
+   "doi": "10.1001/jama.2020.12134",
    "note": {
-    "zh": "比较多种标志物预测脓毒症患者结局的 AUC。该研究属预后研究而非诊断研究，但分析方法相同。",
-    "en": "Compares the AUC of several markers for predicting outcome in sepsis. This is a prognostic rather than a diagnostic study, but the analysis is the same."
+    "zh": "诊断研究，评价血浆 P-tau217 区分阿尔茨海默病痴呆（121 名）与其他神经退行性疾病（99 名）的能力。AUC 为 0.96（95% CI 0.93–0.98）；以 DeLong 检验与同一批受试者的其他标志物比较，并作 Bonferroni 校正。界值取自 Aβ 阴性对照的均值加两个标准差，而非在病例中寻找最优值。作者指出结果尚需在未经选择的基层人群中验证。",
+    "en": "Diagnostic study of how well plasma P-tau217 separates Alzheimer disease dementia (121 patients) from other neurodegenerative diseases (99 patients). The AUC was 0.96 (95% CI 0.93–0.98); it was compared with other markers in the same participants using the DeLong test with Bonferroni correction. The cut-off was the mean plus two standard deviations in Aβ-negative controls, not an optimum searched for among cases. The authors note that validation in unselected primary care populations is still needed."
    },
    "highlights": [
     {
+     "kind": "design",
+     "words": [
+      "cognitively unimpaired participants (n = 301) and clinically"
+     ]
+    },
+    {
      "kind": "method",
      "words": [
-      "The DeLong test was used",
-      "among different biomarkers"
+      "differences between the AUCs were tested using"
      ]
     },
     {
      "kind": "result",
-     "label": "Fig. 4",
+     "label": "Fig. 2",
      "words": [
-      "Receiver Operating Characteristic (ROC) curve showing"
+      "disease (AD) dementia (n = 121) vs all"
      ]
     }
    ]
+  },
+  "tutorial": {
+   "source": "cttir",
+   "title": "ROC Analysis",
+   "url": "https://cttir.github.io/tutorials/tutorials/clinical-biostatistics/roc-analysis.html"
+  },
+  "report": {
+   "zh": "以 ROC 曲线评价 [指标] 区分 [患病] 与 [未患病] 的能力，金标准为 [金标准]，纳入患病者 [N] 名和未患病者 [N] 名。报告曲线下面积 (AUC) 及其 95% 置信区间 (DeLong 法)。同一批受试者的两个指标以 DeLong 检验比较。界值 [预先设定为 X / 在独立数据集中验证]，并报告该界值下的灵敏度和特异度及其 95% 置信区间。",
+   "en": "The ability of [marker] to distinguish [disease] from [no disease] was assessed with ROC curves, using [reference standard] in [N] people with and [N] without the disease. The area under the curve (AUC) is reported with its 95% confidence interval (DeLong method). Two markers measured in the same people were compared with the DeLong test. The cut-off was [prespecified as X / validated in an independent dataset], and sensitivity and specificity at that cut-off are reported with 95% confidence intervals."
   }
  },
  "ba": {
@@ -1370,30 +1610,45 @@
    "giav"
   ],
   "paper": {
-   "pmc": "PMC8277031",
-   "cite": "Athithan et al., PLoS One 2021",
-   "title": "A comparison of liver fat fraction measurement on MRI at 3T and 1.5T",
-   "doi": "10.1371/journal.pone.0252928",
+   "pmc": "PMC7091029",
+   "cite": "WHO AMANHI Study Group, Lancet Glob Health 2020",
+   "title": "Performance of late pregnancy biometry for gestational age dating in low-income and middle-income countries: a prospective, multicountry, population-based cohort study from the WHO Alliance for Maternal and Newborn Health Improvement (AMANHI) Study Group",
+   "doi": "10.1016/S2214-109X(20)30034-6",
    "note": {
-    "zh": "在同一批受检者中评价 3T 与 1.5T 磁共振测量肝脂肪含量的一致性，并报告 ICC。",
-    "en": "Assesses agreement between 3T and 1.5T MRI for liver fat quantification in the same individuals and reports the ICC."
+    "zh": "以孕早期头臀长 (crown-rump length) 推算的孕周为参照，评价孕晚期超声推算孕周的一致性。两个孕周窗口分别纳入 1387 名和 1403 名孕妇并分开分析，每个窗口内每人一对数值。例如以小脑横径推算时，24 至 29 周窗口的平均差值为 1.0 天（95% CI 0.6 至 1.3），95% 一致性界限为 −12.0 至 14.0 天。一致性界限本身未给出置信区间。每次超声的各项指标取两次测量的均值，因此所得界限适用于同样取均值的情形。",
+    "en": "Assesses agreement between gestational age estimated from late-pregnancy ultrasound and from first-trimester crown-rump length as the reference. The two gestational windows included 1387 and 1403 women and were analysed separately, with one pair of values per woman in each window. For transcerebellar diameter in the 24 to 29 week window, for example, the mean difference was 1.0 days (95% CI 0.6 to 1.3) and the 95% limits of agreement were −12.0 to 14.0 days. No confidence intervals are given for the limits themselves. Each late-pregnancy measurement was the mean of two readings, so the limits apply when readings are averaged in the same way."
    },
    "highlights": [
     {
+     "kind": "design",
+     "words": [
+      "Two ultrasound scans subsequent to the first trimester"
+     ]
+    },
+    {
      "kind": "method",
      "words": [
-      "method was used to calculate and display",
-      "different field strengths"
+      "plots were used to assess the agreement between",
+      "LOA values were calculated for each comparison"
      ]
     },
     {
      "kind": "result",
-     "label": "Fig. 2",
+     "label": "Table 1",
      "words": [
-      "Comparison of VLFF (%) at 3T vs"
+      "Degree of agreement between late pregnancy ultrasound and"
      ]
     }
    ]
+  },
+  "tutorial": {
+   "source": "cttir",
+   "title": "Bland-Altman Limits of Agreement",
+   "url": "https://cttir.github.io/tutorials/tutorials/clinical-biostatistics/bland-altman-analysis.html"
+  },
+  "report": {
+   "zh": "[N] 名受检者以两种方法各测量一次，操作者不知晓另一方法的结果。采用 Bland-Altman 分析，报告平均差值（偏倚）、95% 一致性界限及两者的 95% 置信区间，并以图形检查差值是否随测量值大小而变化。临床上可接受的差异预先定为 ±[Δ]。",
+   "en": "[N] participants were each measured once with both methods, and operators were blinded to the result of the other method. Bland-Altman analysis was used to report the mean difference (bias) and the 95% limits of agreement, each with 95% confidence intervals, and plots were inspected for differences that varied with the magnitude of measurement. The clinically acceptable difference was prespecified as ±[Δ]."
   }
  },
  "kappa": {
@@ -1457,30 +1712,43 @@
    "kval18"
   ],
   "paper": {
-   "pmc": "PMC11191871",
-   "cite": "van Wyk et al., JCO Glob Oncol 2024",
-   "title": "Multinational, Multicenter Evaluation of Prostate Cancer Tissue in Sub-Saharan Africa: Challenges and Opportunities",
-   "doi": "10.1200/GO.23.00403",
+   "pmc": "PMC10160872",
+   "cite": "Thomassin-Naggara et al., JAMA Netw Open 2023",
+   "title": "Multicenter External Validation of the Deep Pelvic Endometriosis Index Magnetic Resonance Imaging Score",
+   "doi": "10.1001/jamanetworkopen.2023.11686",
    "note": {
-    "zh": "评价多国病理医师对前列腺癌分级的一致性，使用二次加权 kappa。",
-    "en": "Assesses agreement among pathologists from several countries on prostate cancer grading, using quadratic weighted kappa."
+    "zh": "评价两名放射科医师（高、低年资）对子宫内膜异位症 MRI 评分的一致性，共 110 例，分轻、中、重三级。Cohen κ 为 0.76（95% CI 0.65–0.86）；连续评分另以 Bland-Altman 图分析。三级为有序分类，但论文未说明是否加权，也未报告百分比一致率；上述代码为平方加权 kappa。一致性分析是该研究的次要部分。",
+    "en": "Assesses agreement between a senior and a junior radiologist on an MRI score for endometriosis in 110 cases, graded mild, moderate or severe. Cohen's κ was 0.76 (95% CI 0.65–0.86); the continuous score was also examined with a Bland-Altman plot. The three grades are ordered, but the paper does not state whether weights were used and gives no percent agreement; the code above computes a quadratic weighted kappa. Agreement was a secondary part of the study."
    },
    "highlights": [
     {
+     "kind": "design",
+     "words": [
+      "not involved in the study read 110"
+     ]
+    },
+    {
      "kind": "method",
      "words": [
-      "Concordance among evaluators was assessed",
-      "measure inter-rater reliability"
+      "Interobserver agreement on the dPEI score categories"
      ]
     },
     {
      "kind": "result",
-     "label": "Table 3",
      "words": [
-      "Interobserver Variability in the First Round"
+      "agreement was good between senior and junior"
      ]
     }
    ]
+  },
+  "tutorial": {
+   "source": "cttir",
+   "title": "Cohen’s Kappa",
+   "url": "https://cttir.github.io/tutorials/tutorials/clinical-biostatistics/cohens-kappa.html"
+  },
+  "report": {
+   "zh": "两名评价者独立评定 [N] 例 [标本/影像]（来自 [N] 名患者），分为 [K] 个有序等级，评定时互不知晓对方结果。一致性以平方加权 Cohen kappa 表示，权重预先设定，95% 置信区间由按患者重抽样的自助法得到。同时报告百分比一致率和各等级的频数。",
+   "en": "Two raters independently graded [N] [specimens/images] from [N] patients into [K] ordered categories, each blinded to the other's ratings. Agreement is expressed as Cohen's kappa with quadratic weights, which were prespecified; the 95% confidence interval was obtained by bootstrap resampling of patients. Percent agreement and the frequency of each category are also reported."
   }
  },
  "norep": {
@@ -1525,30 +1793,33 @@
    "edger"
   ],
   "paper": {
-   "pmc": "PMC4631466",
-   "cite": "Khang & Lau, PeerJ 2015",
-   "title": "Getting the most out of RNA-seq data analysis",
-   "doi": "10.7717/peerj.1360",
+   "pmc": "PMC3218662",
+   "cite": "Anders & Huber, Genome Biol 2010",
+   "title": "Differential expression analysis for sequence count data",
+   "doi": "10.1186/gb-2010-11-10-r106",
    "note": {
-    "zh": "方法学研究，比较每组 1、3、6 个重复时结果的可靠性。无重复时，效应较弱则得不到有意义的结果；效应较强时可筛选候选基因，但仍须用 qPCR 验证。",
-    "en": "Methodological study comparing the reliability of results with 1, 3 and 6 replicates per group. Without replicates, weak effects gave no meaningful results; strong effects could yield candidate genes, which still required qPCR validation."
+    "zh": "方法学论文（DESeq），并非应用研究。作者将两套数据各缩减为每组 1 个样本后重新分析：神经干细胞数据得到 269 个差异基因，其中 202 个见于使用全部样本得到的 612 个；果蝇数据的 862 个中仅找回 90 个（论文写作 11%）。作者认为无重复的结果仅可用于探索和提出假设。文中仍给出了 FDR，本条目不建议这样做。",
+    "en": "A methodological paper (DESeq), not an applied study. The authors reduced two datasets to one sample per condition and reanalysed them: the neural stem cell data gave 269 hits, of which 202 were among the 612 found with all samples; in the fly data only 90 of 862 were recovered (given as 11% in the paper). They regard unreplicated results as useful only for exploration and hypothesis generation. The paper still reports an FDR for these analyses, which this entry does not recommend."
    },
    "highlights": [
     {
      "kind": "method",
      "words": [
-      "While unreplicated experiments are not",
-      "independently using qPCR"
+      "DESeq allows analysis of experiments with no biological"
      ]
     },
     {
      "kind": "result",
-     "label": "Fig. 2",
      "words": [
-      "Scatter plots of PPV against sensitivity"
+      "data sets to only two samples, one from",
+      "indicating that the replication provided important"
      ]
     }
    ]
+  },
+  "report": {
+   "zh": "[A] 组仅有 1 个生物学重复，无法估计组内变异，因此未进行统计推断，也不报告 p 值。本文仅描述标准化表达量的 log2 倍数变化，所列基因为候选基因，需在独立的生物学重复中验证。",
+   "en": "Group [A] had a single biological replicate, so within-group variability could not be estimated; no statistical inference was performed and no p-values are reported. Log2 fold changes in normalized expression are described only. The genes listed are candidates that require verification in independent biological replicates."
   }
  },
  "de": {
@@ -1600,30 +1871,45 @@
    "schurch"
   ],
   "paper": {
-   "pmc": "PMC10695175",
-   "cite": "Wu et al., Biol Open 2023",
-   "title": "Targeting NHE6 gene expression identifies lysosome and neurodevelopmental mechanisms in a haploid in vitro cell model",
-   "doi": "10.1242/bio.059778",
+   "pmc": "PMC12790336",
+   "cite": "Zakharov et al., Nature 2025",
+   "title": "Efferocytic remodelling of pancreatic islet macrophages by limited β-cell death",
+   "doi": "10.1038/s41586-025-09560-4",
    "note": {
-    "zh": "比较基因敲除细胞与对照细胞，依据校正后 p 值筛选差异表达基因，并独立重复了整个实验。",
-    "en": "Compares knockout and control cells, selects differentially expressed genes by adjusted p-value and independently replicates the entire experiment."
+    "zh": "比较与两种小鼠胰岛巨噬细胞共培养后的 CD4+ T 细胞，生物学重复分别为 5 个和 4 个。用 DESeq2 拟合 ~batch + condition，与上述示例代码一致，并采用 Wald 检验和 Benjamini-Hochberg 校正。经批次校正的表达矩阵仅用于 PCA 和热图，未用于差异检验。重复数低于通常建议的 6 个；论文未说明每个重复所对应的小鼠数。",
+    "en": "Compares CD4+ T cells co-cultured with islet macrophages from two groups of mice, with five and four biological replicates. DESeq2 was fitted with ~batch + condition, matching the code above, using Wald tests and Benjamini-Hochberg adjustment. The batch-corrected expression matrix was used only for PCA and heat maps, not for differential testing. Replicate numbers are below the commonly recommended six, and the paper does not state how many mice each replicate represents."
    },
    "highlights": [
     {
+     "kind": "design",
+     "words": [
+      "batches correspond to 2 independent experiments"
+     ]
+    },
+    {
      "kind": "method",
      "words": [
-      "The gene expression data were normalized using",
-      "by using DESeq2 R package"
+      "For the differential analyses, we used DESeq2",
+      "The Wald test was used to identify DEGs"
      ]
     },
     {
      "kind": "result",
      "label": "Fig. 3",
      "words": [
-      "RNA-seq data analysis workflow including two"
+      "T cells activated ex vivo by islet macrophages"
      ]
     }
    ]
+  },
+  "tutorial": {
+   "source": "cttir",
+   "title": "Bulk RNA-seq Differential Expression with DESeq2",
+   "url": "https://cttir.github.io/tutorials/tutorials/bioinformatics/bulk-rnaseq-differential-expression.html"
+  },
+  "report": {
+   "zh": "以 DESeq2 分析原始计数，设计公式为 ~ batch + condition，[A] 组 [N] 个、[B] 组 [N] 个生物学重复。采用 Wald 检验，p 值经 Benjamini-Hochberg 法校正，FDR 阈值为 [0.05]。差异以 log2 倍数变化表示。批次校正后的表达矩阵仅用于作图。",
+   "en": "Raw counts were analysed with DESeq2 using the design ~ batch + condition, with [N] biological replicates in group [A] and [N] in group [B]. Wald tests were used and p-values were adjusted by the Benjamini-Hochberg method with an FDR threshold of [0.05]. Differences are expressed as log2 fold changes. Batch-corrected expression values were used for visualization only."
   }
  },
  "large": {
@@ -1694,30 +1980,44 @@
    "leek10"
   ],
   "paper": {
-   "pmc": "PMC6225866",
-   "cite": "Parker et al., BMC Med Genomics 2017",
-   "title": "RNA sequencing identifies novel non-coding RNA and exon-specific effects associated with cigarette smoking",
-   "doi": "10.1186/s12920-017-0295-9",
+   "pmc": "PMC10599288",
+   "cite": "Benjamin et al., Nat Neurosci 2022",
+   "title": "Analysis of the caudate nucleus transcriptome in individuals with schizophrenia highlights effects of antipsychotics and new risk genes",
+   "doi": "10.1038/s41593-022-01182-7",
    "note": {
-    "zh": "对 515 名受试者的血液进行 RNA-seq，比较现吸烟者与既往吸烟者，并调整多个协变量。",
-    "en": "Blood RNA-seq from 515 participants comparing current and former smokers, adjusted for several covariates."
+    "zh": "比较 154 名精神分裂症患者与 239 名对照的尾状核 RNA-seq，每人一个样本。采用 limma-voom，并调整年龄、性别、遗传背景、RNA 质量指标和质量替代变量；FDR < 0.05 的基因共 2,701 个。作者指出许多差异可能反映抗精神病药物等疾病状态因素，说明大样本不能消除混杂。论文未报告稳健设置，也未报告置换分组的核查。",
+    "en": "Compares caudate nucleus RNA-seq from 154 patients with schizophrenia and 239 controls, one sample each. limma-voom was used with adjustment for age, sex, ancestry, RNA quality measures and quality surrogate variables; 2,701 genes had FDR < 0.05. The authors note that many differences may reflect state effects such as antipsychotic treatment, showing that a large sample does not remove confounding. The paper reports neither robust settings nor a check with permuted group labels."
    },
    "highlights": [
     {
+     "kind": "design",
+     "words": [
+      "we analyzed RNA-Seq data from 393 individuals"
+     ]
+    },
+    {
      "kind": "method",
      "words": [
-      "We performed differential gene expression analysis using the voom",
-      "controlling for age, gender, race"
+      "we performed differential expression analysis using limma-voom",
+      "identify differentially expressed features from voom"
      ]
     },
     {
      "kind": "result",
-     "label": "Table 1",
      "words": [
-      "Summary of analyzed COPDGene subjects by former"
+      "We observed extensive differential gene expression for"
      ]
     }
    ]
+  },
+  "tutorial": {
+   "source": "cttir",
+   "title": "Differential Expression with limma-voom",
+   "url": "https://cttir.github.io/tutorials/tutorials/bioinformatics/limma-voom.html"
+  },
+  "report": {
+   "zh": "纳入 [N] 名病例和 [N] 名对照，每人一个样本。以 limma-voom 拟合线性模型，采用稳健经验贝叶斯和样本权重，并调整年龄、性别、[批次] 和 [替代变量]。p 值经 Benjamini-Hochberg 法校正，FDR 阈值为 [0.05]。随机置换分组 [20] 次以核查模型是否产生过多假阳性，显著基因数的中位数为 [N]。",
+   "en": "[N] cases and [N] controls contributed one sample each. Linear models were fitted with limma-voom using robust empirical Bayes estimation and sample weights, adjusted for age, sex, [batch] and [surrogate variables]. P-values were adjusted by the Benjamini-Hochberg method with an FDR threshold of [0.05]. Group labels were permuted [20] times to check for excess false positives; the median number of significant genes was [N]."
   }
  },
  "depair": {
@@ -1767,30 +2067,43 @@
    "deseq2"
   ],
   "paper": {
-   "pmc": "PMC6921511",
-   "cite": "Braga et al., Crit Care 2019",
-   "title": "A longitudinal study highlights shared aspects of the transcriptomic response to cardiogenic and septic shock",
-   "doi": "10.1186/s13054-019-2670-8",
+   "pmc": "PMC7910531",
+   "cite": "Steinberg et al., Nat Commun 2021",
+   "title": "A molecular quantitative trait locus map for osteoarthritis",
+   "doi": "10.1038/s41467-021-21593-7",
    "note": {
-    "zh": "以休克患者自身为对照，比较两个时间点的基因表达，用 DESeq2 进行配对分析。",
-    "en": "Compares gene expression at two time points within patients in shock, using a paired analysis in DESeq2."
+    "zh": "比较 83 名骨关节炎患者的配对软骨样本（退变程度高与低）。配对分析把患者编号作为协变量，分别用 limma、edgeR 和 DESeq2 拟合。作者另做了忽略配对的分析，只把所有设计和软件中均显著（5% FDR）的 2,557 个基因列为差异基因；这一规则较保守。实际应用时，预先指定一个配对模型即可。",
+    "en": "Compares paired cartilage samples (high-grade and low-grade degeneration) from 83 patients with osteoarthritis. The paired analyses included patient ID as a covariate and were fitted with limma, edgeR and DESeq2. The authors also ran analyses that ignored the pairing and retained only the 2,557 genes significant (5% FDR) under every design and package, a conservative rule. In practice, one prespecified paired model is sufficient."
    },
    "highlights": [
     {
+     "kind": "design",
+     "words": [
+      "cartilage using paired samples from 83 patients"
+     ]
+    },
+    {
      "kind": "method",
      "words": [
-      "We studied gene expression changes over time",
-      "separately with a paired analysis"
+      "i.e. specifying patient ID as covariate"
      ]
     },
     {
      "kind": "result",
-     "label": "Table 3",
      "words": [
-      "Gene expression changes in inflammatory pathway"
+      "significant expression differences for 2557 genes"
      ]
     }
    ]
+  },
+  "tutorial": {
+   "source": "docs",
+   "title": "DESeq2",
+   "url": "https://bioconductor.org/packages/release/bioc/html/DESeq2.html"
+  },
+  "report": {
+   "zh": "[N] 名患者各提供 [癌旁组织] 和 [肿瘤组织] 样本。以 DESeq2 分析原始计数，设计公式为 ~ patient + condition，患者编号作为因子。采用 Wald 检验，p 值经 Benjamini-Hochberg 法校正，FDR 阈值为 [0.05]。结果以 [肿瘤] 相对于 [癌旁] 的 log2 倍数变化表示。",
+   "en": "[N] patients each provided [adjacent tissue] and [tumour] samples. Raw counts were analysed with DESeq2 using the design ~ patient + condition, with patient identifier as a factor. Wald tests were used and p-values were adjusted by the Benjamini-Hochberg method with an FDR threshold of [0.05]. Results are expressed as log2 fold changes for [tumour] relative to [adjacent tissue]."
   }
  },
  "derep": {
@@ -1850,30 +2163,46 @@
    "hoffman21"
   ],
   "paper": {
-   "pmc": "PMC7708234",
-   "cite": "Khan et al., BMC Bioinformatics 2020",
-   "title": "Increased biological relevance of transcriptome analyses in human skeletal muscle using a model-specific pipeline",
-   "doi": "10.1186/s12859-020-03866-y",
+   "pmc": "PMC9668748",
+   "cite": "Gandal et al., Nature 2022",
+   "title": "Broad transcriptomic dysregulation occurs across the cerebral cortex in ASD",
+   "doi": "10.1038/s41586-022-05377-7",
    "note": {
-    "zh": "对同一受试者进行多次肌肉活检。该研究使用含随机效应的负二项模型，而非 dream，但处理重复测量的原理相同。",
-    "en": "Repeated muscle biopsies from the same participants. The study uses a negative binomial model with random effects rather than dream, but the principle for handling repeated measures is the same."
+    "zh": "分析 49 名孤独症谱系障碍 (ASD) 患者和 54 名对照的 725 个大脑皮层样本，涉及 11 个脑区。采用 limma 的 duplicateCorrelation 处理同一受试者多个脑区样本之间的相关，而非上述代码中的 dream；前者假定所有基因的受试者内相关相同。FDR < 0.05 时，全皮层水平有 4,223 个差异基因。",
+    "en": "Analyses 725 cortical samples covering 11 regions from 49 individuals with autism spectrum disorder (ASD) and 54 controls. Correlation among samples from the same participant was handled with duplicateCorrelation in limma rather than dream as in the code above; it assumes the same within-participant correlation for all genes. At FDR < 0.05, 4,223 genes were differentially expressed cortex-wide."
    },
    "highlights": [
     {
+     "kind": "design",
+     "words": [
+      "samples spanning 11 distinct brain regions",
+      "individuals with idiopathic ASD and"
+     ]
+    },
+    {
      "kind": "method",
      "words": [
-      "GLMM also allowed the incorporation",
-      "repeated measures design"
+      "function was used to account for the",
+      "derived from the same subject across multiple"
      ]
     },
     {
      "kind": "result",
-     "label": "Fig. 3",
+     "label": "Fig. 1",
      "words": [
-      "Global mRNA expression and transcriptome profiles"
+      "Volcano plots show the top differentially expressed"
      ]
     }
    ]
+  },
+  "tutorial": {
+   "source": "docs",
+   "title": "variancePartition",
+   "url": "https://bioconductor.org/packages/release/bioc/html/variancePartition.html"
+  },
+  "report": {
+   "zh": "[N] 名受试者共提供 [N] 个样本，来自 [K] 个 [时间点/部位]。以 dream（variancePartition 软件包）拟合线性混合模型，固定效应为 [时间] 和 [协变量]，受试者为随机截距，权重由 voomWithDreamWeights 计算。先对 [时间] 的全部系数做整体检验，再报告预先指定的比较。p 值经 Benjamini-Hochberg 法校正，FDR 阈值为 [0.05]。",
+   "en": "[N] participants contributed [N] samples from [K] [time points/sites]. Linear mixed models were fitted with dream (variancePartition package), with [time] and [covariates] as fixed effects and a random intercept for participant; weights were computed with voomWithDreamWeights. All [time] coefficients were tested jointly before prespecified comparisons were reported. P-values were adjusted by the Benjamini-Hochberg method with an FDR threshold of [0.05]."
   }
  },
  "lrt": {
@@ -1924,31 +2253,45 @@
    "nieu"
   ],
   "paper": {
-   "pmc": "PMC11330807",
-   "cite": "Eltobgy et al., Front Immunol 2024",
-   "title": "Longitudinal transcriptomic analysis reveals persistent enrichment of iron homeostasis and erythrocyte function pathways in severe COVID-19 ARDS",
-   "doi": "10.3389/fimmu.2024.1397629",
+   "pmc": "PMC11228891",
+   "cite": "Nair et al., Cell Genom 2024",
+   "title": "Molecular adaptations in response to exercise training are associated with tissue-specific transcriptomic and epigenomic signatures",
+   "doi": "10.1016/j.xgen.2023.100421",
    "note": {
-    "zh": "用 LRT 检验时间与分组的交互作用，可参考其检验方式。但该研究对同一患者重复取样，文中未说明模型如何处理患者内相关；此类设计应使用重复测量模型。各组样本量很小，结论应谨慎解读。",
-    "en": "Uses an LRT for the interaction between time and group, which illustrates the test itself. However, the same patients were sampled repeatedly and the paper does not state how within-patient correlation was handled; such designs need a repeated-measures model. Groups are very small and conclusions should be interpreted with caution."
+    "zh": "比较耐力训练大鼠与对照大鼠 8 种组织的基因表达，每组每性别 5 只动物。用 LRT 比较含训练分组的完整模型与仅含技术协变量的简化模型，属于多组整体检验，而非上述代码中的交互作用检验。雌雄分别检验后以 Fisher 法合并 p 值，并控制错误发现率 (FDR)；共得到 3,477 个训练相关基因。未报告效应量的置信区间。",
+    "en": "Compares gene expression in eight tissues between endurance-trained and control rats, with five animals per sex per group. An LRT compares a full model containing training group with a reduced model containing only technical covariates; this is an overall test across groups, not the interaction test in the code above. Sexes were tested separately, p-values combined by Fisher's method and the false discovery rate (FDR) controlled, giving 3,477 training-regulated genes. No confidence intervals are reported for effect sizes."
    },
-   "status": "replace",
    "highlights": [
+    {
+     "kind": "design",
+     "words": [
+      "Five animals per sex per training group were"
+     ]
+    },
     {
      "kind": "method",
      "words": [
-      "We used the likelihood ratio test",
-      "as an interaction term"
+      "full model with training group as a factor",
+      "reduced model with just technical covariates"
      ]
     },
     {
      "kind": "result",
-     "label": "Fig. 3",
+     "label": "Figure 6",
      "words": [
-      "Clustering diagram demonstrates differential dynamic"
+      "Overlap between ERGs following 8 weeks of"
      ]
     }
    ]
+  },
+  "tutorial": {
+   "source": "docs",
+   "title": "DESeq2",
+   "url": "https://bioconductor.org/packages/release/bioc/html/DESeq2.html"
+  },
+  "report": {
+   "zh": "采用 DESeq2 的似然比检验，比较完整模型 [~ 批次 + 分组] 与简化模型 [~ 批次]，检验基因表达在 [K] 组间是否存在任何差异。每组 [N] 个生物学重复，各样本来自不同实验单位。p 值经 Benjamini-Hochberg 法校正，FDR 阈值为 [0.05]。预先指定的两组比较另行报告 log2 倍数变化。",
+   "en": "Differential expression across [K] groups was assessed with the likelihood ratio test in DESeq2, comparing the full model [~ batch + group] with the reduced model [~ batch]. Each group had [N] biological replicates, each from a different experimental unit. P-values were adjusted by the Benjamini-Hochberg method with an FDR threshold of [0.05]. Log2 fold changes are reported separately for prespecified pairwise comparisons."
   }
  },
  "pca": {
@@ -2000,30 +2343,45 @@
    "nygaard16"
   ],
   "paper": {
-   "pmc": "PMC6480701",
-   "cite": "Foote et al., BMC Genomics 2019",
-   "title": "Tissue specific human fibroblast differential expression based on RNAsequencing analysis",
-   "doi": "10.1186/s12864-019-5682-5",
+   "pmc": "PMC13004697",
+   "cite": "Costa et al., Nat Aging 2026",
+   "title": "Multi-tissue transcriptomic aging atlas reveals predictive aging biomarkers in the killifish",
+   "doi": "10.1038/s43587-026-01074-6",
    "note": {
-    "zh": "用 PCA 考察年龄和性别对不同部位成纤维细胞样本的影响。",
-    "en": "Uses PCA to examine the influence of age and sex on fibroblast samples from different body sites."
+    "zh": "对鳉鱼多种组织的 677 个样本进行 RNA-seq，经方差稳定变换 (VST) 后做 PCA，样本按组织类型聚集。作者另用方差分解评估队列和 RNA 提取批次的影响（小于 1%），并在提取时将年龄和性别均衡分配到各批次。3 个离群样本依据测序质量指标剔除，而非仅凭 PCA 图。",
+    "en": "RNA-seq of 677 samples from multiple killifish tissues. PCA after a variance stabilizing transformation (VST) showed clustering by tissue type. The authors also used variance partitioning to assess the contribution of cohort and RNA extraction batch (less than 1%) and balanced age and sex across extraction batches. Three outlying samples were removed on the basis of sequencing quality metrics, not the PCA plot alone."
    },
    "highlights": [
     {
+     "kind": "design",
+     "words": [
+      "roughly equal assignment of age and sex combinations"
+     ]
+    },
+    {
      "kind": "method",
      "words": [
-      "Principle component analysis (PCA) for",
-      "negligible between groups"
+      "we applied the variance stabilizing transformation",
+      "performed PCA calculation and visualization using"
      ]
     },
     {
      "kind": "result",
-     "label": "Fig. 4",
+     "label": "Fig. 1",
      "words": [
-      "Human fibroblasts display phenomenon of global"
+      "samples reveals clear clustering by tissue identity"
      ]
     }
    ]
+  },
+  "tutorial": {
+   "source": "cttir",
+   "title": "PCA of RNA-seq Samples",
+   "url": "https://cttir.github.io/tutorials/tutorials/bioinformatics/pca-of-rnaseq.html"
+  },
+  "report": {
+   "zh": "原始计数经方差稳定变换后进行主成分分析，以评估样本聚类、离群样本和批次效应。前两个主成分分别解释 [X]% 和 [Y]% 的方差。该分析仅用于质量评估，不涉及统计推断。剔除 [N] 个样本，依据为 [测序质量指标]。批次作为协变量纳入差异表达模型。",
+   "en": "Principal component analysis was performed on counts after a variance stabilizing transformation to assess sample clustering, outlying samples and batch effects. The first two components explained [X]% and [Y]% of the variance. The analysis was used for quality assessment only and involved no statistical inference. [N] samples were excluded on the basis of [sequencing quality metrics]. Batch was included as a covariate in the differential expression model."
   }
  },
  "exsurv": {
@@ -2076,30 +2434,44 @@
    "royston06"
   ],
   "paper": {
-   "pmc": "PMC4053101",
-   "cite": "Riaz et al., Breast Cancer Res 2012",
-   "title": "High TWIST1 mRNA expression is associated with poor prognosis in lymph node-negative and estrogen receptor-positive human breast cancer and is co-expressed with stromal as well as ECM related genes",
-   "doi": "10.1186/bcr3317",
+   "pmc": "PMC11240881",
+   "cite": "Battaglin et al., J Clin Oncol 2024",
+   "title": "HER2 Gene Expression Levels Are Predictive and Prognostic in Patients With Metastatic Colorectal Cancer Enrolled in CALGB/SWOG 80405",
+   "doi": "10.1200/JCO.23.01507",
    "note": {
-    "zh": "将 TWIST1 表达量作为连续变量纳入 Cox 模型，并检查了比例风险假设。文中亦有四分位数分组分析，应以连续变量分析为准。",
-    "en": "Enters TWIST1 expression as a continuous variable in a Cox model and assesses the proportional hazards assumption. The quartile-based analysis also shown should be given less weight."
+    "zh": "纳入临床试验中有 NanoString 表达数据的 925 名转移性结直肠癌患者。HER2 表达量作为连续变量纳入多变量 Cox 模型，并以中位数处设一个节点的线性样条处理非线性。表达量低于中位数时，每增加 100 个单位，总生存的 HR 为 0.83（95% CI 0.75–0.93）；高于中位数后关联减弱。文中亦按中位数分组绘制 Kaplan-Meier 曲线，应以连续变量分析为准。论文未说明是否检查比例风险假设。",
+    "en": "Includes 925 patients with metastatic colorectal cancer from a clinical trial who had NanoString expression data. HER2 expression entered a multivariable Cox model as a continuous variable, using a linear spline with one knot at the median to handle non-linearity. Below the median, the HR for overall survival was 0.83 (95% CI 0.75–0.93) per 100-unit increase; the association attenuated above it. Kaplan-Meier curves by median split are also shown and should be given less weight. The paper does not state whether proportional hazards were checked."
    },
    "highlights": [
     {
+     "kind": "design",
+     "words": [
+      "patients who consented to correlative studies within"
+     ]
+    },
+    {
      "kind": "method",
      "words": [
-      "by analyzing TWIST1 mRNA expression levels",
-      "proportionality assumption was investigated"
+      "HER2 expression was treated as a continuous",
+      "linear spline with a knot at the"
      ]
     },
     {
      "kind": "result",
-     "label": "Table 2",
      "words": [
-      "Model for uni-and multivariate analysis for metastasis"
+      "the association attenuated above the median level"
      ]
     }
    ]
+  },
+  "tutorial": {
+   "source": "cttir",
+   "title": "Cox Proportional Hazards Regression",
+   "url": "https://cttir.github.io/tutorials/tutorials/survival-analysis/cox-proportional-hazards.html"
+  },
+  "report": {
+   "zh": "纳入 [N] 名患者，其中 [E] 名发生 [事件]。将 [基因] 的对数标准化表达量作为连续变量纳入 Cox 回归，并调整年龄和 [分期]。结果以表达量每增加 1 个标准差的风险比及其 95% 置信区间表示。比例风险假设以 Schoenfeld 残差检查，非线性以样条评估。[筛查多个基因时，p 值经 Benjamini-Hochberg 法校正。]",
+   "en": "[N] patients were included, of whom [E] had [event]. Log-transformed normalized expression of [gene] was entered as a continuous variable in a Cox regression adjusted for age and [stage]. Results are hazard ratios per 1 SD increase in expression with 95% confidence intervals. The proportional hazards assumption was assessed with Schoenfeld residuals and non-linearity with splines. [When multiple genes were screened, p-values were adjusted by the Benjamini-Hochberg method.]"
   }
  },
  "marker": {
@@ -2155,30 +2527,44 @@
    "osca"
   ],
   "paper": {
-   "pmc": "PMC9314400",
-   "cite": "Zhao et al., Nat Commun 2022",
-   "title": "Single-cell transcriptome atlas of the human corpus cavernosum",
-   "doi": "10.1038/s41467-022-31950-9",
+   "pmc": "PMC7681775",
+   "cite": "Litviňuková et al., Nature 2020",
+   "title": "Cells of the adult human heart",
+   "doi": "10.1038/s41586-020-2797-4",
    "note": {
-    "zh": "人阴茎海绵体单细胞图谱，用 Wilcoxon 检验鉴定各细胞群的标记基因。",
-    "en": "Single-cell atlas of the human corpus cavernosum that uses the Wilcoxon test to identify marker genes for each cell population."
+    "zh": "人心脏单细胞图谱，14 名供者，487,106 个细胞和细胞核。用 Wilcoxon 秩和检验（Scanpy 软件，与 FindAllMarkers 的默认检验相同）筛选各细胞群的标记基因，要求 log2 倍数变化大于 1，用途为注释细胞群。作者以单分子荧光原位杂交验证部分标记，并确认主要标记在三种样本来源中一致。文中未说明逐一核对标记在各供者中的一致性。",
+    "en": "Single-cell atlas of the human heart: 14 donors, 487,106 cells and nuclei. Marker genes were identified with the Wilcoxon rank-sum test (in Scanpy; the same test as the FindAllMarkers default), requiring a log2 fold change above 1, and were used to annotate clusters. Selected markers were validated by single-molecule fluorescence in situ hybridization, and the main markers were consistent across the three sources of material. The paper does not state that markers were checked donor by donor."
    },
    "highlights": [
     {
+     "kind": "design",
+     "words": [
+      "distinct cardiac regions from fourteen donors considerably expand"
+     ]
+    },
+    {
      "kind": "method",
      "words": [
-      "The Seurat function FindAllMarkers",
-      "based on the normalised UMI count"
+      "To help with the annotation of the subpopulations"
      ]
     },
     {
      "kind": "result",
      "label": "Fig. 1",
      "words": [
-      "Global expression profiling of human corpus"
+      "cells and nuclei delineate 11 cardiac cell types"
      ]
     }
    ]
+  },
+  "tutorial": {
+   "source": "cttir",
+   "title": "Finding Marker Genes",
+   "url": "https://cttir.github.io/tutorials/tutorials/bioinformatics/scrna-marker-genes.html"
+  },
+  "report": {
+   "zh": "采用 Wilcoxon 秩和检验筛选各细胞群的标记基因（该细胞群与其余细胞比较），按 log2 倍数变化排序，并要求表达该基因的细胞比例不低于 [X]%。由于聚类和检验使用同一数据，p 值仅用于排序，不作统计推断。标记基因在 [N] 名供者中的一致性以点图核查，并以 [独立实验] 验证。",
+   "en": "Marker genes for each cluster were identified with the Wilcoxon rank-sum test (cluster versus all other cells), ranked by log2 fold change, and required to be expressed in at least [X]% of cells. Because clustering and testing used the same data, p-values served only for ranking and not for inference. Consistency of markers across [N] donors was checked with dot plots, and markers were validated by [independent experiment]."
   }
  },
  "pseudo": {
@@ -2241,30 +2627,45 @@
    "squair"
   ],
   "paper": {
-   "pmc": "PMC11603005",
-   "cite": "Patterson et al., EBioMedicine 2024",
-   "title": "Physical inactivity exacerbates pathologic inflammatory signalling at the single cell level in patients with systemic lupus",
-   "doi": "10.1016/j.ebiom.2024.105432",
+   "pmc": "PMC12591363",
+   "cite": "Chaffin et al., Nature 2022",
+   "title": "Single-nucleus profiling of human dilated and hypertrophic cardiomyopathy",
+   "doi": "10.1038/s41586-022-04817-8",
    "note": {
-    "zh": "纳入 123 名系统性红斑狼疮患者，先按患者和细胞类型汇总计数，再进行比较。",
-    "en": "Includes 123 patients with systemic lupus erythematosus; counts are aggregated by patient and cell type before testing."
+    "zh": "对 42 名供者的左心室组织进行单核 RNA 测序（扩张型心肌病 11 名、肥厚型心肌病 15 名、非衰竭心脏 16 名；约 59 万个细胞核）。在每种细胞类型内按供者加总计数，技术重复一并合并，再以 limma-voom 比较各组，并调整年龄和性别；以 Benjamini-Hochberg 法控制错误发现率 (FDR < 0.01)。论文报告对数倍数变化和 P 值，未报告置信区间；每组供者较少，亚组比较的检验效能有限。",
+    "en": "Single-nucleus RNA sequencing of left ventricles from 42 donors (11 with dilated cardiomyopathy, 15 with hypertrophic cardiomyopathy and 16 with non-failing hearts; about 590 000 nuclei). Within each cell type, counts were summed by donor, with technical replicates combined, and groups were compared with limma-voom adjusted for age and sex, using the Benjamini-Hochberg procedure (FDR < 0.01). The paper reports log fold changes and P values but no confidence intervals; with few donors per group, power for subgroup comparisons is limited."
    },
    "highlights": [
     {
+     "kind": "design",
+     "words": [
+      "leaving at least one technical replicate from"
+     ]
+    },
+    {
      "kind": "method",
      "words": [
-      "we prepared pseudobulk gene counts",
-      "cells in that patient"
+      "To account for the correlation in expression among",
+      "requiring a minimum of 25 nuclei"
      ]
     },
     {
      "kind": "result",
-     "label": "Fig. 3",
+     "label": "Fig. 2",
      "words": [
-      "Physical inactivity drives proinflammatory gene expression"
+      "Transcriptional differences between non-failing and cardiomyopathy left ventricles"
      ]
     }
    ]
+  },
+  "tutorial": {
+   "source": "docs",
+   "title": "muscat",
+   "url": "https://bioconductor.org/packages/release/bioc/html/muscat.html"
+  },
+  "report": {
+   "zh": "每组纳入 [N] 名供者。在每种细胞类型内按供者加总原始计数，少于 [K] 个细胞的供者与细胞类型组合不纳入分析。采用 [edgeR／DESeq2／limma-voom] 比较组间表达，设计矩阵包括组别和 [协变量]，以供者为实验单位。P 值以 Benjamini-Hochberg 法校正，FDR < [阈值] 视为有统计学显著性。报告对数倍数变化、校正后 P 值和各细胞类型实际纳入的供者数。",
+   "en": "[N] donors were included per group. Within each cell type, raw counts were summed by donor, and donor-by-cell-type combinations with fewer than [K] cells were excluded. Expression was compared between groups with [edgeR / DESeq2 / limma-voom], with group and [covariates] in the design matrix and the donor as the experimental unit. P values were adjusted with the Benjamini-Hochberg procedure, and FDR < [threshold] was considered statistically significant. Log fold changes, adjusted P values and the number of donors analysed per cell type are reported."
   }
  },
  "scnorep": {
@@ -2323,30 +2724,37 @@
    "squair"
   ],
   "paper": {
-   "pmc": "PMC11728285",
-   "cite": "Avsievich et al., J Clin Med 2024",
-   "title": "Pancreatic Neuroendocrine Tumor: The Case Report of a Patient with Germline FANCD2 Mutation and Tumor Analysis Using Single-Cell RNA Sequencing",
-   "doi": "10.3390/jcm13247621",
+   "pmc": "PMC8479118",
+   "cite": "Squair et al., Nat Commun 2021",
+   "title": "Confronting false discoveries in single-cell differential expression",
+   "doi": "10.1038/s41467-021-25960-2",
    "note": {
-    "zh": "单个患者的病例报告，作者明确说明了仅有一名患者的局限性。",
-    "en": "Case report of a single patient in which the authors explicitly acknowledge this limitation."
+    "zh": "方法学论文，并非单供者应用研究。作者将未处理的对照样本随机分为两组，两组间不应存在差异；以细胞为分析单位的方法仍检出数百个差异基因，汇总到生物学重复的方法则明显较少。这说明细胞数再多也不能代替供者。某组仅有 1 名供者时无法估计供者间变异，只能描述。",
+    "en": "A methodological paper, not an applied single-donor study. The authors randomly split untreated control samples into two groups between which no difference is expected. Methods that analysed individual cells still reported hundreds of differentially expressed genes, whereas methods that aggregated cells by biological replicate gave far fewer. More cells therefore cannot replace donors. When a group has a single donor, between-donor variability cannot be estimated and only description is possible."
    },
    "highlights": [
     {
      "kind": "method",
      "words": [
-      "A limitation of our study is",
-      "genesis of PanNET"
+      "We extracted the control samples that had not"
      ]
     },
     {
      "kind": "result",
-     "label": "Fig. 5",
      "words": [
-      "ScRNA-seq analysis of the tumor sample"
+      "produced hundreds of DE genes between randomly assigned"
      ]
     }
    ]
+  },
+  "tutorial": {
+   "source": "docs",
+   "title": "Seurat",
+   "url": "https://satijalab.org/seurat/reference/aggregateexpression"
+  },
+  "report": {
+   "zh": "[A] 组仅有 1 名供者，无法估计供者间变异，因此未进行组间统计检验，也不报告 p 值。本文按细胞类型描述 [基因] 的表达分布和汇总后的 log2 CPM。结论仅适用于所分析的标本，需在更多供者中验证。",
+   "en": "Group [A] included a single donor, so between-donor variability could not be estimated; no between-group test was performed and no p-values are reported. The distribution of [gene] expression and aggregated log2 CPM are described by cell type. Conclusions apply only to the specimens analysed and require verification in additional donors."
   }
  },
  "compo": {
@@ -2418,30 +2826,44 @@
    "speckle"
   ],
   "paper": {
-   "pmc": "PMC12041141",
-   "cite": "Han et al., Reprod Sci 2025",
-   "title": "Dissecting the Single-Cell Diversity and Heterogeneity Underlying Cervical Precancerous Lesions and Cancer Tissues",
-   "doi": "10.1007/s43032-024-01695-5",
+   "pmc": "PMC13277697",
+   "cite": "Yazar et al., Am J Hum Genet 2026",
+   "title": "The impact of sex on the immune system explored at the single-cell level",
+   "doi": "10.1016/j.ajhg.2026.04.003",
    "note": {
-    "zh": "用 scCODA 分析宫颈癌不同阶段的细胞组成变化。",
-    "en": "Uses scCODA to analyse changes in cell composition across stages of cervical cancer."
+    "zh": "比较 982 名受试者（OneK1K 队列）外周血细胞类型比例的性别差异，每人每种细胞类型一个比例值。用 propeller 对反正弦平方根变换后的比例做检验并控制 FDR，另以含年龄和遗传主成分的模型及 beta 回归核对，结果不变。例如 CD14+ 单核细胞在男性中占 3.71%，在女性中占 2.84%。propeller 逐个检验细胞类型，不直接处理比例之和为 1 的限制。该文的基因表达比较以细胞为单位，不宜仿照。",
+    "en": "Compares cell-type proportions in blood between males and females in 982 participants (OneK1K cohort), with one set of proportions per participant. propeller was applied to arcsine square root-transformed proportions with FDR control; models adjusted for age and genetic principal components, and beta regression, gave unchanged results. For example, CD14+ monocytes made up 3.71% of cells in males and 2.84% in females. propeller tests cell types one at a time and does not directly model the constraint that proportions sum to 1. The gene expression comparisons in the same paper used cells as the unit and should not be taken as a model."
    },
    "highlights": [
     {
+     "kind": "design",
+     "words": [
+      "Calculating proportions of each cell type per individual"
+     ]
+    },
+    {
      "kind": "method",
      "words": [
-      "compositional analysis statistics were calculated",
-      "used as reference conditions"
+      "function was used to determine whether the average"
      ]
     },
     {
      "kind": "result",
      "label": "Fig. 2",
      "words": [
-      "Boxplots displaying the proportions of cell types"
+      "Density plots showing the distribution of proportions"
      ]
     }
    ]
+  },
+  "tutorial": {
+   "source": "docs",
+   "title": "speckle",
+   "url": "https://bioconductor.org/packages/release/bioc/html/speckle.html"
+  },
+  "report": {
+   "zh": "计算每名供者各细胞类型的比例，以供者为分析单位（[A] 组 [N] 名，[B] 组 [N] 名）。比例经 [logit] 变换后，用 propeller 检验组间差异，并调整 [年龄] 和 [性别]。p 值经 Benjamini-Hochberg 法校正，FDR 阈值为 [0.05]。报告各组平均比例。由于比例之和为 1，某一细胞类型的变化可能由其他细胞类型的变化引起。",
+   "en": "Cell-type proportions were computed for each donor, with the donor as the unit of analysis ([N] in group [A], [N] in group [B]). Proportions were [logit]-transformed and compared with propeller, adjusted for [age] and [sex]. P-values were adjusted by the Benjamini-Hochberg method with an FDR threshold of [0.05]. Mean proportions are reported by group. Because proportions sum to 1, a change in one cell type may result from changes in others."
   }
  },
  "score": {
@@ -2497,30 +2919,39 @@
    "zimm21"
   ],
   "paper": {
-   "pmc": "PMC13507573",
-   "cite": "Jang et al., Arthritis Rheumatol 2026",
-   "title": "Single-Cell Level Characterization of B Cell Depletion and Repopulation Following Rituximab in Systemic Lupus Erythematosus",
-   "doi": "10.1002/art.70116",
+   "pmc": "PMC13293894",
+   "cite": "Yan et al., Nature 2026",
+   "title": "Ecotypes of triple-negative breast cancer in response to chemotherapy",
+   "doi": "10.1038/s41586-026-10469-9",
    "note": {
-    "zh": "比较狼疮患者用药前后的干扰素评分，先按患者取平均值，再分析变化。",
-    "en": "Compares interferon scores before and after treatment in patients with lupus, averaging by patient before analysing change."
+    "zh": "比较三阴性乳腺癌患者治疗前肿瘤细胞的基因模块评分，按新辅助化疗后病理完全缓解与残留病灶分组。图中比较的是平均模块评分，采用 Wilcoxon 秩和检验和 Benjamini-Hochberg 校正，而非上述代码中的 t 检验。97 名患者有肿瘤细胞数据。论文未逐字说明评分先按患者取平均，也未报告效应量的置信区间。",
+    "en": "Compares gene module scores of pretreatment cancer cells between patients with triple-negative breast cancer who did and did not reach pathological complete response after neoadjuvant chemotherapy. Average module scores were compared with the Wilcoxon rank-sum test and Benjamini-Hochberg adjustment rather than the t-test in the code above. Cancer cells were available from 97 patients. The paper does not state verbatim that scores were first averaged by patient, and gives no confidence intervals for effect sizes."
    },
    "highlights": [
     {
+     "kind": "design",
+     "words": [
+      "This study used pretreatment core biopsy samples from"
+     ]
+    },
+    {
      "kind": "method",
      "words": [
-      "Interferon score was calculated using genes",
-      "treatment by patient"
+      "module scores of single cells were computed using"
      ]
     },
     {
      "kind": "result",
      "label": "Fig. 3",
      "words": [
-      "Gene expression changes in non"
+      "Box plots showing the average cellular abundance"
      ]
     }
    ]
+  },
+  "report": {
+   "zh": "在 [细胞类型] 中计算每个细胞的 [基因集] 评分，再按供者取平均值，每名供者一个数值。以 Welch t 检验比较 [A] 组（[N] 名供者）与 [B] 组（[N] 名供者），结果以均值差及其 95% 置信区间表示。[检验多个基因集时，p 值经 Benjamini-Hochberg 法校正。]",
+   "en": "[Gene set] scores were computed for each cell within [cell type] and averaged by donor, giving one value per donor. Group [A] ([N] donors) and group [B] ([N] donors) were compared with Welch's t-test; results are mean differences with 95% confidence intervals. [When several gene sets were tested, p-values were adjusted by the Benjamini-Hochberg method.]"
   }
  },
  "ora": {
@@ -2578,30 +3009,44 @@
    "young10"
   ],
   "paper": {
-   "pmc": "PMC7708234",
-   "cite": "Khan et al., BMC Bioinformatics 2020",
-   "title": "Increased biological relevance of transcriptome analyses in human skeletal muscle using a model-specific pipeline",
-   "doi": "10.1186/s12859-020-03866-y",
+   "pmc": "PMC12037741",
+   "cite": "Goes et al., Nat Commun 2025",
+   "title": "Large-scale transcriptomic analyses of major depressive disorder reveal convergent dysregulation of synaptic pathways in excitatory neurons",
+   "doi": "10.1038/s41467-025-59115-4",
    "note": {
-    "zh": "用 enrichGO 对训练后肌肉的差异表达基因进行 GO 富集分析。文中未说明所用的背景基因集。",
-    "en": "Uses enrichGO for GO enrichment analysis of genes differentially expressed in muscle after training. The paper does not state which background gene set was used."
+    "zh": "对抑郁症脑组织的差异表达基因（膝下前扣带皮层 779 个）进行 GO 富集分析。以差异分析中实际检验且有 Entrez 编号的 23,468 个基因为背景，采用 clusterProfiler 的单侧超几何检验并控制 FDR，与上述代码一致。上游比较的样本量较大（该脑区病例 228 名、对照 200 名）。论文未说明上调和下调基因是否分开分析。",
+    "en": "GO enrichment analysis of genes differentially expressed in the brain in major depressive disorder (779 genes in the subgenual anterior cingulate cortex). The background was the 23,468 genes actually tested that had an Entrez ID, and a one-sided hypergeometric test in clusterProfiler was used with FDR control, matching the code above. The upstream comparison was large (228 cases and 200 controls for this region). The paper does not state whether up- and down-regulated genes were analysed separately."
    },
    "highlights": [
     {
+     "kind": "design",
+     "words": [
+      "The sample distribution was similar for sACC"
+     ]
+    },
+    {
      "kind": "method",
      "words": [
-      "ORA was performed using the enrichGO",
-      "clusterProfiler package"
+      "to identify GO genesets",
+      "we utilized all genes included in our differential"
      ]
     },
     {
      "kind": "result",
-     "label": "Table 2",
      "words": [
-      "Functional annotation analysis comparing moderate"
+      "analyses of the significant DGE in the sACC"
      ]
     }
    ]
+  },
+  "tutorial": {
+   "source": "cttir",
+   "title": "Gene Ontology Enrichment",
+   "url": "https://cttir.github.io/tutorials/tutorials/bioinformatics/gene-ontology-enrichment.html"
+  },
+  "report": {
+   "zh": "对 [N] 个差异表达基因（FDR < [0.05]）进行 GO 过度代表分析，上调和下调基因分别分析。背景基因集为差异表达分析中实际检验的 [N] 个基因。采用 clusterProfiler 的单侧超几何检验，p 值经 Benjamini-Hochberg 法校正，并报告富集倍数。该检验假定基因相互独立，结果用于提示通路，不作确证。",
+   "en": "GO over-representation analysis was performed on [N] differentially expressed genes (FDR < [0.05]), with up- and down-regulated genes analysed separately. The background was the [N] genes tested in the differential expression analysis. One-sided hypergeometric tests were run in clusterProfiler with Benjamini-Hochberg adjustment, and fold enrichment is reported. The test assumes independence between genes; results suggest pathways and are not confirmatory."
   }
  },
  "gsea": {
@@ -2673,30 +3118,44 @@
    "abey"
   ],
   "paper": {
-   "pmc": "PMC8484285",
-   "cite": "Croft et al., Sci Rep 2021",
-   "title": "The effect of air pollution on the transcriptomics of the immune response to respiratory infection",
-   "doi": "10.1038/s41598-021-98729-8",
+   "pmc": "PMC8791834",
+   "cite": "Sammut et al., Nature 2022",
+   "title": "Multi-omic machine learning predictor of breast cancer therapy response",
+   "doi": "10.1038/s41586-021-04278-5",
    "note": {
-    "zh": "研究空气污染与免疫相关通路，并说明了 CAMERA 考虑基因间相关性的理由。",
-    "en": "Studies air pollution and immune pathways and explains why CAMERA accounts for inter-gene correlation."
+    "zh": "用治疗前乳腺癌活检的 RNA-seq（162 例），比较病理完全缓解与残留病灶患者。先以 edgeR 做差异表达分析，再用 CAMERA 检验 MSigDB 基因集，考虑基因间相关性，与上述代码属同一方法；增殖和免疫激活相关基因集与缓解有关。论文未说明基因间相关系数采用默认值 0.01 还是由数据估计。",
+    "en": "Uses RNA-seq of pretreatment breast cancer biopsies (162 cases) to compare patients with pathological complete response and residual disease. Differential expression analysis in edgeR was followed by CAMERA on MSigDB gene sets, which accounts for inter-gene correlation and is the method in the code above. Proliferation and immune activation gene sets were associated with response. The paper does not state whether the inter-gene correlation was fixed at the default of 0.01 or estimated from the data."
    },
    "highlights": [
     {
+     "kind": "design",
+     "words": [
+      "Pre-therapy breast tumours from 168 patients were profiled"
+     ]
+    },
+    {
      "kind": "method",
      "words": [
-      "The key feature of CAMERA is",
-      "better control type I error"
+      "this method performed a competitive gene set test"
      ]
     },
     {
      "kind": "result",
-     "label": "Table 3",
+     "label": "Fig. 3",
      "words": [
-      "Pattern of association between gene pathways"
+      "MSigDB Hallmark gene sets associated with pCR"
      ]
     }
    ]
+  },
+  "tutorial": {
+   "source": "docs",
+   "title": "limma",
+   "url": "https://bioconductor.org/packages/release/bioc/html/limma.html"
+  },
+  "report": {
+   "zh": "以 CAMERA（limma 软件包）检验 [MSigDB Hallmark] 基因集，判断其中基因相对于其余基因是否整体上调或下调。设计矩阵包含 [分组] 和 [协变量]，基因间相关由数据估计。每组 [N] 名受试者，每人一个样本。p 值经 Benjamini-Hochberg 法校正，并报告每个基因集的方向和基因数。",
+   "en": "[MSigDB Hallmark] gene sets were tested with CAMERA (limma package) to assess whether genes in each set were, as a whole, more up- or down-regulated than the remaining genes. The design matrix included [group] and [covariates], and inter-gene correlation was estimated from the data. Each group had [N] participants with one sample each. P-values were adjusted by the Benjamini-Hochberg method, and the direction and number of genes are reported for each set."
   }
  },
  "gwas": {
@@ -2757,30 +3216,44 @@
    "saige"
   ],
   "paper": {
-   "pmc": "PMC8793997",
-   "cite": "Fairfield et al., Hepatol Commun 2022",
-   "title": "Genome-Wide Association Study of NAFLD Using Electronic Health Records",
-   "doi": "10.1002/hep4.1805",
+   "pmc": "PMC7315890",
+   "cite": "Ellinghaus et al., N Engl J Med 2020",
+   "title": "Genomewide Association Study of Severe Covid-19 with Respiratory Failure",
+   "doi": "10.1056/NEJMoa2020283",
    "note": {
-    "zh": "脂肪肝 GWAS，采用 logistic 回归，调整年龄、性别和前 20 个主成分。",
-    "en": "GWAS of fatty liver using logistic regression adjusted for age, sex and the first 20 principal components."
+    "zh": "比较 1,610 名重症新冠患者与 2,205 名对照，意大利和西班牙人群分别用 PLINK 做 logistic 回归，以主成分为协变量，再做固定效应荟萃分析。3p21.31 位点的优势比为 1.77（95% CI 1.48–2.11）；基因组膨胀系数 (λGC) 为 1.015。主要分析未调整年龄和性别，另一分析予以调整。对照多为献血者，未核实其是否易发重症。",
+    "en": "Compares 1,610 patients with severe Covid-19 with 2,205 controls. Logistic regression in PLINK with principal components as covariates was run separately in the Italian and Spanish panels, followed by fixed-effects meta-analysis. At locus 3p21.31 the odds ratio was 1.77 (95% CI 1.48–2.11); the genomic inflation factor (λGC) was 1.015. The main analysis did not adjust for age and sex; a second analysis did. Many controls were blood donors whose susceptibility to severe disease was not assessed."
    },
    "highlights": [
     {
+     "kind": "design",
+     "words": [
+      "patients and 950 control participants from Spain were"
+     ]
+    },
+    {
      "kind": "method",
      "words": [
-      "Association with NAFLD was analyzed using",
-      "included as a random effect"
+      "covariates from principal-component analyses, with adjustments to control"
      ]
     },
     {
      "kind": "result",
-     "label": "Table 1",
+     "label": "Fig. 2",
      "words": [
-      "Loci Associated With NAFLD in the UKB"
+      "Shown is a Manhattan plot of the association"
      ]
     }
    ]
+  },
+  "tutorial": {
+   "source": "docs",
+   "title": "PLINK 2.0",
+   "url": "https://www.cog-genomics.org/plink/2.0/"
+  },
+  "report": {
+   "zh": "对 [N] 名病例和 [N] 名对照的常见变异进行全基因组关联分析，采用 logistic 回归，协变量为年龄、性别和前 [10] 个遗传主成分。计算主成分前去除低频变异和近亲，并进行连锁不平衡修剪。全基因组显著性阈值为 5×10⁻⁸，基因组膨胀系数 λGC 为 [X]。效应以每增加一个效应等位基因的优势比及其 95% 置信区间表示。",
+   "en": "Common variants were tested in [N] cases and [N] controls using logistic regression with age, sex and the first [10] genetic principal components as covariates. Low-frequency variants and close relatives were removed and variants were pruned for linkage disequilibrium before principal components were computed. The genome-wide significance threshold was 5×10⁻⁸ and the genomic inflation factor λGC was [X]. Effects are odds ratios per additional effect allele with 95% confidence intervals."
   }
  },
  "rare": {
@@ -2835,30 +3308,44 @@
    "saigegene"
   ],
   "paper": {
-   "pmc": "PMC6488596",
-   "cite": "Schellevis et al., Sci Rep 2019",
-   "title": "Exome sequencing in patients with chronic central serous chorioretinopathy",
-   "doi": "10.1038/s41598-019-43152-3",
+   "pmc": "PMC4319990",
+   "cite": "Do et al., Nature 2015",
+   "title": "Exome sequencing identifies rare LDLR and APOA5 alleles conferring risk for myocardial infarction",
+   "doi": "10.1038/nature13917",
    "note": {
-    "zh": "眼科疾病的外显子组测序研究，用 SKATBinary 进行负荷检验、SKAT 和 SKAT-O 分析。",
-    "en": "Exome sequencing study of an eye disease that uses SKATBinary for burden, SKAT and SKAT-O analyses."
+    "zh": "按基因汇总罕见编码变异（频率低于 1%），比较早发心肌梗死患者与对照。采用负荷检验 (burden test)，经置换得到 p 值，而非上述代码中的 SKAT-O；预先设定三类变异，外显子组显著性阈值为 8×10⁻⁷。在 4,703 名患者和 5,090 名对照中，3.1% 的患者和 1.3% 的对照携带 LDLR 有害变异，风险约为 2.4 倍。论文的表格给出优势比，但未给出置信区间。",
+    "en": "Aggregates rare coding variants (frequency below 1%) by gene in patients with early-onset myocardial infarction and controls. A burden test with permutation p-values was used rather than SKAT-O as in the code above; three variant sets were defined and the exome-wide significance threshold was 8×10⁻⁷. Among 4,703 patients and 5,090 controls, 3.1% of patients and 1.3% of controls carried a damaging LDLR variant, a 2.4-fold effect. The table in the paper gives odds ratios without confidence intervals."
    },
    "highlights": [
     {
+     "kind": "design",
+     "words": [
+      "After sequencing the exons of LDLR in"
+     ]
+    },
+    {
      "kind": "method",
      "words": [
-      "weighted Burden, SKAT, and SKAT-O analysis",
-      "stratified by sex"
+      "To test whether rare mutations contribute to MI",
+      "Phenotype labels were permuted 100,000 times to assign"
      ]
     },
     {
      "kind": "result",
-     "label": "Table 2",
      "words": [
-      "Significant gene-based association results for"
+      "mutation, for a 2.4-fold effect size"
      ]
     }
    ]
+  },
+  "tutorial": {
+   "source": "docs",
+   "title": "SKAT",
+   "url": "https://cran.r-project.org/package=SKAT"
+  },
+  "report": {
+   "zh": "以基因为单位汇总罕见变异（次要等位基因频率 < [1]%，功能类别为 [截短变异和预测有害的错义变异]，均预先指定），采用 SKAT-O 检验其与 [性状] 的关联，协变量为 [年龄]、[性别] 和 [10] 个遗传主成分。共检验 [N] 个基因，Bonferroni 阈值为 [2.5×10⁻⁶]。报告病例组和对照组的携带者人数，以及负荷检验的优势比和 95% 置信区间。",
+   "en": "Rare variants (minor allele frequency < [1]%; functional classes [truncating and predicted damaging missense], both prespecified) were aggregated by gene and tested for association with [trait] using SKAT-O, with [age], [sex] and [10] genetic principal components as covariates. [N] genes were tested, with a Bonferroni threshold of [2.5×10⁻⁶]. Numbers of carriers among cases and controls are reported, together with odds ratios and 95% confidence intervals from the burden test."
   }
  },
  "somatic": {
@@ -2917,30 +3404,43 @@
    "rfisher"
   ],
   "paper": {
-   "pmc": "PMC12013151",
-   "cite": "Dai et al., Breast Cancer Res 2025",
-   "title": "Genomic alterations in normal breast tissues preceding breast cancer diagnosis",
-   "doi": "10.1186/s13058-025-02018-5",
+   "pmc": "PMC9147702",
+   "cite": "Nguyen et al., Cell 2022",
+   "title": "Genomic characterization of metastatic patterns from prospective clinical sequencing of 25,000 patients",
+   "doi": "10.1016/j.cell.2022.01.003",
    "note": {
-    "zh": "比较后来罹患乳腺癌的女性与健康对照者乳腺组织中的突变频率，采用 Fisher 精确检验和 BH 校正。",
-    "en": "Compares mutation frequency in breast tissue between women who later developed breast cancer and healthy controls, using the Fisher exact test with BH adjustment."
+    "zh": "分析 25,775 名患者的肿瘤靶向测序数据（原发灶 15,632 例，转移灶 10,143 例），每名患者只选一个样本。各癌种内以 Fisher 精确检验比较基因改变频率，并控制 FDR；例如 HR+/HER2− 导管癌中 ESR1 突变率为 2%（原发灶）和 19%（转移灶）。转移灶的突变负荷常较高，但仅对可用药突变的比较以 logistic 回归调整了突变负荷，单基因比较未调整，也未报告置信区间。",
+    "en": "Analyses targeted tumour sequencing from 25,775 patients (15,632 primary and 10,143 metastatic tumours), with one sample selected per patient. Within each tumour type, frequencies of gene alterations were compared with the Fisher exact test and FDR control; for example, ESR1 mutations in HR+/HER2− ductal breast cancer were found in 2% of primary and 19% of metastatic tumours. Mutational burden was often higher in metastases, but only the comparison of actionable mutations was adjusted for it by logistic regression; single-gene comparisons were not, and no confidence intervals are given."
    },
    "highlights": [
     {
+     "kind": "design",
+     "words": [
+      "one sample per patient was selected using a"
+     ]
+    },
+    {
      "kind": "method",
      "words": [
-      "exact test was performed to detect",
-      "using the Benjamini-Hochberg method"
+      "Multiple testing correction was applied within each tumor"
      ]
     },
     {
      "kind": "result",
-     "label": "Fig. 1",
      "words": [
-      "Somatic mutation landscape in pre-diagnosis tissues"
+      "investigated the frequency of recurrent oncogenic alterations between"
      ]
     }
    ]
+  },
+  "tutorial": {
+   "source": "cttir",
+   "title": "Fisher’s Exact Test",
+   "url": "https://cttir.github.io/tutorials/tutorials/inference/fisher-exact-test.html"
+  },
+  "report": {
+   "zh": "比较 [A] 组（[N] 名患者）与 [B] 组（[N] 名患者）肿瘤中 [N] 个基因的体细胞突变频率，每名患者一个样本。采用 Fisher 精确检验，p 值经 Benjamini-Hochberg 法校正。报告各组突变频率、优势比及其 95% 置信区间。两组肿瘤突变负荷不同，因此另以 logistic 回归调整 log(TMB) 进行敏感性分析。",
+   "en": "Somatic mutation frequencies in [N] genes were compared between tumours from group [A] ([N] patients) and group [B] ([N] patients), with one sample per patient. Fisher exact tests were used with Benjamini-Hochberg adjustment. Mutation frequencies in each group and odds ratios with 95% confidence intervals are reported. Because tumour mutational burden differed between groups, a sensitivity analysis used logistic regression adjusted for log(TMB)."
   }
  },
  "subsample": {
@@ -3045,6 +3545,11 @@
   "report": {
    "zh": "每组纳入 [N] 只小鼠，每只小鼠测量 [K] 个细胞。以小鼠为实验单位，采用线性混合模型分析，以组别为固定效应、小鼠为随机效应，并以 Kenward-Roger 法估计自由度。结果以组间差值及其 95% 置信区间表示。",
    "en": "[N] mice were included per group and [K] cells were measured per mouse. The mouse was the experimental unit. Data were analysed with a linear mixed model with group as a fixed effect and mouse as a random effect, using Kenward-Roger degrees of freedom. Results are reported as the between-group difference with its 95% confidence interval."
+  },
+  "tutorial": {
+   "source": "docs",
+   "title": "lmerTest",
+   "url": "https://cran.r-project.org/package=lmerTest"
   }
  },
  "cluster": {
@@ -3135,6 +3640,11 @@
   "report": {
    "zh": "处理施加于妊娠母鼠，因此以窝为实验单位（每组 [N] 窝）。每窝测量 [K] 只幼鼠，采用线性混合模型分析，以处理和性别为固定效应、窝为随机效应。",
    "en": "Treatment was applied to pregnant dams, and the litter was therefore the experimental unit ([N] litters per group). [K] pups were measured per litter. Data were analysed with a linear mixed model with treatment and sex as fixed effects and litter as a random effect."
+  },
+  "tutorial": {
+   "source": "cttir",
+   "title": "Cluster-Randomised Trials",
+   "url": "https://cttir.github.io/tutorials/tutorials/clinical-biostatistics/cluster-rct.html"
   }
  },
  "techrep": {
@@ -3331,6 +3841,11 @@
   "report": {
    "zh": "采用随机双盲两时期交叉设计，洗脱期为 [W] 周。采用线性混合模型分析，以处理、时期和序列为固定效应，受试者为随机效应。处理效应以校正后均值差及其 95% 置信区间表示。",
    "en": "This was a randomized, double-blind, two-period crossover trial with a washout of [W] weeks. The outcome was analysed with a linear mixed model with treatment, period and sequence as fixed effects and participant as a random effect. The treatment effect is reported as the adjusted mean difference with its 95% confidence interval."
+  },
+  "tutorial": {
+   "source": "cttir",
+   "title": "Crossover RCT Design",
+   "url": "https://cttir.github.io/tutorials/tutorials/clinical-biostatistics/rct-design-crossover.html"
   }
  },
  "effectdiff": {
@@ -3439,6 +3954,11 @@
   "report": {
    "zh": "采用包含处理、[亚组] 及其交互项的 [线性/logistic] 回归模型，检验处理效应是否因 [亚组] 而异。报告各亚组的效应估计值、交互作用估计值及其 95% 置信区间。该亚组分析 [已在方案中预先指定/为事后探索性分析]。",
    "en": "We tested whether the treatment effect differed by [subgroup] using a [linear/logistic] regression model with treatment, [subgroup] and their interaction. We report the effect in each subgroup and the interaction estimate with 95% confidence intervals. This subgroup analysis was [prespecified in the protocol/post hoc and exploratory]."
+  },
+  "tutorial": {
+   "source": "cttir",
+   "title": "Subgroup Analyses",
+   "url": "https://cttir.github.io/tutorials/tutorials/clinical-biostatistics/subgroup-analysis.html"
   }
  },
  "onesample": {
@@ -3529,6 +4049,11 @@
   "report": {
    "zh": "每名受试者的 [指标] 先汇总为一个值，再采用双侧单样本 t 检验与预先确定的参考值 [50%] 比较。结果以均值差及其 95% 置信区间表示。",
    "en": "[Measure] was summarized as one value per participant and compared with the prespecified reference value of [50%] using a two-sided one-sample t-test. Results are reported as the mean difference with its 95% confidence interval."
+  },
+  "tutorial": {
+   "source": "cttir",
+   "title": "One-Sample t-Test",
+   "url": "https://cttir.github.io/tutorials/tutorials/inference/one-sample-t-test.html"
   }
  }
 }

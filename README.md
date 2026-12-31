@@ -2,9 +2,9 @@
 
 **网站 · Website:** https://flashdose.github.io/stat-decision-tree/
 
-> ⚠ **制作中的 Demo，目前仅用于个人学习。** 方法内容由独立的 AI 对话对照权威来源核对，未经统计师审核；示例论文尚未逐篇核对。不应作为正式研究的唯一依据。
+> ⚠ **个人学习项目。** 方法内容和示例论文的统计部分由独立的 AI 对话对照权威来源和原文核对，未经统计师审核。不应作为正式研究的唯一依据。
 >
-> ⚠ **Demo in progress, currently for personal study only.** The methods were checked against authoritative sources in independent AI sessions and have not been reviewed by a statistician; the example papers have not been checked one by one. This tool should not be the sole basis for formal research.
+> ⚠ **Personal study project.** The methods and the statistical sections of the example papers were checked in independent AI sessions against authoritative sources and the original papers; nothing has been reviewed by a statistician. This tool should not be the sole basis for formal research.
 
 面向具备学术背景的研究人员。先确定样本量 (sample size, n) 的计数单位，再依据研究设计选择统计方法。中英文双语，涵盖临床研究、基础实验、bulk RNA-seq、单细胞 RNA-seq、遗传变异与富集分析。
 
@@ -46,18 +46,29 @@ On 2026-12-30, all 42 R examples ran without error (R 4.5.3). The GWAS example i
 No research data are entered or uploaded. Selection and search run in the browser, the page can be downloaded for offline use, and the R code runs on the reader's own computer.
 
 - The page is one file with no external scripts, fonts, analytics or cookies. Its Content Security Policy allows only the built-in script and style, so the browser blocks other scripts and background requests.
-- Limits: GitHub, as the host, can see visitors' IP addresses. Opening a paper or reference contacts that website, without passing on the address of this page. The open method is part of the page address and may remain in the browsing history.
+- Limits: GitHub, as the host, can see visitors' IP addresses. Opening a paper, tutorial or reference contacts that website, without passing on the address of this page. The open method is part of the page address and may remain in the browsing history.
 
 ## Fields in `methods.json`
 
 - `unit` and `fits`: which data structures suit the method. Other choices show a warning.
 - `notes`: optional, for a data structure listed in `fits`. The page then shows 有条件符合 / Compatible under conditions, with this text.
 - `code`: `{{中文||English}}` marks a comment in two languages.
+- `tutorial`: optional link shown under the code example. `source` is `cttir` (a CTTIR tutorial, on cttir.github.io only) or `docs` (official documentation of the software); `title` is the page title or package name; `url` is an https address. Linked, not copied.
 - `paper.highlights`: words in the PMC full text that a button jumps to and highlights. `kind` is `design`, `method` or `result`.
 - `report`: example wording for a Methods section, written for this project.
 - `paper.status: "replace"` shows the label 待替换 / To be replaced.
 
-Example papers are linked, not copied. Built with the help of Claude.
+Example papers and tutorials are linked, not copied. Built with the help of Claude.
+
+## 许可证 · License
+
+- **代码**（`build.py`、`src/`、`tests/`，以及各方法的 R 与 PLINK 示例代码）：[MIT License](LICENSE)。
+- **文字和数据**（`data/` 中的其余内容和本 README）：[CC BY 4.0](LICENSE-CC-BY-4.0)。使用时请署名 FlashDose，附上本仓库和许可证的链接，并注明是否作过修改。
+- `docs/index.html` 由以上两部分构建而成，各部分适用各自的许可证。所链接的论文、教程和文档不在许可范围内，其权利归各自的权利人所有。
+
+- **Code** (`build.py`, `src/`, `tests/`, and the R and PLINK examples of each method): [MIT License](LICENSE).
+- **Text and data** (everything else in `data/`, and this README): [CC BY 4.0](LICENSE-CC-BY-4.0). Credit FlashDose, link to this repository and to the license, and state whether changes were made.
+- `docs/index.html` is built from both; each part keeps its own license. The linked papers, tutorials and documentation are not covered and remain the property of their respective rights holders.
 
 ## Terminology
 

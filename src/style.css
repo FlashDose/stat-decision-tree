@@ -42,6 +42,7 @@ pre{background:var(--code);border-radius:8px;padding:12px;overflow-x:auto;margin
 .hls{display:flex;flex-wrap:wrap;gap:6px}
 .hl{background:var(--acc-soft);border-radius:6px;padding:4px 10px;font-size:13px;font-weight:500;text-decoration:none}
 .hl:hover{text-decoration:underline}
+.tut{margin-top:8px}
 .exhint,.exn{font-size:13px;color:var(--mute)}
 .refs{font-size:13px;margin-top:12px}
 #search{width:100%;margin:16px 0 10px;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:9px 12px}

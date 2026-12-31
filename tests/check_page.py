@@ -65,6 +65,12 @@ def check(combo):
                     if boxes.count() != len(kinds): errors.append(f"{m}: {boxes.count()} copy blocks, expected {len(kinds)}")
                     for i, k in enumerate(kinds[:boxes.count()]): copy(g, boxes.nth(i), k, m)
                     wide(g, m + " after copying")
+                    tut, shown = M[m].get("tutorial"), g.locator(".leaf .tut a")
+                    if shown.count() != (1 if tut else 0): errors.append(f"{m}: {shown.count()} tutorial buttons")
+                    elif tut:
+                        if shown.get_attribute("href") != tut["url"]: errors.append(f"{m}: wrong tutorial address")
+                        if shown.inner_text() != UI["tutorial"][tut["source"]][lang] + tut["title"]: errors.append(f"{m}: wrong tutorial label")
+                        if (shown.get_attribute("target"), shown.get_attribute("rel")) != ("_blank", "noopener noreferrer"): errors.append(f"{m}: tutorial link attributes")
                 seen.add(m)
                 if (unit, m) in (("independent", "paired"), ("nested", "pseudo"), ("nested", "subsample"), ("repeated", "crossover")): shot(g, f"{lang}-{m}-{unit}")
         g.locator(".check.warn .btn, #crumbs button").first.click()

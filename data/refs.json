@@ -21,7 +21,7 @@
  },
  "hejblum": {
   "title": "Hejblum et al., Genome Biology 2024: Neglecting the impact of normalization",
-  "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11523660/"
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11523660/"
  },
  "wins": {
   "title": "Genome Biology 2024: Winsorization reduces false positives of DESeq2 and edgeR",
@@ -37,7 +37,7 @@
  },
  "prop": {
   "title": "Phipson et al., Bioinformatics 2022: propeller",
-  "url": "https://academic.oup.com/bioinformatics/article/38/20/4720/6675456"
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9563678/"
  },
  "sccoda": {
   "title": "Büttner et al., Nat Commun 2021: scCODA",
@@ -141,11 +141,11 @@
  },
  "giav": {
   "title": "Giavarina, Biochemia Medica 2015: Understanding Bland Altman analysis",
-  "url": "https://doi.org/10.11613/BM.2015.015"
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4470095/"
  },
  "aarts15": {
   "title": "Aarts et al., BMC Neuroscience 2015: Multilevel analysis quantifies variation in the experimental effect",
-  "url": "https://doi.org/10.1186/s12868-015-0228-5"
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4684932/"
  },
  "yuan06": {
   "title": "Yuan et al., BMC Bioinformatics 2006: Statistical analysis of real-time PCR data",
@@ -245,7 +245,7 @@
  },
  "hoffman21": {
   "title": "Hoffman & Roussos, Bioinformatics 2021: Dream, differential expression analysis for repeated measures designs",
-  "url": "https://doi.org/10.1093/bioinformatics/btaa687"
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8055218/"
  },
  "limma": {
   "title": "limma reference manual: removeBatchEffect",
@@ -253,7 +253,7 @@
  },
  "nygaard16": {
   "title": "Nygaard et al., Biostatistics 2016: Methods that remove batch effects while retaining group differences",
-  "url": "https://doi.org/10.1093/biostatistics/kxv027"
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4679072/"
  },
  "remark": {
   "title": "Altman et al., PLoS Medicine 2012: REMARK, explanation and elaboration",
