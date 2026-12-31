@@ -4,8 +4,8 @@
   "en": "Statistical Method Decision Tree"
  },
  "status": {
-  "zh": "⚠ 制作中的 Demo（0.7 版，2026-12-30），目前仅用于个人学习。统计方法和示例论文尚未经独立核查，不应作为正式研究的唯一依据。",
-  "en": "⚠ Demo in progress (version 0.7, 2026-12-30), currently for personal study only. The methods and example papers have not been independently verified and should not be the sole basis for formal research."
+  "zh": "⚠ 制作中的 Demo（0.8 版，2026-12-30），目前仅用于个人学习。方法内容由独立的 AI 对话对照权威来源核对，未经统计师审核；示例论文尚未逐篇核对。不应作为正式研究的唯一依据。",
+  "en": "⚠ Demo in progress (version 0.8, 2026-12-30), currently for personal study only. The methods were checked against authoritative sources in independent AI sessions and have not been reviewed by a statistician; the example papers have not been checked one by one. This tool should not be the sole basis for formal research."
  },
  "sub": {
   "zh": "适用于临床研究、基础实验、bulk RNA-seq、单细胞 RNA-seq 和遗传分析的常见研究设计。先确定样本量 (sample size, n) 的计数单位，再选择统计方法。",
@@ -324,8 +324,12 @@
    "en": "Every group has at least 2 units: choose again"
   },
   "ok": {
-   "zh": "所选数据结构符合该方法的要求。",
-   "en": "The selected data structure meets the requirements of this method."
+   "zh": "所选数据结构与该方法相符。请同时核对上方的适用情形、组数和结局类型。",
+   "en": "The selected data structure is compatible with this method. Also check the situation described above, the number of groups and the outcome type."
+  },
+  "noteTitle": {
+   "zh": "有条件符合：",
+   "en": "Compatible under conditions: "
   },
   "missing": {
    "zh": "尚未确定数据结构。该方法是否适用，取决于观测值之间是否相互独立。",
@@ -361,8 +365,8 @@
     "en": "This method is for nested data, in which each experimental unit contains several observations, but a single observation per unit was selected. Check the experimental unit: the sample size is the number of animals, donors, cages or litters, not cells."
    },
    "nested>independent": {
-    "zh": "每个实验单位含有多个下级观测值。应先将其汇总为每个单位一个值（如均值），并以实验单位数为 n；或使用以实验单位为随机效应的混合模型。",
-    "en": "Each experimental unit contains several subsamples. First summarize them as one value per unit (such as the mean) and take the number of units as n; or use a mixed model with experimental unit as a random effect."
+    "zh": "每个实验单位含有多个下级观测值。应先将其汇总为每个单位一个值，并以实验单位数为 n：连续型数据通常取均值，RNA-seq 技术重复应加总原始计数；或使用以实验单位为随机效应的混合模型。",
+    "en": "Each experimental unit contains several subsamples. First summarize them as one value per unit and take the number of units as n: usually the mean for continuous data, and the sum of raw counts for RNA-seq technical replicates; or use a mixed model with experimental unit as a random effect."
    },
    "nested>paired": {
     "zh": "每个实验单位含有多个下级观测值。应先计算每个单位在各条件下的汇总值，再进行配对分析。",
@@ -379,6 +383,10 @@
    "repeated>nested": {
     "zh": "该方法适用于同一实验单位内的下级观测值或技术重复，而所选数据结构为配对或重复测量。若各次测量对应不同处理或时间点，请选择配对或重复测量分析方法。",
     "en": "This method is for subsamples or technical replicates within an experimental unit, but paired or repeated measurements were selected. If the measurements represent different treatments or time points, choose a method for paired or repeated measures."
+   },
+   "nested>none": {
+    "zh": "该方法的代码要求每名受检者（或每个被评估的病例）只提供一组配对的结果，而所选数据结构含有多个下级观测值。同一患者的多个病灶或读数彼此相关，不能作为独立数据合并分析；请采用适用于重复或聚类数据的方法。",
+    "en": "The code for this method requires one set of paired results per participant or case, but the selected data structure contains several subsamples. Lesions or readings from the same patient are correlated and must not be pooled as independent data; use a version of the method for repeated or clustered data."
    }
   }
  },
@@ -423,6 +431,10 @@
    {
     "zh": "荟萃分析 (meta-analysis)：参见 PRISMA 报告规范和 Cochrane 手册。",
     "en": "Meta-analysis: see the PRISMA reporting guideline and the Cochrane Handbook."
+   },
+   {
+    "zh": "重复测量的有序分类结局 (repeated ordinal outcomes)，如治疗前后的疼痛分级：分析须考虑同一受试者内的相关性。",
+    "en": "Repeated ordinal outcomes, such as pain grade before and after treatment: the analysis must account for correlation within participants."
    }
   ],
   "guidelines": {

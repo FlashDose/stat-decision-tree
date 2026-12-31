@@ -3,6 +3,7 @@
 # Warnings are listed but do not fail the run; errors do.
 # Those raised while the simulated data are built are marked "(test data)": they do not come from the example.
 source("tests/r/simulate_data.R")
+local({  # Examples run in the global environment and must not overwrite the names used here.
 M <- fromJSON("data/methods.json", simplifyVector = FALSE)
 args <- commandArgs(TRUE); ids <- if (length(args)) args else names(M)
 skip <- c(gwas = "PLINK 2 command, not R")
@@ -28,3 +29,4 @@ for (id in ids) {
 cat("\nWarnings:", sum(lengths(warned)), "distinct, in", length(warned), "examples\n")
 for (id in names(warned)) cat(sprintf("  %-9s %s\n", id, warned[[id]]), sep = "")
 cat(length(failed), "failed:", failed, "\n"); quit(status = length(failed) > 0)
+})

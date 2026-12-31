@@ -49,9 +49,15 @@ for (const [id, m] of Object.entries(M)) {
   for (const r of m.refs) if (!REF[r]) errors.push(`${id}: unknown reference ${r}`);
   if (cjk.test(m.code.join('\n').replace(/\{\{[\s\S]*?\|\|([\s\S]*?)\}\}/g, '$1'))) errors.push(`${id}: untranslated comment`);
   for (const a of answers) if (!m.fits.includes(a) && !UI.unit.warn[a === 'single' ? 'single>*' : `${a}>${m.unit}`]) errors.push(`${id}: no warning text for ${a}`);
+  // A note replaces the plain confirmation, so it only makes sense for a data structure that fits.
+  for (const a in m.notes || {}) {
+    if (!m.fits.includes(a)) errors.push(`${id}: note for ${a}, which is not in fits`);
+    if (!filled(m.notes[a]?.zh) || !filled(m.notes[a]?.en)) errors.push(`${id}: note for ${a} missing`);
+  }
   checkPaper(id, m.paper);
 }
 for (const [r, x] of Object.entries(REF)) {
+  if (!Object.values(M).some(m => m.refs.includes(r))) errors.push(`refs.${r}: not used`);
   if (!filled(x.title)) errors.push(`refs.${r}: title missing`);
   if (!goodUrl(x.url)) errors.push(`refs.${r}: bad link (https, parsable, no spaces)`);
 }

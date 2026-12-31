@@ -33,8 +33,9 @@ const open = id => go({ view: 'tree', screen: '', area: M[id].area, path: find(i
 function checkUnit(id) {
   const m = M[id], u = UI.unit;
   if (!st.unit) return { kind: 'missing', text: t(u.missing) };
+  if (m.fits.includes(st.unit) && m.notes?.[st.unit]) return { kind: 'note', title: t(u.noteTitle), text: t(m.notes[st.unit]) };
   if (m.fits.includes(st.unit)) return { kind: 'ok', text: t(u.ok) };
-  return { kind: 'warn', text: t(st.unit === 'single' ? u.warn['single>*'] : u.warn[`${st.unit}>${m.unit}`]) };
+  return { kind: 'warn', title: t(u.warnTitle), text: t(st.unit === 'single' ? u.warn['single>*'] : u.warn[`${st.unit}>${m.unit}`]) };
 }
 
 // Text-fragment link: the browser scrolls to the words after :~:text= and highlights them.
@@ -52,7 +53,7 @@ function copyBlock(text, wrap) {
 
 function methodCard(id) {
   const m = M[id], p = m.paper, c = checkUnit(id), u = UI.unit;
-  const check = el('div', { className: 'check ' + c.kind }, el('span', {}, ...(c.kind === 'warn' ? [el('b', { textContent: t(u.warnTitle) })] : []), c.text));
+  const check = el('div', { className: 'check ' + c.kind }, el('span', {}, ...(c.title ? [el('b', { textContent: c.title })] : []), c.text));
   if (c.kind === 'missing') check.append(btn(t(u.answer), () => go({ ...FRESH, pending: id })));
   if (c.kind === 'warn') check.append(btn(t(u.change), () => go({ unit: null, area: null, path: [], pending: id })));
   const card = el('article', { className: 'leaf' },

@@ -63,8 +63,12 @@
           },
           {
            "label": {
-            "zh": "配对设计或同一受试者两次测量",
-            "en": "Paired design or two measurements per participant"
+            "zh": "配对设计，或单组受试者的两次测量",
+            "en": "Paired design, or two measurements in a single group"
+           },
+           "hint": {
+            "zh": "另有平行对照组时，请选“随机对照试验”或“观察性研究”",
+            "en": "With a parallel control group, choose the randomized trial or the observational study option"
            },
            "go": "paired"
           },
@@ -134,8 +138,8 @@
           },
           {
            "label": {
-            "zh": "同一受试者的配对结局",
-            "en": "Paired outcomes in the same participants"
+            "zh": "配对结局（同一受试者，或匹配的对子）",
+            "en": "Paired outcomes (same participant or matched pairs)"
            },
            "go": "mcnemar"
           },
@@ -288,113 +292,197 @@
   },
   "start": {
    "question": {
-    "zh": "符合哪种实验设计？",
-    "en": "Which experimental design applies?"
+    "zh": "结局变量属于哪种类型？",
+    "en": "What type of variable is the outcome?"
    },
    "options": [
     {
      "label": {
-      "zh": "每个实验单位含多个观测值",
-      "en": "Several observations within each experimental unit"
+      "zh": "连续型",
+      "en": "Continuous"
+     },
+     "hint": {
+      "zh": "体重、荧光强度、ΔCt",
+      "en": "Body weight, fluorescence intensity, ΔCt"
      },
      "go": {
       "question": {
-       "zh": "多个观测值来自哪里？",
-       "en": "Where do the multiple observations come from?"
+       "zh": "符合哪种实验设计？",
+       "en": "Which experimental design applies?"
       },
       "options": [
        {
         "label": {
-         "zh": "同一动物或供者的多个细胞、切片或视野",
-         "en": "Cells, sections or fields from the same animal or donor"
+         "zh": "每个实验单位含多个观测值",
+         "en": "Several observations within each experimental unit"
         },
-        "go": "subsample"
+        "go": {
+         "question": {
+          "zh": "多个观测值来自哪里？",
+          "en": "Where do the multiple observations come from?"
+         },
+         "options": [
+          {
+           "label": {
+            "zh": "同一动物或供者的多个细胞、切片或视野",
+            "en": "Cells, sections or fields from the same animal or donor"
+           },
+           "hint": {
+            "zh": "处理以动物或供者为单位施加；若同一动物或供者的细胞分到不同处理，请选“配对设计”",
+            "en": "Treatment applied to whole animals or donors; if cells from the same animal or donor received different treatments, choose \"Paired design\""
+           },
+           "go": "subsample"
+          },
+          {
+           "label": {
+            "zh": "同一笼或同一窝的多只动物",
+            "en": "Animals from the same cage or litter"
+           },
+           "hint": {
+            "zh": "处理以笼或窝为单位施加",
+            "en": "Treatment applied to whole cages or litters"
+           },
+           "go": "cluster"
+          },
+          {
+           "label": {
+            "zh": "同一生物样本的重复测定",
+            "en": "Repeated assays of the same biological sample"
+           },
+           "hint": {
+            "zh": "如 qPCR 复孔",
+            "en": "Such as replicate qPCR wells"
+           },
+           "go": "techrep"
+          }
+         ]
+        }
        },
        {
         "label": {
-         "zh": "同一笼或同一窝的多只动物",
-         "en": "Animals from the same cage or litter"
+         "zh": "两个独立组",
+         "en": "Two independent groups"
         },
         "hint": {
-         "zh": "处理以笼或窝为单位施加",
-         "en": "Treatment applied to whole cages or litters"
+         "zh": "每个实验单位一个观测值",
+         "en": "One observation per experimental unit"
         },
-        "go": "cluster"
+        "go": "welch"
        },
        {
         "label": {
-         "zh": "同一生物样本的重复测定",
-         "en": "Repeated assays of the same biological sample"
+         "zh": "随机分为两组，已测量基线值",
+         "en": "Two randomized groups with a baseline measurement"
         },
         "hint": {
-         "zh": "如 qPCR 复孔",
-         "en": "Such as replicate qPCR wells"
+         "zh": "如基线体重",
+         "en": "Such as baseline body weight"
         },
-        "go": "techrep"
+        "go": "ancova"
+       },
+       {
+        "label": {
+         "zh": "三个及以上独立组",
+         "en": "Three or more independent groups"
+        },
+        "go": "multi"
+       },
+       {
+        "label": {
+         "zh": "配对设计",
+         "en": "Paired design"
+        },
+        "hint": {
+         "zh": "同一动物处理前后、匹配的对子，或每次独立实验均含对照组和处理组",
+         "en": "Before and after treatment in the same animal, matched pairs, or independent experiments that each contain control and treatment"
+        },
+        "go": "paired"
+       },
+       {
+        "label": {
+         "zh": "同一动物在多个时间点重复测量",
+         "en": "Repeated measures in the same animals over time"
+        },
+        "go": "mixed"
+       },
+       {
+        "label": {
+         "zh": "同一动物先后接受不同处理（交叉设计）",
+         "en": "Each animal receives different treatments in turn (crossover)"
+        },
+        "go": "crossover"
+       },
+       {
+        "label": {
+         "zh": "比较处理效应是否因基因型或性别而异",
+         "en": "Whether a treatment effect differs by genotype or sex"
+        },
+        "go": "effectdiff"
+       },
+       {
+        "label": {
+         "zh": "单组数据与预先确定的参考值比较",
+         "en": "One group compared with a fixed reference value"
+        },
+        "hint": {
+         "zh": "如偏好指数与 50%",
+         "en": "Such as a preference index against 50%"
+        },
+        "go": "onesample"
+       },
+       {
+        "label": {
+         "zh": "分析两个变量的关联",
+         "en": "Assess the association between two variables"
+        },
+        "go": "corr"
        }
       ]
      }
     },
     {
      "label": {
-      "zh": "两个独立组",
-      "en": "Two independent groups"
+      "zh": "二分类",
+      "en": "Binary"
      },
      "hint": {
-      "zh": "每个实验单位一个观测值",
-      "en": "One observation per experimental unit"
+      "zh": "是否成瘤",
+      "en": "Tumour present or absent"
      },
-     "go": "welch"
+     "go": "chisq"
     },
     {
      "label": {
-      "zh": "三个及以上独立组",
-      "en": "Three or more independent groups"
-     },
-     "go": "multi"
-    },
-    {
-     "label": {
-      "zh": "配对设计",
-      "en": "Paired design"
+      "zh": "生存时间",
+      "en": "Time to event"
      },
      "hint": {
-      "zh": "同一动物处理前后，或匹配的对子",
-      "en": "Before and after treatment in the same animal, or matched pairs"
+      "zh": "动物生存期、至成瘤时间",
+      "en": "Animal survival, time to tumour onset"
      },
-     "go": "paired"
+     "go": "km"
     },
     {
      "label": {
-      "zh": "同一动物在多个时间点重复测量",
-      "en": "Repeated measures in the same animals over time"
-     },
-     "go": "mixed"
-    },
-    {
-     "label": {
-      "zh": "同一动物先后接受不同处理（交叉设计）",
-      "en": "Each animal receives different treatments in turn (crossover)"
-     },
-     "go": "crossover"
-    },
-    {
-     "label": {
-      "zh": "比较处理效应是否因基因型或性别而异",
-      "en": "Whether a treatment effect differs by genotype or sex"
-     },
-     "go": "effectdiff"
-    },
-    {
-     "label": {
-      "zh": "单组数据与预先确定的参考值比较",
-      "en": "One group compared with a fixed reference value"
+      "zh": "计数型",
+      "en": "Count"
      },
      "hint": {
-      "zh": "如偏好指数与 50%",
-      "en": "Such as a preference index against 50%"
+      "zh": "肿瘤结节数",
+      "en": "Number of tumour nodules"
      },
-     "go": "onesample"
+     "go": "count"
+    },
+    {
+     "label": {
+      "zh": "有序分类",
+      "en": "Ordinal"
+     },
+     "hint": {
+      "zh": "组织学评分",
+      "en": "Histological score"
+     },
+     "go": "ordinal"
     }
    ]
   }
@@ -459,8 +547,12 @@
        },
        {
         "label": {
-         "zh": "同一受试者多个时间点或部位，设计不平衡",
-         "en": "Several time points or sites per participant, unbalanced design"
+         "zh": "同一受试者多个时间点或部位",
+         "en": "Several time points or sites per participant"
+        },
+        "hint": {
+         "zh": "数据完整或有缺失均可",
+         "en": "Complete or incomplete data"
         },
         "go": "derep"
        },
@@ -468,6 +560,10 @@
         "label": {
          "zh": "多组比较、时间趋势或交互作用",
          "en": "Several groups, time trends or interactions"
+        },
+        "hint": {
+         "zh": "各样本来自不同的受试者或动物",
+         "en": "Each sample from a different participant or animal"
         },
         "go": "lrt"
        }

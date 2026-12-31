@@ -75,6 +75,8 @@ footer{margin-top:32px;border-top:1px solid var(--line);padding-top:12px;font-si
 .check{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;justify-content:space-between;border-radius:8px;padding:8px 12px;margin:0 0 12px;background:var(--acc-soft)}
 .check.warn{background:var(--warn-soft);border:1px solid var(--warn)}
 .check.warn b{color:var(--warn)}
+.check.note{border:1px solid var(--acc)}
+.check.note b{color:var(--acc)}
 .check span{flex:1 1 260px}
 .check .btn{background:var(--card);border:1px solid var(--line);padding:4px 12px;font-size:14px}
 .tag{font-size:12px;border:1px solid var(--warn);color:var(--warn);border-radius:6px;padding:0 6px;margin-left:6px}

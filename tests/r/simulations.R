@@ -42,7 +42,7 @@ cat("B animals as n / cage means / mixed model:",apply(B,1,rate),"\n")
 C<-replicate(R,{b<-rnorm(6,0,.6);d<-data.frame(s=rep(1:6,each=3),g=rep(c("c","t"),each=9));d$y<-b[d$s]+rnorm(18,0,.15);s<-aggregate(y~s+g,d,mean);c(t.test(y~g,d)$p.value,t.test(y~g,s)$p.value,t.test(y~g,s,var.equal=TRUE)$p.value)})
 cat("C wells as n / Welch on sample means / Student on sample means:",apply(C,1,rate),"\n")
 # D crossover: no treatment effect, period effect 1 SD, unequal sequences 14 v 6
-D<-replicate(R,{n<-20;u<-rnorm(n,0,1);sq<-rep(c("AB","BA"),c(14,6));d<-data.frame(id=factor(rep(1:n,2)),period=factor(rep(1:2,each=n)),sequence=rep(sq,2));d$treatment<-ifelse(d$period=="1",substr(d$sequence,1,1),substr(d$sequence,2,2));d$y<-u[d$id]+(d$period=="2")*.8+rnorm(2*n,0,.7)
+D<-replicate(R*5,{n<-20;u<-rnorm(n,0,1);sq<-rep(c("AB","BA"),c(14,6));d<-data.frame(id=factor(rep(1:n,2)),period=factor(rep(1:2,each=n)),sequence=rep(sq,2));d$treatment<-ifelse(d$period=="1",substr(d$sequence,1,1),substr(d$sequence,2,2));d$y<-u[d$id]+(d$period=="2")*.8+rnorm(2*n,0,.7)
  w<-reshape(d[,c("id","treatment","y")],idvar="id",timevar="treatment",direction="wide");c(unp=t.test(y~treatment,d)$p.value,pai=t.test(w$y.A,w$y.B,paired=TRUE)$p.value,lmm=krp(q(lmer(y~treatment+period+sequence+(1|id),d)),"treatmentB"))})
 cat("D unpaired / paired without period / mixed model with period:",apply(D,1,rate),"\n")
 D2<-replicate(R,{n<-20;u<-rnorm(n,0,1);sq<-rep(c("AB","BA"),10);d<-data.frame(id=factor(rep(1:n,2)),period=factor(rep(1:2,each=n)),sequence=rep(sq,2));d$treatment<-ifelse(d$period=="1",substr(d$sequence,1,1),substr(d$sequence,2,2));d$y<-u[d$id]+.5*(d$treatment=="B")+rnorm(2*n,0,.7);c(t.test(y~treatment,d)$p.value,krp(q(lmer(y~treatment+period+sequence+(1|id),d)),"treatmentB"))})
@@ -52,4 +52,5 @@ E<-replicate(R,{n<-12;d<-expand.grid(i=1:n,treatment=c("veh","drug"),genotype=c(
 cat("E one significant, other not:",mean(E[1,])," interaction test:",rate(E[2,]),"\n")
 # F fold change to control mean, then one-sample t-test against 1; no true effect
 F1<-replicate(R*4,{n<-4;ct<-rlnorm(n,0,.4);tr<-rlnorm(n,0,.4);c(t.test(tr/mean(ct),mu=1)$p.value,t.test(log(tr),log(ct))$p.value)})
-cat("F one-sample vs 1 after dividing by control mean / Welch on logs:",apply(F1,1,rate),"\n")
+F2<-replicate(R*4,{n<-20;ct<-rlnorm(n,0,.4);tr<-rlnorm(n,0,.4);t.test(tr/mean(ct),mu=1)$p.value})
+cat("F one-sample vs 1 after dividing by control mean / Welch on logs:",apply(F1,1,rate)," same one-sample test with n = 20:",rate(F2),"\n")

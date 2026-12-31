@@ -2,9 +2,9 @@
 
 **网站 · Website:** https://flashdose.github.io/stat-decision-tree/
 
-> ⚠ **制作中的 Demo，目前仅用于个人学习。** 统计方法和示例论文尚未经独立核查，不应作为正式研究的唯一依据。
+> ⚠ **制作中的 Demo，目前仅用于个人学习。** 方法内容由独立的 AI 对话对照权威来源核对，未经统计师审核；示例论文尚未逐篇核对。不应作为正式研究的唯一依据。
 >
-> ⚠ **Demo in progress, currently for personal study only.** The methods and example papers have not been independently verified and should not be the sole basis for formal research.
+> ⚠ **Demo in progress, currently for personal study only.** The methods were checked against authoritative sources in independent AI sessions and have not been reviewed by a statistician; the example papers have not been checked one by one. This tool should not be the sole basis for formal research.
 
 面向具备学术背景的研究人员。先确定样本量 (sample size, n) 的计数单位，再依据研究设计选择统计方法。中英文双语，涵盖临床研究、基础实验、bulk RNA-seq、单细胞 RNA-seq、遗传变异与富集分析。
 
@@ -51,6 +51,7 @@ No research data are entered or uploaded. Selection and search run in the browse
 ## Fields in `methods.json`
 
 - `unit` and `fits`: which data structures suit the method. Other choices show a warning.
+- `notes`: optional, for a data structure listed in `fits`. The page then shows 有条件符合 / Compatible under conditions, with this text.
 - `code`: `{{中文||English}}` marks a comment in two languages.
 - `paper.highlights`: words in the PMC full text that a button jumps to and highlights. `kind` is `design`, `method` or `result`.
 - `report`: example wording for a Methods section, written for this project.

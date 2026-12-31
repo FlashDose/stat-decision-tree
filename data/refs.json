@@ -7,10 +7,6 @@
   "title": "de Boer et al. 2015: Testing for baseline differences in randomized controlled trials",
   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4310023"
  },
- "sign": {
-  "title": "JMP Statistics Knowledge Portal: Wilcoxon signed rank test (symmetry assumption)",
-  "url": "https://www.jmp.com/en/statistics-knowledge-portal/inferential-statistics/hypothesis-testing/wilcoxon-signed-rank-test"
- },
  "austin": {
   "title": "Austin et al., Circulation 2016: Survival data in the presence of competing risks",
   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4741409"
@@ -20,7 +16,7 @@
   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4878611"
  },
  "li": {
-  "title": "Li et al., Genome Biology 2022: Exaggerated false positives in population samples",
+  "title": "Li et al., Genome Biology 2022: Exaggerated false positives in population samples (corrected 2026)",
   "url": "https://link.springer.com/doi/10.1186/s13059-022-02648-4"
  },
  "hejblum": {
@@ -102,5 +98,217 @@
  "krz": {
   "title": "Krzywinski & Altman, Nature Methods 2013: Significance, P values and t-tests",
   "url": "https://pubmed.ncbi.nlm.nih.gov/24344377/"
+ },
+ "delacre17": {
+  "title": "Delacre et al., Int Rev Soc Psychol 2017: Why psychologists should by default use Welch's t-test",
+  "url": "https://rips-irsp.com/articles/10.5334/irsp.82"
+ },
+ "zimmer04": {
+  "title": "Zimmerman, Br J Math Stat Psychol 2004: A note on preliminary tests of equality of variances",
+  "url": "https://doi.org/10.1348/000711004849222"
+ },
+ "delacre19": {
+  "title": "Delacre et al., Int Rev Soc Psychol 2019: Arguments for the use of Welch's F-test in one-way ANOVA",
+  "url": "https://rips-irsp.com/articles/10.5334/irsp.198"
+ },
+ "rwilcox": {
+  "title": "R documentation: wilcox.test (symmetry assumption)",
+  "url": "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/wilcox.test.html"
+ },
+ "ema": {
+  "title": "EMA 2015: Guideline on adjustment for baseline covariates in clinical trials",
+  "url": "https://www.ema.europa.eu/en/documents/scientific-guideline/guideline-adjustment-baseline-covariates-clinical-trials_en.pdf"
+ },
+ "vander": {
+  "title": "VanderWeele, European Journal of Epidemiology 2019: Principles of confounder selection",
+  "url": "https://doi.org/10.1007/s10654-019-00494-6"
+ },
+ "schober": {
+  "title": "Schober et al., Anesthesia & Analgesia 2018: Correlation coefficients, appropriate use and interpretation",
+  "url": "https://doi.org/10.1213/ANE.0000000000002864"
+ },
+ "ba86": {
+  "title": "Bland & Altman, Lancet 1986: Statistical methods for assessing agreement between two methods of clinical measurement",
+  "url": "https://www-users.york.ac.uk/~mb55/meas/ba.htm"
+ },
+ "ba90": {
+  "title": "Bland & Altman, Computers in Biology and Medicine 1990: The intraclass correlation coefficient in the evaluation of agreement",
+  "url": "https://doi.org/10.1016/0010-4825(90)90013-f"
+ },
+ "ba07": {
+  "title": "Bland & Altman, J Biopharm Stat 2007: Agreement with multiple observations per individual",
+  "url": "https://doi.org/10.1080/10543400701329422"
+ },
+ "giav": {
+  "title": "Giavarina, Biochemia Medica 2015: Understanding Bland Altman analysis",
+  "url": "https://doi.org/10.11613/BM.2015.015"
+ },
+ "aarts15": {
+  "title": "Aarts et al., BMC Neuroscience 2015: Multilevel analysis quantifies variation in the experimental effect",
+  "url": "https://doi.org/10.1186/s12868-015-0228-5"
+ },
+ "yuan06": {
+  "title": "Yuan et al., BMC Bioinformatics 2006: Statistical analysis of real-time PCR data",
+  "url": "https://doi.org/10.1186/1471-2105-7-85"
+ },
+ "mmrm": {
+  "title": "mmrm package vignette: Package introduction",
+  "url": "https://cran.r-project.org/web/packages/mmrm/vignettes/introduction.html"
+ },
+ "gurka11": {
+  "title": "Gurka et al., Statistics in Medicine 2011: Avoiding bias in mixed model inference for fixed effects",
+  "url": "https://doi.org/10.1002/sim.4293"
+ },
+ "wang16": {
+  "title": "Wang et al., Statistics in Medicine 2016: Covariance estimators for GEE with small samples",
+  "url": "https://doi.org/10.1002/sim.6817"
+ },
+ "hubbard10": {
+  "title": "Hubbard et al., Epidemiology 2010: To GEE or not to GEE",
+  "url": "https://doi.org/10.1097/EDE.0b013e3181caeb90"
+ },
+ "campbell07": {
+  "title": "Campbell, Statistics in Medicine 2007: Chi-squared and Fisher-Irwin tests of two-by-two tables",
+  "url": "https://doi.org/10.1002/sim.2832"
+ },
+ "heinze02": {
+  "title": "Heinze & Schemper, Statistics in Medicine 2002: A solution to the problem of separation in logistic regression",
+  "url": "https://doi.org/10.1002/sim.1047"
+ },
+ "pearce16": {
+  "title": "Pearce, BMJ 2016: Analysis of matched case-control studies",
+  "url": "https://doi.org/10.1136/bmj.i969"
+ },
+ "fager13": {
+  "title": "Fagerland et al., BMC Medical Research Methodology 2013: The McNemar test for binary matched-pairs data",
+  "url": "https://doi.org/10.1186/1471-2288-13-91"
+ },
+ "desantis14": {
+  "title": "DeSantis et al., International Journal of Stroke 2014: Regression analysis of ordinal stroke clinical trial outcomes",
+  "url": "https://doi.org/10.1111/ijs.12052"
+ },
+ "keene07": {
+  "title": "Keene et al., Pharmaceutical Statistics 2007: Analysis of exacerbation rates in asthma and COPD",
+  "url": "https://doi.org/10.1002/pst.250"
+ },
+ "keene08": {
+  "title": "Keene et al., European Respiratory Journal 2008: Statistical analysis of exacerbation rates in COPD",
+  "url": "https://doi.org/10.1183/09031936.00161507"
+ },
+ "kang13": {
+  "title": "Kang et al., Statistics in Medicine 2013: Kappa statistic for clustered dichotomous responses",
+  "url": "https://doi.org/10.1002/sim.5796"
+ },
+ "kval18": {
+  "title": "Kvålseth, Psychometrika 2018: An alternative interpretation of the linearly weighted kappa coefficients",
+  "url": "https://doi.org/10.1007/s11336-018-9621-1"
+ },
+ "delong88": {
+  "title": "DeLong et al., Biometrics 1988: Comparing the areas under two or more correlated ROC curves",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/3203132/"
+ },
+ "leeflang08": {
+  "title": "Leeflang et al., Clinical Chemistry 2008: Bias caused by data-driven selection of optimal cutoff values",
+  "url": "https://doi.org/10.1373/clinchem.2007.096032"
+ },
+ "royston13": {
+  "title": "Royston & Parmar, BMC Medical Research Methodology 2013: Restricted mean survival time",
+  "url": "https://doi.org/10.1186/1471-2288-13-152"
+ },
+ "suissa08": {
+  "title": "Suissa, American Journal of Epidemiology 2008: Immortal time bias in pharmaco-epidemiology",
+  "url": "https://doi.org/10.1093/aje/kwm324"
+ },
+ "austin17": {
+  "title": "Austin & Fine, Statistics in Medicine 2017: Accounting for competing risks in randomized controlled trials",
+  "url": "https://doi.org/10.1002/sim.7215"
+ },
+ "latouche13": {
+  "title": "Latouche et al., Journal of Clinical Epidemiology 2013: Report all cause-specific hazards and cumulative incidence functions",
+  "url": "https://doi.org/10.1016/j.jclinepi.2012.09.017"
+ },
+ "leek10": {
+  "title": "Leek et al., Nature Reviews Genetics 2010: The impact of batch effects in high-throughput data",
+  "url": "https://doi.org/10.1038/nrg2825"
+ },
+ "edger": {
+  "title": "edgeR User's Guide (sections 2.13, no replicates, and 3.4.1, paired samples)",
+  "url": "https://bioconductor.org/packages/release/bioc/vignettes/edgeR/inst/doc/edgeRUsersGuide.pdf"
+ },
+ "deseq2": {
+  "title": "DESeq2 vignette: Analyzing RNA-seq data with DESeq2",
+  "url": "https://bioconductor.org/packages/release/bioc/vignettes/DESeq2/inst/doc/DESeq2.html"
+ },
+ "dream": {
+  "title": "variancePartition vignette: dream analysis",
+  "url": "https://bioconductor.org/packages/release/bioc/vignettes/variancePartition/inst/doc/dream.html"
+ },
+ "hoffman21": {
+  "title": "Hoffman & Roussos, Bioinformatics 2021: Dream, differential expression analysis for repeated measures designs",
+  "url": "https://doi.org/10.1093/bioinformatics/btaa687"
+ },
+ "limma": {
+  "title": "limma reference manual: removeBatchEffect",
+  "url": "https://bioconductor.org/packages/release/bioc/manuals/limma/man/limma.pdf"
+ },
+ "nygaard16": {
+  "title": "Nygaard et al., Biostatistics 2016: Methods that remove batch effects while retaining group differences",
+  "url": "https://doi.org/10.1093/biostatistics/kxv027"
+ },
+ "remark": {
+  "title": "Altman et al., PLoS Medicine 2012: REMARK, explanation and elaboration",
+  "url": "https://doi.org/10.1371/journal.pmed.1001216"
+ },
+ "royston06": {
+  "title": "Royston et al., Statistics in Medicine 2006: Dichotomizing continuous predictors in multiple regression, a bad idea",
+  "url": "https://doi.org/10.1002/sim.2331"
+ },
+ "wije22": {
+  "title": "Wijesooriya et al., PLoS Computational Biology 2022: Urgent need for consistent standards in functional enrichment analysis",
+  "url": "https://doi.org/10.1371/journal.pcbi.1009935"
+ },
+ "goeman07": {
+  "title": "Goeman & Bühlmann, Bioinformatics 2007: Analyzing gene expression data in terms of gene sets",
+  "url": "https://doi.org/10.1093/bioinformatics/btm051"
+ },
+ "young10": {
+  "title": "Young et al., Genome Biology 2010: Gene ontology analysis for RNA-seq, accounting for selection bias",
+  "url": "https://doi.org/10.1186/gb-2010-11-2-r14"
+ },
+ "pullin24": {
+  "title": "Pullin & McCarthy, Genome Biology 2024: A comparison of marker gene selection methods",
+  "url": "https://doi.org/10.1186/s13059-024-03183-0"
+ },
+ "osca": {
+  "title": "Advanced Single-Cell Analysis with Bioconductor: Marker detection, redux",
+  "url": "https://bioconductor.org/books/3.20/OSCA.advanced/marker-detection-redux.html"
+ },
+ "speckle": {
+  "title": "speckle vignette: propeller with paired designs and random effects",
+  "url": "https://bioconductor.org/packages/release/bioc/vignettes/speckle/inst/doc/speckle.html"
+ },
+ "zimm21": {
+  "title": "Zimmerman et al., Nat Commun 2021: A practical solution to pseudoreplication bias in single-cell studies",
+  "url": "https://doi.org/10.1038/s41467-021-21038-1"
+ },
+ "plink": {
+  "title": "PLINK 2.0 documentation: Association analysis",
+  "url": "https://www.cog-genomics.org/plink/2.0/assoc"
+ },
+ "saige": {
+  "title": "Zhou et al., Nature Genetics 2018: SAIGE, case-control imbalance and sample relatedness",
+  "url": "https://doi.org/10.1038/s41588-018-0184-y"
+ },
+ "saigegene": {
+  "title": "Zhou et al., Nature Genetics 2022: SAIGE-GENE+, set-based rare variant association tests",
+  "url": "https://doi.org/10.1038/s41588-022-01178-w"
+ },
+ "bao20": {
+  "title": "Bao et al., Genome Medicine 2020: T cell-inflamed versus non-T cell-inflamed tumors (adjusts for mutational burden)",
+  "url": "https://doi.org/10.1186/s13073-020-00787-6"
+ },
+ "rfisher": {
+  "title": "R documentation: fisher.test",
+  "url": "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/fisher.test.html"
  }
 }

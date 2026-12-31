@@ -14,9 +14,15 @@ def walk(area, n, p):
     if isinstance(n, str): paths.append((n, area, p))
     else: [walk(area, o["go"], p + [o["label"]]) for o in n["options"]]
 for a, x in TREE.items(): walk(a, x["start"], [])
+CONTRAST = r"""e => {
+  const rgb = c => c.match(/[\d.]+/g).slice(0, 3).map(Number);
+  const lum = c => { const [r, g, b] = rgb(c).map(v => (v /= 255) <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4); return .2126 * r + .7152 * g + .0722 * b; };
+  const [a, b] = [getComputedStyle(e).color, getComputedStyle(e.closest('.check')).backgroundColor].map(lum).sort((x, y) => y - x);
+  return (a + .05) / (b + .05);
+}"""
 def check(combo):
     lang, w, h = combo
-    errors, seen = [], set()
+    errors, seen, shaded = [], set(), set()
     with sync_playwright() as p:
         b = p.chromium.launch()
         def page(tag):
@@ -43,7 +49,15 @@ def check(combo):
                 for l in labels: pick(g, l[lang])
                 if g.locator(".leaf h2").inner_text() != M[m]["method"][lang]: errors.append(f"{m}: wrong card")
                 kind = g.locator(".check").get_attribute("class").split()[-1]
-                if kind != ("ok" if unit in M[m]["fits"] else "warn"): errors.append(f"{m}/{unit}: check says {kind}")
+                note = M[m].get("notes", {}).get(unit)
+                if kind != ("note" if note else "ok" if unit in M[m]["fits"] else "warn"): errors.append(f"{m}/{unit}: check says {kind}")
+                if note and g.locator(".check").inner_text() != UI["unit"]["noteTitle"][lang] + note[lang]: errors.append(f"{m}/{unit}: wrong note")
+                if note and unit not in shaded:  # Readable in both colour schemes.
+                    shaded.add(unit)
+                    for scheme in ("dark", "light"):
+                        g.emulate_media(color_scheme=scheme); shot(g, f"{lang}-note-{unit}-{scheme}")
+                        for part in ("b", "span"):
+                            if (r := g.locator(f".check.note {part}").evaluate(CONTRAST)) < 4.5: errors.append(f"{m}: {scheme} note contrast {r:.1f}")
                 if not g.url.endswith(f"#{lang}/{m}"): errors.append(f"{m}: address {g.url}")
                 wide(g, m)
                 if m not in seen:
